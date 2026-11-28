@@ -241,8 +241,10 @@ details p{color:var(--muted);margin-top:10px;max-width:68ch}
 .facts dd{margin:2px 0 0;font-size:.9rem;font-weight:500}
 @media (max-width:480px){.facts{grid-template-columns:1fr}}
 pre.code{background:var(--ink);color:var(--bg);border-radius:14px;padding:20px;overflow-x:auto;font:500 .84rem/1.6 ui-monospace,Menlo,Consolas,monospace;margin:0}
-.people{display:grid;grid-template-columns:repeat(5,1fr);gap:18px}
-.people div{padding-top:14px;border-top:2px solid var(--ink)}
+.people{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.people>div{display:grid;gap:2px;align-content:start}
+.people .ph{display:grid;place-items:center;aspect-ratio:4/5;margin-bottom:12px;border-radius:14px;background:var(--surface);border:1px dashed var(--line);color:var(--muted);font:600 1.6rem var(--display);font-style:normal;letter-spacing:.02em}
+.people .ph img{width:100%;height:100%;object-fit:cover;border-radius:inherit}
 .people b{display:block;font:600 1.05rem var(--display)}
 .people span{color:var(--muted);font-size:.9rem}
 @media (max-width:900px){.people{grid-template-columns:repeat(2,1fr)}}
@@ -786,17 +788,18 @@ POST /v1/offers/{id}/accept</code></div>
 <!-- ================= ABOUT ================= -->
 <section data-view="about">
   <div class="wrap pagehead" id="a-co">
-    <h1>We build Capital Infrastructure for platforms</h1>
-    <p class="lede">Small business financing is moving inside the software those businesses run on. We think the platforms hosting it should be able to offer every customer the best-fit lender, and that lenders should be able to reach those customers through one connection.</p>
+    <p class="kicker" style="margin-bottom:14px">Our purpose</p>
+    <h1>To help every ambitious small business secure funding to fuel their growth</h1>
+    <p class="lede">Small business is the engine of economic growth, accounting for the majority of new jobs created.</p>
+    <p class="lede">Vyant was founded to bring capital to where SMBs conduct their business, resulting in better and more timely funding.</p>
   </div>
   <div class="band tint" id="a-team"><div class="wrap">
-    <div class="head"><h2>Team</h2><p class="lede">Operators from Banxware, Wayflyer and J.P. Morgan.</p></div>
+    <div class="head"><h2>Leadership team</h2><p class="lede">Seasoned operators and entrepreneurs who have been there.</p></div>
     <div class="people">
-      <div><b>Jens Röhrborn</b><span>Co-Founder</span></div>
-      <div><b>Sean O'Toole</b><span>Co-Founder</span></div>
-      <div><b>Matus Vacula</b><span>Engineering</span></div>
-      <div><b>Julio Izaguirre</b><span>Underwriting and Risk</span></div>
-      <div><b>Rajiv Yadlapalli</b><span>Capital Markets</span></div>
+      <div><i class="ph" role="img" aria-label="Photo of Jens Röhrborn to come">JR</i><b>Jens Röhrborn</b><span>Co-Founder</span></div>
+      <div><i class="ph" role="img" aria-label="Photo of Sean O'Toole to come">SO</i><b>Sean O'Toole</b><span>Co-Founder</span></div>
+      <div><i class="ph" role="img" aria-label="Photo of Matus Vacula to come">MV</i><b>Matus Vacula</b><span>Engineering</span></div>
+      <div><i class="ph" role="img" aria-label="Photo of Julio Izaguirre to come">JI</i><b>Julio Izaguirre</b><span>Underwriting and Risk</span></div>
     </div>
   </div></div>
   <div class="band" id="a-careers"><div class="wrap split">
