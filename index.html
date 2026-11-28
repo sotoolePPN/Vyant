@@ -287,6 +287,7 @@ footer .fine nav{display:flex;flex-wrap:wrap;gap:6px 20px}
           <a href="#platforms" data-sec="p-launch"><strong>Three ways to launch</strong><span>Hosted, SDK or API</span></a>
           <a href="#platforms" data-sec="p-included"><strong>What's included</strong><span>Data, orchestration, monitoring, reporting</span></a>
           <a href="#platforms" data-sec="p-econ"><strong>Economics</strong><span>Revenue share on every funded financing</span></a>
+          <a href="#platforms" data-sec="p-faq"><strong>FAQ</strong><span>Common questions from platforms</span></a>
         </div></div>
       <div class="item"><button data-go="products" aria-haspopup="true">Products</button>
         <div class="menu">
@@ -315,10 +316,7 @@ footer .fine nav{display:flex;flex-wrap:wrap;gap:6px 20px}
         <div class="menu">
           <a href="#resources" data-sec="r-dev"><strong>Developer portal</strong><span>API reference, SDK, sandbox, webhooks</span></a>
           <a href="#resources" data-sec="r-toolkit"><strong>Launch toolkit</strong><span>Best practices and templates to get started</span></a>
-          <a href="#resources" data-sec="r-guides"><strong>Guides</strong><span>Launching and growing an embedded capital program</span></a>
-          <a href="#resources" data-sec="r-guides"><strong>Insights</strong><span>Research and writing on SMB credit</span></a>
           <a href="#resources" data-sec="r-trust"><strong>Security and compliance</strong><span>How data and decisions are handled</span></a>
-          <a href="#resources" data-sec="r-faq"><strong>FAQ</strong><span>Common questions from platforms</span></a>
         </div></div>
       <div class="item"><button data-go="about" aria-haspopup="true">About</button>
         <div class="menu">
@@ -573,6 +571,15 @@ POST /v1/offers/{id}/accept</code></div>
     <div class="head" style="margin:0"><h2>Economics</h2><p class="lede">You share in the revenue on every financing funded through your platform, including renewals. Lenders pay Vyant when they fund. You put up no capital.</p></div>
     <div class="row" style="align-self:center"><a class="btn" href="#" data-sec="contact">Ask for a program proposal</a></div>
   </div></div>
+  <div class="band" id="p-faq"><div class="wrap" style="max-width:820px">
+    <div class="head"><h2>Questions platforms ask</h2></div>
+    <details open><summary>Do we take any credit risk?</summary><p>No. Loans are made and held by the lenders on the panel. Neither your platform nor Vyant puts loans on its balance sheet.</p></details>
+    <details><summary>We already have an embedded lender. Can we still use Vyant?</summary><p>Talk to us. A common starting point is routing the applications your current lender declines or under-serves to the panel.</p></details>
+    <details><summary>Who makes the credit decision?</summary><p>Each lender, against its own credit box. Vyant matches and ranks; it does not approve or decline.</p></details>
+    <details><summary>What data do you need from us?</summary><p>For pre-qualified offers, the sales and payout data you already hold for each customer. With the hosted application, customers connect their own accounts and you share nothing up front.</p></details>
+    <details><summary>Can we switch integration approaches later?</summary><p>Yes. Hosted, SDK and API all sit on the same lender panel, so moving between them changes the experience, not the program.</p></details>
+    <details><summary>How do we get paid?</summary><p>A revenue share on each financing funded through your platform, including renewals.</p></details>
+  </div></div>
 </section>
 
 <!-- ================= PRODUCTS ================= -->
@@ -768,7 +775,7 @@ POST /v1/offers/{id}/accept</code></div>
     </div>
   </div></div>
   <div class="band" id="r-guides"><div class="wrap">
-    <div class="head"><h2>Guides and insights</h2></div>
+    <div class="head"><h2>Launch toolkit</h2></div>
     <div class="grid g2">
       <div class="card" id="r-toolkit" style="scroll-margin-top:90px"><h3>Launch toolkit</h3><p>Best practices and templates for getting started: where to place offers in your platform, how to announce the program to customers, and what to measure after launch.</p></div>
       <div class="card"><h3>Launching embedded capital</h3><p>Choosing an integration path, placing offers in your platform, and what to measure in the first 90 days.</p></div>
@@ -779,15 +786,6 @@ POST /v1/offers/{id}/accept</code></div>
   <div class="band tint" id="r-trust"><div class="wrap split">
     <div class="head" style="margin:0"><h2>Security and compliance</h2><p class="lede">How customer data is accessed, who makes credit decisions, and what your platform is and is not responsible for.</p></div>
     <ul class="ticks"><li>Customer-permissioned access to bank and accounting data</li><li>Credit decisions made and documented by each lender</li><li>Reason codes carried on every decision in the Underwriting Suite</li><li>Lending compliance handled by the lenders</li></ul>
-  </div></div>
-  <div class="band" id="r-faq"><div class="wrap" style="max-width:820px">
-    <div class="head"><h2>Questions platforms ask</h2></div>
-    <details open><summary>Do we take any credit risk?</summary><p>No. Loans are made and held by the lenders on the panel. Neither your platform nor Vyant puts loans on its balance sheet.</p></details>
-    <details><summary>We already have an embedded lender. Can we still use Vyant?</summary><p>Talk to us. A common starting point is routing the applications your current lender declines or under-serves to the panel.</p></details>
-    <details><summary>Who makes the credit decision?</summary><p>Each lender, against its own credit box. Vyant matches and ranks; it does not approve or decline.</p></details>
-    <details><summary>What data do you need from us?</summary><p>For pre-qualified offers, the sales and payout data you already hold for each customer. With the hosted application, customers connect their own accounts and you share nothing up front.</p></details>
-    <details><summary>Can we switch integration approaches later?</summary><p>Yes. Hosted, SDK and API all sit on the same lender panel, so moving between them changes the experience, not the program.</p></details>
-    <details><summary>How do we get paid?</summary><p>A revenue share on each financing funded through your platform, including renewals.</p></details>
   </div></div>
 </section>
 
@@ -852,10 +850,10 @@ POST /v1/offers/{id}/accept</code></div>
   <div class="wrap">
     <div class="cols">
       <div><a class="mark" href="#home"><i aria-hidden="true"><b></b><b></b><b></b><b></b></i>Vyant</a><p class="muted" style="margin-top:10px;max-width:26ch">Capital Infrastructure for platforms. One application, many lenders.</p></div>
-      <div><h4>Platforms</h4><ul><li><a href="#platforms" data-sec="p-infra">Capital Infrastructure</a></li><li><a href="#platforms" data-sec="p-launch">Ways to launch</a></li><li><a href="#platforms" data-sec="p-econ">Economics</a></li></ul></div>
+      <div><h4>Platforms</h4><ul><li><a href="#platforms" data-sec="p-infra">Capital Infrastructure</a></li><li><a href="#platforms" data-sec="p-launch">Ways to launch</a></li><li><a href="#platforms" data-sec="p-econ">Economics</a></li><li><a href="#platforms" data-sec="p-faq">FAQ</a></li></ul></div>
       <div><h4>Products</h4><ul><li><a href="#products" data-sec="pr-stack">Capital stack</a></li><li><a href="#products" data-sec="pr-list">All products</a></li><li><a href="#products" data-sec="pr-abl">Asset-based lending</a></li></ul></div>
       <div><h4>Capital Providers</h4><ul><li><a href="#capital" data-sec="c-lenders">For lenders</a></li><li><a href="#capital" data-sec="c-suite">Underwriting Suite</a></li><li><a href="#capital" data-sec="c-join">How to join</a></li></ul></div>
-      <div><h4>Resources</h4><ul><li><a href="#resources" data-sec="r-dev">Developer portal</a></li><li><a href="#resources" data-sec="r-guides">Guides</a></li><li><a href="#resources" data-sec="r-faq">FAQ</a></li></ul></div>
+      <div><h4>Resources</h4><ul><li><a href="#resources" data-sec="r-dev">Developer portal</a></li><li><a href="#resources" data-sec="r-toolkit">Launch toolkit</a></li></ul></div>
       <div><h4>About</h4><ul><li><a href="#about" data-sec="a-co">Company</a></li><li><a href="#about" data-sec="a-team">Team</a></li><li><a href="#about" data-sec="a-careers">Careers</a></li></ul></div>
     </div>
     <p class="legal">Vyant is not a lender. Financing is provided by partner lenders, who make their own credit decisions. All offers are subject to approval, and terms vary. Examples and figures marked illustrative are not offers of credit. All applications are subject to lender review and approval.</p>
