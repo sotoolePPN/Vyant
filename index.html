@@ -235,6 +235,11 @@ details p{color:var(--muted);margin-top:10px;max-width:68ch}
 .prod>div{display:grid;gap:8px}
 .prod p{color:var(--muted);font-size:.96rem}
 .prod .use{font-size:.86rem;color:var(--ink)}
+.prod .badge{justify-self:start;font-size:.76rem;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--tint);color:var(--ink)}
+.facts{margin:6px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;border-top:1px solid var(--line);padding-top:12px}
+.facts dt{color:var(--muted);font-size:.78rem}
+.facts dd{margin:2px 0 0;font-size:.9rem;font-weight:500}
+@media (max-width:480px){.facts{grid-template-columns:1fr}}
 pre.code{background:var(--ink);color:var(--bg);border-radius:14px;padding:20px;overflow-x:auto;font:500 .84rem/1.6 ui-monospace,Menlo,Consolas,monospace;margin:0}
 .people{display:grid;grid-template-columns:repeat(5,1fr);gap:18px}
 .people div{padding-top:14px;border-top:2px solid var(--ink)}
@@ -291,7 +296,13 @@ footer .fine nav{display:flex;flex-wrap:wrap;gap:6px 20px}
           <a href="#products" data-sec="pr-list"><strong>Revenue-based loans</strong><span>Repayment that follows sales</span></a>
           <a href="#products" data-sec="pr-list"><strong>Inventory financing</strong><span>Stock and purchasing</span></a>
           <a href="#products" data-sec="pr-list"><strong>Invoice financing</strong><span>Advance on unpaid invoices</span></a>
+          <a href="#products" data-sec="pr-list"><strong>Short-term loan</strong><span>Fast cash for gaps and one-off costs</span></a>
+          <a href="#products" data-sec="pr-list"><strong>Equipment financing</strong><span>Machinery, vehicles and tools</span></a>
+          <a href="#products" data-sec="pr-list"><strong>Payment cards</strong><span>Spend, expense tracking and business credit</span></a>
+          <a href="#products" data-sec="pr-list"><strong>SBA loans</strong><span>Government-backed, long-term bank lending</span></a>
+          <a href="#products" data-sec="pr-list"><strong>Acquisition loans</strong><span>Buying a business or franchise</span></a>
           <a href="#products" data-sec="pr-abl"><strong>Asset-based lending</strong><span>Facilities from about $50K, without field exams</span></a>
+          <a href="#products" data-sec="pr-faq"><strong>Customer FAQ</strong><span>What business owners ask before they apply</span></a>
         </div></div>
       <div class="item"><button data-go="capital" aria-haspopup="true">Capital Providers</button>
         <div class="menu">
@@ -510,7 +521,7 @@ POST /v1/offers/{id}/accept</code></div>
     <div class="head"><h2>Three layers, one integration</h2></div>
     <div class="grid g3">
       <div class="plain"><h3>Technology</h3><p>Data aggregation, the AI Capital Advisor, multi-lender orchestration and the Live Collateral Record, reached through a hosted site, an SDK or an API.</p></div>
-      <div class="plain"><h3>Products</h3><p>Lines of credit, term loans, revenue-based loans, inventory financing and invoice financing, with several lenders competing on each.</p></div>
+      <div class="plain"><h3>Products</h3><p>Lines of credit, term loans, revenue-based loans, inventory and invoice financing, equipment financing, payment cards, SBA and acquisition loans, with several lenders competing on each.</p></div>
       <div class="plain"><h3>Turn-key program</h3><p>A contracted lender panel, compliance handled by the lenders, revenue share, monitoring, reporting and launch support.</p></div>
     </div>
   </div></div>
@@ -580,13 +591,33 @@ POST /v1/offers/{id}/accept</code></div>
   </div></div>
   <div class="band" id="pr-list"><div class="wrap">
     <div class="head"><h2>Products on the panel</h2><p class="lede">Multiple lenders compete on every product. Availability depends on your lender panel.</p></div>
+    <h3 style="margin-bottom:18px">Working capital</h3>
     <div class="grid g2">
-      <div class="prod"><i style="background:var(--l1)"></i><div><h3>Line of credit</h3><p>Revolving access to funds. Draw when needed and pay for what is used.</p><p class="use">Used for payroll timing, slow weeks and day-to-day working capital.</p></div></div>
-      <div class="prod"><i style="background:var(--l3)"></i><div><h3>Term loan</h3><p>A fixed amount repaid on a fixed schedule.</p><p class="use">Used for equipment, new locations and planned growth.</p></div></div>
-      <div class="prod"><i style="background:var(--l2)"></i><div><h3>Revenue-based loans</h3><p>An advance repaid as a share of sales, so repayment slows when revenue does.</p><p class="use">Used by businesses with card or platform revenue and uneven months.</p></div></div>
-      <div class="prod"><i style="background:var(--l2)"></i><div><h3>Inventory financing</h3><p>Funds stock and supplier orders ahead of the sales they produce.</p><p class="use">Used by sellers and distributors before peak season.</p></div></div>
-      <div class="prod"><i style="background:var(--l4)"></i><div><h3>Invoice financing</h3><p>An advance on unpaid invoices, repaid when the customer pays.</p><p class="use">Used by businesses that sell on 30 to 90 day terms.</p></div></div>
+      <div class="prod"><i style="background:var(--l1)"></i><div><h3>Line of credit</h3><p>Revolving access to funds. Draw when needed and pay for what is used.</p><p class="use">Used for payroll timing, slow weeks and day-to-day working capital.</p>
+        <dl class="facts"><div><dt>Typical size</dt><dd>$10K–$500K</dd></div><div><dt>Funding</dt><dd>As little as 2 days</dd></div><div><dt>Repayment</dt><dd>Interest only on what is drawn</dd></div></dl></div></div>
+      <div class="prod"><i style="background:var(--l1)"></i><div><h3>Short-term loan</h3><p>A lump sum repaid over months rather than years, approved on recent cash flow.</p><p class="use">Used for unexpected costs, short projects and opportunities that will not wait.</p>
+        <dl class="facts"><div><dt>Typical size</dt><dd>$5K–$500K</dd></div><div><dt>Funding</dt><dd>As little as 2 days</dd></div><div><dt>Repayment</dt><dd>Weekly or daily, 3–18 months</dd></div></dl></div></div>
+      <div class="prod"><i style="background:var(--l2)"></i><div><h3>Revenue-based loans</h3><p>An advance repaid as a share of sales, so repayment slows when revenue does.</p><p class="use">Used by businesses with card or platform revenue and uneven months.</p>
+        <dl class="facts"><div><dt>Typical size</dt><dd>$10K–$1M</dd></div><div><dt>Funding</dt><dd>As little as 2 days</dd></div><div><dt>Repayment</dt><dd>A fixed share of sales</dd></div></dl></div></div>
+      <div class="prod"><i style="background:var(--l4)"></i><div><h3>Invoice financing</h3><p>An advance on unpaid invoices, repaid when the customer pays.</p><p class="use">Used by businesses that sell on 30 to 90 day terms.</p>
+        <dl class="facts"><div><dt>Typical size</dt><dd>Up to 90% of invoice value</dd></div><div><dt>Funding</dt><dd>As little as 2 days</dd></div><div><dt>Repayment</dt><dd>When the invoice is paid</dd></div></dl></div></div>
+      <div class="prod"><i style="background:var(--l2)"></i><div><h3>Inventory financing</h3><p>Funds stock and supplier orders ahead of the sales they produce.</p><p class="use">Used by sellers and distributors before peak season.</p>
+        <dl class="facts"><div><dt>Typical size</dt><dd>$25K–$2M</dd></div><div><dt>Funding</dt><dd>3–10 days</dd></div><div><dt>Repayment</dt><dd>As stock sells, 3–12 months</dd></div></dl></div></div>
+      <div class="prod"><i style="background:var(--l1)"></i><div><h3>Payment cards</h3><p>Business cards with limits set from live platform and bank data, not a one-time snapshot.</p><p class="use">Used for everyday spend, tracking expenses and building business credit.</p>
+        <dl class="facts"><div><dt>Typical limit</dt><dd>$5K–$250K</dd></div><div><dt>Issued</dt><dd>Within days</dd></div><div><dt>Repayment</dt><dd>Monthly statement</dd></div></dl></div></div>
     </div>
+    <h3 style="margin:44px 0 18px">Growth and assets</h3>
+    <div class="grid g2">
+      <div class="prod"><i style="background:var(--l3)"></i><div><h3>Term loan</h3><p>A fixed amount repaid on a fixed schedule.</p><p class="use">Used for new locations, hiring and planned growth.</p>
+        <dl class="facts"><div><dt>Typical size</dt><dd>$25K–$2M</dd></div><div><dt>Funding</dt><dd>2–7 days</dd></div><div><dt>Repayment</dt><dd>Fixed monthly, 1–5 years</dd></div></dl></div></div>
+      <div class="prod"><i style="background:var(--l3)"></i><div><h3>Equipment financing</h3><p>Funds the purchase of equipment, with the equipment itself as collateral.</p><p class="use">Used for machinery, vehicles, kitchen fit-outs and technology.</p>
+        <dl class="facts"><div><dt>Typical size</dt><dd>$10K–$5M</dd></div><div><dt>Funding</dt><dd>2–7 days</dd></div><div><dt>Repayment</dt><dd>Fixed, over the asset's useful life</dd></div></dl></div></div>
+      <div class="prod"><i style="background:var(--l3)"></i><div><h3>SBA loans</h3><span class="badge">Bank programs</span><p>Government-guaranteed loans from bank lenders, including 7(a), 504 and SBA Express. The longest terms and lowest rates, with the most paperwork.</p><p class="use">Used for real estate, refinancing and large long-term investments.</p>
+        <dl class="facts"><div><dt>Typical size</dt><dd>Up to $5M</dd></div><div><dt>Funding</dt><dd>1–3 months</dd></div><div><dt>Repayment</dt><dd>Monthly, up to 25 years</dd></div></dl></div></div>
+      <div class="prod"><i style="background:var(--l4)"></i><div><h3>Acquisition loans</h3><p>Financing to buy an existing business or franchise, sized on the target's cash flow.</p><p class="use">Used by franchise owners and operators buying out a competitor or partner.</p>
+        <dl class="facts"><div><dt>Typical size</dt><dd>$100K–$5M</dd></div><div><dt>Funding</dt><dd>30–60 days</dd></div><div><dt>Repayment</dt><dd>Monthly, 5–10 years</dd></div></dl></div></div>
+    </div>
+    <p class="small muted" style="margin-top:18px">Illustrative ranges, not offers of credit. Each lender sets its own amounts, rates and terms, and approval depends on the business's profile.</p>
   </div></div>
   <div class="band tint" id="pr-abl"><div class="wrap">
     <div class="head"><h2>Asset-based lending without field exams</h2><p class="lede">Traditional asset-based lending carries fixed costs that only multi-million facilities can absorb. Vyant replaces them with platform data, which makes facilities from about $50K viable.</p></div>
@@ -600,6 +631,15 @@ POST /v1/offers/{id}/accept</code></div>
       </tbody>
     </table></div>
     <p class="small muted" style="margin-top:16px">Describes the process as designed. Credit decisions remain with each lender.</p>
+  </div></div>
+  <div class="band" id="pr-faq"><div class="wrap" style="max-width:820px">
+    <div class="head"><h2>Questions your customers ask</h2><p class="lede">Shown in the hosted site and SDK flow, so business owners get answers before they apply.</p></div>
+    <details open><summary>Will applying affect my credit score?</summary><p>No. Checking your offers uses the data you connect and does not affect your personal credit score. If you accept an offer, the lender may run a hard credit inquiry, depending on the product.</p></details>
+    <details><summary>What do lenders look at?</summary><p>Mainly monthly revenue, time in business, industry, business type and credit history. The most common reasons for a decline are low or irregular revenue, a short trading history and a low credit score. Because several lenders review each application, a decline from one does not end it.</p></details>
+    <details><summary>How often will I make repayments?</summary><p>It depends on the product and the lender. Revenue-based loans and short-term loans are often repaid daily or weekly. Term loans, equipment and SBA loans are usually monthly. Businesses with longer history and stronger credit generally get less frequent payments and more options.</p></details>
+    <details><summary>What does APR mean?</summary><p>APR is the yearly cost of borrowing, including interest and most fees, shown as a percentage. It lets you compare offers that have different terms and fee structures. As a simple example, $10,000 borrowed at 10% APR for one year, with no repayments, would cost $1,000.</p></details>
+    <details><summary>What is the difference between secured and unsecured financing?</summary><p>Secured financing is backed by collateral, such as equipment, inventory, invoices or property. It usually comes with larger amounts and lower rates. Unsecured financing needs no specific collateral, though lenders often ask for a personal guarantee.</p></details>
+    <details><summary>How are offers ranked?</summary><p>Offers are shown side by side with their cost, amount and repayment terms, so you can compare them on equal footing. Vyant is paid by lenders when financing is funded. You never pay Vyant to apply.</p></details>
   </div></div>
 </section>
 
@@ -680,7 +720,7 @@ POST /v1/offers/{id}/accept</code></div>
     <div class="head"><h2>Questions lenders ask</h2></div>
     <details open><summary>Who makes the credit decision?</summary><p>You do, against your own credit box and policies. Vyant matches applications to programs and ranks offers for the customer.</p></details>
     <details><summary>Does Vyant lend or hold loans?</summary><p>No. Vyant takes no credit risk and holds no loans. Financing is provided by the lenders on the network.</p></details>
-    <details><summary>Which products can we offer?</summary><p>Lines of credit, term loans, revenue-based loans, inventory financing, invoice financing and asset-based facilities. You can join with one program and add more.</p></details>
+    <details><summary>Which products can we offer?</summary><p>Lines of credit, short-term and term loans, revenue-based loans, inventory and invoice financing, equipment financing, payment cards, SBA and acquisition loans, and asset-based facilities. You can join with one program and add more.</p></details>
     <details><summary>Do we need an engineering team?</summary><p>No. Banks without API capacity join through the Underwriting Suite.</p></details>
     <details><summary>What do we receive with each application?</summary><p>Platform sales and payout data, bank and accounting data, bureau and registry checks, and the financing need the customer selected.</p></details>
     <details><summary>How is Vyant paid?</summary><p>Lenders pay fees tied to processed applications and funded financing. We share the schedule when we discuss your program.</p></details>
