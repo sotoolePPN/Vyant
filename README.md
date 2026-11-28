@@ -1,6 +1,9 @@
 # Vyant website
 
-Static single-page site for Vyant, served from `index.html`. No build step.
+Static single-page site for Vyant. Edit `index.html` only.
+
+Each section has a clean address (vyant.ai/platforms/, /products/, /capital/, /resources/, /about/, /legal/).
+After changing `index.html`, run `./make-pages.sh` to copy it into those folders and `404.html`, then commit everything.
 
 ## Publish with GitHub Pages
 
