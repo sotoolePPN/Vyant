@@ -177,7 +177,10 @@ h2.lines span{display:block}
 .verts{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
 .verts>div{display:grid;gap:6px;align-content:start}
 .verts p{color:var(--muted);font-size:.97rem}
+.verts.abl3{grid-template-columns:repeat(3,1fr);gap:32px}
+.verts.abl3 h3{font-size:1.15rem}
 @media (max-width:900px){.verts{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:900px){.verts.abl3{grid-template-columns:1fr}}
 @media (max-width:560px){.verts{grid-template-columns:1fr}}
 .infra .tier h3{display:flex;align-items:center;gap:10px}
 ol.steps.iconed li{grid-template-columns:auto 1fr;column-gap:12px;align-items:center}
@@ -590,7 +593,7 @@ POST /v1/offers/{id}/accept</code></div>
     </div>
   </div></div>
   <div class="band" id="pr-list"><div class="wrap">
-    <div class="head"><h2>Products on the panel</h2><p class="lede">Multiple lenders compete on every product. Availability depends on your lender panel.</p></div>
+    <div class="head"><h2>Funding solutions</h2><p class="lede">Funding solutions to fit different needs, business dynamics and time horizons.</p></div>
     <h3 style="margin-bottom:18px">Working capital</h3>
     <div class="grid g2">
       <div class="prod"><i style="background:var(--l1)"></i><div><h3>Line of credit</h3><p>Revolving access to funds. Draw when needed and pay for what is used.</p><p class="use">Used for payroll timing, slow weeks and day-to-day working capital.</p>
@@ -620,17 +623,12 @@ POST /v1/offers/{id}/accept</code></div>
     <p class="small muted" style="margin-top:18px">Illustrative ranges, not offers of credit. Each lender sets its own amounts, rates and terms, and approval depends on the business's profile.</p>
   </div></div>
   <div class="band tint" id="pr-abl"><div class="wrap">
-    <div class="head"><h2>Asset-based lending without field exams</h2><p class="lede">Traditional asset-based lending carries fixed costs that only multi-million facilities can absorb. Vyant replaces them with platform data, which makes facilities from about $50K viable.</p></div>
-    <div class="tablewrap"><table>
-      <thead><tr><th>Traditional fixed cost</th><th>Vyant replaces it with</th></tr></thead>
-      <tbody>
-        <tr><th style="width:36%">Field exams</th><td class="v">Collateral verified at the source from platform sales, inventory and payout data</td></tr>
-        <tr><th>Borrowing-base certificates</th><td class="v">A live borrowing base, recalculated continuously from connected data</td></tr>
-        <tr><th>Lien searches and intercreditors</th><td class="v">A registry check across lenders, plus legal control of collateral where available</td></tr>
-        <tr><th>Lockboxes and cash monitoring</th><td class="v">Platform payouts routed to the lender or a controlled account</td></tr>
-      </tbody>
-    </table></div>
-    <p class="small muted" style="margin-top:16px">Describes the process as designed. Credit decisions remain with each lender.</p>
+    <div class="head"><h2>Asset-based facilities in days, not weeks</h2><p class="lede">Traditional asset-based lending requires extensive documentation and physical field exams. With Vyant, our lending partners leverage your data to eliminate paperwork and reduce time to decision.</p></div>
+    <div class="verts abl3">
+      <div><span class="ico-tile"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h4"/></svg></span><h3>Digital applications</h3><p>The business applies inside its platform in minutes. Sales, banking and accounting data connect directly, replacing the document pack, uploads and back-and-forth with the lender.</p></div>
+      <div><span class="ico-tile"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></span><h3>No field exams</h3><p>Receivables and inventory are verified at the source from platform sales, inventory and payout data, so no one needs to visit on site. A registry check across lenders flags existing liens before the facility is set up.</p></div>
+      <div><span class="ico-tile"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.6-4.5L4 8"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.6 4.5L20 16"/><path d="M20 20v-4h-4"/></svg></span><h3>Automated borrowing base</h3><p>A live borrowing base is recalculated continuously from connected data, replacing monthly borrowing-base certificates. Platform payouts can be routed to the lender or a controlled account, in place of lockboxes.</p></div>
+    </div>
   </div></div>
   <div class="band" id="pr-faq"><div class="wrap" style="max-width:820px">
     <div class="head"><h2>Questions your customers ask</h2><p class="lede">Shown in the hosted site and SDK flow, so business owners get answers before they apply.</p></div>
