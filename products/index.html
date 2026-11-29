@@ -160,6 +160,16 @@ ul.ticks li::before{content:"";position:absolute;left:0;top:.5em;width:10px;heig
 @media (max-width:900px){.infra .tiers{grid-template-columns:1fr}}
 h2.lines span{display:block}
 @media (min-width:700px){h2.lines span{white-space:nowrap}}
+/* products page header graphic */
+.pagehead.withart{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:start}
+.pagehead.withart h1{max-width:16ch}
+@media (max-width:900px){.pagehead.withart{grid-template-columns:1fr;gap:32px}}
+.pstack{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px;display:grid;gap:14px;max-width:420px;width:100%;justify-self:end;box-shadow:0 24px 48px -30px rgba(14,27,61,.35)}
+@media (max-width:900px){.pstack{justify-self:start}}
+.pstack-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.pstack-top b{font-weight:600}
+.pstack-top span{color:var(--muted);font-size:.82rem}
+.pstack-layers{display:flex;flex-direction:column;gap:3px}
 /* icons */
 .ico{width:24px;height:24px;fill:none;stroke:var(--brand);stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .ico-tile{display:inline-grid;place-items:center;width:46px;height:46px;border-radius:12px;background:var(--tint);margin-bottom:6px}
@@ -554,12 +564,25 @@ POST /v1/offers/{id}/accept</code></div>
 
 <!-- ================= PRODUCTS ================= -->
 <section data-view="products">
-  <div class="wrap pagehead">
-    <h1>Financing built as a stack, not a single loan</h1>
-    <p class="lede">Each business gets a set of products sized to its cash flows and re-optimized as its data changes. Lenders on the panel compete to fill each layer.</p>
+  <div class="wrap pagehead withart">
+    <div>
+      <h1>Financing built as a stack, not a single loan</h1>
+      <p class="lede">Each business gets a set of products sized to its cash flows and re-optimized as its data changes. Lenders on the panel compete to fill each layer.</p>
+    </div>
+    <figure class="pstack" aria-label="Illustrative capital stack for a wholesale distributor: four products from four lenders, $1.3M in total">
+      <div class="pstack-top"><b>Example capital stack</b><span>Wholesale distributor</span></div>
+      <div class="pstack-layers">
+        <div class="layer" data-k="abl" style="height:88px"><strong>Asset-based facility</strong><span>$600K, Lender E</span></div>
+        <div class="layer" data-k="inv" style="height:66px"><strong>Inventory financing</strong><span>$350K, Lender C</span></div>
+        <div class="layer" data-k="term" style="height:48px"><strong>Term loan</strong><span>$150K, Lender B</span></div>
+        <div class="layer" data-k="loc" style="height:54px"><strong>Line of credit</strong><span>$200K, Lender A</span></div>
+      </div>
+      <div class="total"><span class="small muted">4 products from 4 lenders, one application</span><b>$1.3M</b></div>
+      <figcaption class="small muted">Illustrative example. Each layer is funded by a different lender.</figcaption>
+    </figure>
   </div>
   <div class="band tint" id="pr-stack"><div class="wrap">
-    <div class="head"><h2>The AI Capital Advisor</h2><p class="lede">It recommends. The business owner decides. Lenders make the credit decisions.</p></div>
+    <div class="head"><h2>The AI Capital Advisor</h2><p class="lede">An Advisor built to help customers meet their business objectives. By evaluating business performance, cash flow dynamics and growth needs, the Capital Advisor recommends a combination of funding facilities that provides the capital need at the best terms.</p></div>
     <div class="grid g3">
       <div class="card"><h3>What it reads</h3><ul class="ticks"><li>Sales, inventory and payout data from your platform</li><li>Bank and accounting data</li><li>Forward cash-flow projections</li><li>Existing debt and credit profile</li></ul></div>
       <div class="card"><h3>What it builds</h3><ul class="ticks"><li>A line for working capital</li><li>Inventory financing for stock</li><li>Invoice financing for receivables</li><li>A term loan for growth</li><li>An asset-based facility for larger capacity</li></ul></div>
