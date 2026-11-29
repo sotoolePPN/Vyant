@@ -160,9 +160,40 @@ ul.ticks li::before{content:"";position:absolute;left:0;top:.5em;width:10px;heig
 @media (max-width:900px){.infra .tiers{grid-template-columns:1fr}}
 h2.lines span{display:block}
 @media (min-width:700px){h2.lines span{white-space:nowrap}}
+/* icons */
+.ico{width:24px;height:24px;fill:none;stroke:var(--brand);stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.ico-tile{display:inline-grid;place-items:center;width:46px;height:46px;border-radius:12px;background:var(--tint);margin-bottom:6px}
+.band.tint .ico-tile{background:var(--surface)}
+.verts{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.verts>div{display:grid;gap:6px;align-content:start}
+.verts p{color:var(--muted);font-size:.97rem}
+@media (max-width:900px){.verts{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.verts{grid-template-columns:1fr}}
+.infra .tier h3{display:flex;align-items:center;gap:10px}
+ol.steps.iconed li{grid-template-columns:auto 1fr;column-gap:12px;align-items:center}
+ol.steps.iconed li>.ico{justify-self:end;width:28px;height:28px}
+ol.steps.iconed li>h4,ol.steps.iconed li>p{grid-column:1/-1}
+/* program dashboard (illustrative) */
+.dash{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px;display:grid;gap:16px;box-shadow:0 24px 48px -30px rgba(14,27,61,.35)}
+.dash-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.dash-top b{font-weight:600}
+.dash-top span{color:var(--muted);font-size:.82rem}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.kpis div{background:var(--bg);border-radius:10px;padding:10px 12px;display:grid;gap:2px}
+.kpis small{color:var(--muted);font-size:.74rem;line-height:1.3}
+.kpis b{font:700 1.2rem var(--display);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+@media (max-width:560px){.kpis{grid-template-columns:repeat(2,1fr)}}
+.dash .ctitle{font-size:.82rem;color:var(--muted);margin-bottom:6px}
+.dash svg.chart{width:100%;height:auto;display:block;overflow:visible}
+.dash svg.chart text{fill:var(--muted);font:500 10px var(--body);font-variant-numeric:tabular-nums}
+.dash svg.chart .grid{stroke:var(--line);stroke-width:1}
+.dash svg.chart .col{fill:var(--brand)}
+.dash svg.chart g.b:hover .col{opacity:.8}
+.dash svg.chart text.val{fill:var(--ink);font-weight:600}
+.dash figcaption{color:var(--muted);font-size:.78rem}
 /* stats */
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
-.stats div{display:grid;gap:6px;align-content:start}
+.stats>div{display:grid;gap:6px;align-content:start}
 .stats b{font:700 clamp(2rem,3.2vw,2.6rem) var(--display);letter-spacing:-0.04em;line-height:1}
 .stats p{font-size:.97rem;max-width:30ch}
 .stats small{color:var(--muted);font-size:.78rem}
@@ -283,13 +314,12 @@ footer .fine nav{display:flex;flex-wrap:wrap;gap:6px 20px}
     <nav class="main" id="nav" aria-label="Main">
       <div class="item"><button data-go="platforms" aria-haspopup="true">Platforms</button>
         <div class="menu">
-          <a href="/platforms/" data-sec="p-infra"><strong>Capital Infrastructure</strong><span>Technology, products and a turn-key program</span></a>
-          <a href="/platforms/" data-sec="p-why"><strong>Why a lender panel</strong><span>More approvals, more funding, no credit risk</span></a>
-          <a href="/platforms/" data-sec="p-types"><strong>Who we work with</strong><span>Vertical SaaS, payments, marketplaces, accounting</span></a>
-          <a href="/platforms/" data-sec="p-launch"><strong>Three ways to launch</strong><span>Hosted, SDK or API</span></a>
-          <a href="/platforms/" data-sec="p-included"><strong>What's included</strong><span>Data, orchestration, monitoring, reporting</span></a>
-          <a href="/platforms/" data-sec="p-econ"><strong>Economics</strong><span>Revenue share on every funded financing</span></a>
-          <a href="/platforms/" data-sec="p-faq"><strong>FAQ</strong><span>Common questions from platforms</span></a>
+          <a href="/" data-sec="h-infra"><strong>Capital Infrastructure</strong><span>Technology, products and a turn-key program</span></a>
+          <a href="/" data-sec="h-who"><strong>Who we work with</strong><span>Vertical SaaS, payments, marketplaces, accounting</span></a>
+          <a href="/" data-sec="h-multi"><strong>Why multiple lenders</strong><span>More approvals, more funding, better terms</span></a>
+          <a href="/" data-sec="h-launch"><strong>Ways to launch</strong><span>Hosted, SDK or API</span></a>
+          <a href="/" data-sec="h-econ"><strong>Economics</strong><span>Revenue share and program reporting</span></a>
+          <a href="/" data-sec="h-faq"><strong>FAQ</strong><span>Common questions from platforms</span></a>
         </div></div>
       <div class="item"><button data-go="products" aria-haspopup="true">Products</button>
         <div class="menu">
@@ -365,6 +395,18 @@ footer .fine nav{display:flex;flex-wrap:wrap;gap:6px 20px}
     </div>
   </div>
 
+  <div class="band line" id="h-who">
+    <div class="wrap">
+      <div class="head"><h2>Who we work with</h2><p class="lede">Platforms that own the small business relationship and see its data every day.</p></div>
+      <div class="verts">
+        <div><span class="ico-tile"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/><path d="M8 13h8M8 16.5h5"/></svg></span><h4>Vertical SaaS</h4><p>Software that runs restaurants, trades, clinics, salons and shops.</p></div>
+        <div><span class="ico-tile"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6.5 15h4"/></svg></span><h4>Payments</h4><p>Processors and payment facilitators with daily settlement data.</p></div>
+        <div><span class="ico-tile"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 8h13l-1 12.5h-11z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg></span><h4>Marketplaces</h4><p>Commerce platforms whose sellers carry inventory and receivables.</p></div>
+        <div><span class="ico-tile"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><path d="M8.5 6.5h7v3h-7z"/><path d="M9 14h.01M12 14h.01M15 14h.01M9 17.5h.01M12 17.5h.01M15 17.5h.01"/></svg></span><h4>Accounting and banking tools</h4><p>Products that already hold the books and the cash position.</p></div>
+      </div>
+    </div>
+  </div>
+
   <div class="band tint">
     <div class="wrap">
       <div class="head">
@@ -390,11 +432,11 @@ footer .fine nav{display:flex;flex-wrap:wrap;gap:6px 20px}
         <div class="core">
           <h3>Vyant Capital Infrastructure</h3>
           <div class="tiers">
-            <div class="tier"><h3>Technology</h3><p>The systems that turn platform data into customer funding.</p>
+            <div class="tier"><h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7.5L3.5 12 8 16.5M16 7.5l4.5 4.5-4.5 4.5M13.5 5l-3 14"/></svg>Technology</h3><p>The systems that turn platform data into customer funding.</p>
               <ul><li>Hosted site, SDK and API</li><li>Data aggregation across sales, banking, credit and accounting</li><li>Multi-lender orchestration</li><li>AI Capital Advisor, optimizing SMB finances</li></ul></div>
-            <div class="tier"><h3>Products</h3><p>Financing across the cash cycle, combined into one stack.</p>
+            <div class="tier"><h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 4.8-9 4.8-9-4.8z"/><path d="M3 12.2l9 4.8 9-4.8"/><path d="M3 16.4l9 4.8 9-4.8"/></svg>Products</h3><p>Financing across the cash cycle, combined into one stack.</p>
               <ul><li>Bank-grade term loans &amp; lines of credit</li><li>Revenue-based loans</li><li>Inventory, Invoice &amp; AR financing</li><li>Equipment financing</li><li>Payment cards</li></ul></div>
-            <div class="tier"><h3>Turn-key program</h3><p>The operating side of a capital business, already in place.</p>
+            <div class="tier"><h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4.5"/><path d="M11.3 11.7L20 3M16.5 6.5l3 3M14 9l2 2"/></svg>Turn-key program</h3><p>The operating side of a capital business, already in place.</p>
               <ul><li>Launch support, live in as little as 2 weeks</li><li>Customized program design</li><li>Revenue share on funded financing</li><li>Program monitoring and reporting</li><li>No credit or compliance risk</li></ul></div>
           </div>
         </div>
@@ -464,80 +506,42 @@ POST /v1/offers/{id}/accept</code></div>
   <div class="band">
     <div class="wrap">
       <div class="head"><h2 class="lines"><span>Apply in 10 minutes.</span> <span>Get funded in as little as 2 days.</span></h2></div>
-      <ol class="steps">
-        <li><h4>Customer connects their data</h4><p>Platform transactions, banking, credit and accounting data replace paperwork.</p></li>
-        <li><h4>AI Advisor evaluates needs</h4><p>Products and amounts are sized to the business's cash flows.</p></li>
-        <li><h4>Orchestration of lenders &amp; products</h4><p>Each need goes to the lender programs whose credit box fits it.</p></li>
-        <li><h4>Fast closing and funding</h4><p>The customer compares offers and accepts in your platform, with funding in as little as 2 days.</p></li>
+      <ol class="steps iconed">
+        <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg><h4>Customer connects their data</h4><p>Platform transactions, banking, credit and accounting data replace paperwork.</p></li>
+        <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3.5l1.7 4.6 4.6 1.7-4.6 1.7L11 16.1l-1.7-4.6-4.6-1.7 4.6-1.7z"/><path d="M18.5 14.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg><h4>AI Advisor evaluates needs</h4><p>Products and amounts are sized to the business's cash flows.</p></li>
+        <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2.2"/><circle cx="5" cy="19" r="2.2"/><circle cx="19" cy="19" r="2.2"/><path d="M11 7l-4.9 10M13 7l4.9 10M7.2 19h9.6"/></svg><h4>Orchestration of lenders &amp; products</h4><p>Each need goes to the lender programs whose credit box fits it.</p></li>
+        <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2.5L4.5 13.5H11l-1 8 8.5-11H12z"/></svg><h4>Fast closing and funding</h4><p>The customer compares offers and accepts in your platform, with funding in as little as 2 days.</p></li>
       </ol>
     </div>
   </div>
 
-</section>
 
-<!-- ================= PLATFORMS ================= -->
-<section data-view="platforms">
-  <div class="wrap pagehead">
-    <h1>Capital Infrastructure for platforms</h1>
-    <p class="lede">Vyant is the capital layer a platform embeds once. It brings the technology, the financing products and a turn-key program, with a panel of lenders behind them. You get a financing business with no loans on your books.</p>
+  <div class="band tint" id="h-econ">
+    <div class="wrap split" style="align-items:center">
+      <div>
+        <div class="head" style="margin-bottom:24px"><h2>Earn on every funded financing</h2><p class="lede">You share in the revenue on every financing funded through your platform, including renewals. Lenders pay Vyant when they fund. You put up no capital.</p></div>
+        <ul class="ticks">
+          <li>Revenue share on every funded financing, including renewals</li>
+          <li>No capital required and no loans on your books</li>
+          <li>A live dashboard for applications, approvals, funded volume and revenue</li>
+        </ul>
+        <div class="row" style="margin-top:28px"><a class="btn" href="#" data-sec="contact">Ask for a program proposal</a></div>
+      </div>
+      <figure class="dash" aria-label="Illustrative program dashboard">
+        <div class="dash-top"><b>Program performance</b><span>Jun to Nov 2026</span></div>
+        <div class="kpis">
+          <div><small>Applications</small><b>1,284</b></div>
+          <div><small>Approval rate</small><b>71%</b></div>
+          <div><small>Funded volume</small><b>$8.6M</b></div>
+          <div><small>Your revenue share</small><b>$172K</b></div>
+        </div>
+        <div><p class="ctitle">Funded volume by month</p><svg class="chart" viewBox="0 0 320 140" role="img" aria-label="Funded volume by month, June to November 2026: 0.6, 0.9, 1.2, 1.5, 1.9 and 2.5 million dollars"><line class="grid" x1="30" x2="316" y1="120.0" y2="120.0"/><text x="24" y="123.5" text-anchor="end">$0M</text><line class="grid" x1="30" x2="316" y1="84.0" y2="84.0"/><text x="24" y="87.5" text-anchor="end">$1M</text><line class="grid" x1="30" x2="316" y1="48.0" y2="48.0"/><text x="24" y="51.5" text-anchor="end">$2M</text><line class="grid" x1="30" x2="316" y1="12.0" y2="12.0"/><text x="24" y="15.5" text-anchor="end">$3M</text><g class="b"><title>Jun 2026: $0.6M funded</title><rect class="col" x="38.8" y="98.4" width="30" height="21.6" rx="4"/><rect class="col" x="38.8" y="116.0" width="30" height="4"/><rect x="30.0" y="12" width="47.7" height="108" fill="transparent"/><text x="53.8" y="135" text-anchor="middle">Jun</text></g><g class="b"><title>Jul 2026: $0.9M funded</title><rect class="col" x="86.5" y="87.6" width="30" height="32.4" rx="4"/><rect class="col" x="86.5" y="116.0" width="30" height="4"/><rect x="77.7" y="12" width="47.7" height="108" fill="transparent"/><text x="101.5" y="135" text-anchor="middle">Jul</text></g><g class="b"><title>Aug 2026: $1.2M funded</title><rect class="col" x="134.2" y="76.8" width="30" height="43.2" rx="4"/><rect class="col" x="134.2" y="116.0" width="30" height="4"/><rect x="125.3" y="12" width="47.7" height="108" fill="transparent"/><text x="149.2" y="135" text-anchor="middle">Aug</text></g><g class="b"><title>Sep 2026: $1.5M funded</title><rect class="col" x="181.8" y="66.0" width="30" height="54.0" rx="4"/><rect class="col" x="181.8" y="116.0" width="30" height="4"/><rect x="173.0" y="12" width="47.7" height="108" fill="transparent"/><text x="196.8" y="135" text-anchor="middle">Sep</text></g><g class="b"><title>Oct 2026: $1.9M funded</title><rect class="col" x="229.5" y="51.6" width="30" height="68.4" rx="4"/><rect class="col" x="229.5" y="116.0" width="30" height="4"/><rect x="220.7" y="12" width="47.7" height="108" fill="transparent"/><text x="244.5" y="135" text-anchor="middle">Oct</text></g><g class="b"><title>Nov 2026: $2.5M funded</title><rect class="col" x="277.2" y="30.0" width="30" height="90.0" rx="4"/><rect class="col" x="277.2" y="116.0" width="30" height="4"/><rect x="268.3" y="12" width="47.7" height="108" fill="transparent"/><text class="val" x="292.2" y="24.0" text-anchor="middle">$2.5M</text><text x="292.2" y="135" text-anchor="middle">Nov</text></g></svg></div>
+        <figcaption>Illustrative data, not actual results.</figcaption>
+      </figure>
+    </div>
   </div>
-  <div class="band line" id="p-infra"><div class="wrap">
-    <div class="head"><h2>Three layers, one integration</h2></div>
-    <div class="grid g3">
-      <div class="plain"><h3>Technology</h3><p>Data aggregation, the AI Capital Advisor, multi-lender orchestration and the Live Collateral Record, reached through a hosted site, an SDK or an API.</p></div>
-      <div class="plain"><h3>Products</h3><p>Lines of credit, term loans, revenue-based loans, inventory and invoice financing, equipment financing, payment cards, SBA and acquisition loans, with several lenders competing on each.</p></div>
-      <div class="plain"><h3>Turn-key program</h3><p>A contracted lender panel, compliance handled by the lenders, revenue share, monitoring, reporting and launch support.</p></div>
-    </div>
-  </div></div>
-  <div class="band tint" id="p-why"><div class="wrap">
-    <div class="head"><h2>Why platforms choose a panel</h2></div>
-    <div class="grid g3">
-      <div class="card"><h3>Higher approvals</h3><p>An application declined by one lender's credit box is still eligible for the others. Fewer of your customers leave with nothing.</p></div>
-      <div class="card"><h3>More funding per customer</h3><p>Lenders compete on amount and terms, and several products can be combined into one stack.</p></div>
-      <div class="card"><h3>Larger capital pools</h3><p>Banks, fintech lenders and private credit fund the panel, so supply grows with your program.</p></div>
-      <div class="card"><h3>Products that fit your vertical</h3><p>Sellers need inventory finance. Service businesses need a line. You are not limited to one lender's product.</p></div>
-      <div class="card"><h3>No credit risk</h3><p>Vyant holds no loans and neither do you. Credit decisions and balance sheets stay with the lenders.</p></div>
-      <div class="card"><h3>One integration</h3><p>Add lenders and products over time without new builds, contracts or compliance reviews for each.</p></div>
-    </div>
-  </div></div>
-  <div class="band" id="p-types"><div class="wrap">
-    <div class="head"><h2>Who we work with</h2><p class="lede">Platforms that own the small business relationship and see its data every day.</p></div>
-    <div class="grid g4">
-      <div class="plain"><h4>Vertical SaaS</h4><p>Software that runs restaurants, trades, clinics, salons and shops.</p></div>
-      <div class="plain"><h4>Payments</h4><p>Processors and payment facilitators with daily settlement data.</p></div>
-      <div class="plain"><h4>Marketplaces</h4><p>Commerce platforms whose sellers carry inventory and receivables.</p></div>
-      <div class="plain"><h4>Accounting and banking tools</h4><p>Products that already hold the books and the cash position.</p></div>
-    </div>
-  </div></div>
-  <div class="band tint" id="p-launch"><div class="wrap">
-    <div class="head"><h2>Three ways to launch</h2><p class="lede">Live in as little as 2 weeks. All three setups reach the same lender panel.</p></div>
-    <div class="tablewrap"><table>
-      <thead><tr><th></th><th>Hosted</th><th>SDK</th><th>API</th></tr></thead>
-      <tbody>
-        <tr><th>Customer experience</th><td>Branded financing site hosted by Vyant</td><td>Prebuilt components inside your platform, in your brand</td><td>Your own screens, end to end</td></tr>
-        <tr><th>You build</th><td>A link, banner or email</td><td>Component placement and theming</td><td>Application, offers, acceptance and account views</td></tr>
-        <tr><th>Engineering effort</th><td>No code</td><td>Low code</td><td>Fully custom</td></tr>
-        <tr><th>Data sharing</th><td>Customer connects accounts in the flow</td><td>Platform data passed for pre-qualified offers</td><td>Platform data passed for pre-qualified offers</td></tr>
-        <tr><th>Best for</th><td>Testing demand quickly</td><td>A native feel with little build</td><td>Full control of the journey</td></tr>
-      </tbody>
-    </table></div>
-  </div></div>
-  <div class="band" id="p-included"><div class="wrap split">
-    <div class="head" style="margin:0"><h2>What's included</h2><p class="lede">One integration covers the work that normally takes a lending team.</p></div>
-    <ul class="ticks">
-      <li><strong>Data aggregation</strong> across transactions, banking, credit and accounting</li>
-      <li><strong>AI Capital Advisor</strong> that recommends a stack for each customer</li>
-      <li><strong>Lender orchestration</strong> across every program on the panel</li>
-      <li><strong>Compliance</strong> handled by the lenders, with program monitoring built in</li>
-      <li><strong>Lender onboarding</strong>. New lenders and products appear without a new build</li>
-      <li><strong>Program reporting</strong> on applications, offers and funded volume</li>
-    </ul>
-  </div></div>
-  <div class="band tint" id="p-econ"><div class="wrap split">
-    <div class="head" style="margin:0"><h2>Economics</h2><p class="lede">You share in the revenue on every financing funded through your platform, including renewals. Lenders pay Vyant when they fund. You put up no capital.</p></div>
-    <div class="row" style="align-self:center"><a class="btn" href="#" data-sec="contact">Ask for a program proposal</a></div>
-  </div></div>
-  <div class="band" id="p-faq"><div class="wrap" style="max-width:820px">
+
+  <div class="band" id="h-faq"><div class="wrap" style="max-width:820px">
     <div class="head"><h2>Questions platforms ask</h2></div>
     <details open><summary>Do we take any credit risk?</summary><p>No. Loans are made and held by the lenders on the panel. Neither your platform nor Vyant puts loans on its balance sheet.</p></details>
     <details><summary>We already have an embedded lender. Can we still use Vyant?</summary><p>Talk to us. A common starting point is routing the applications your current lender declines or under-serves to the panel.</p></details>
@@ -812,7 +816,7 @@ POST /v1/offers/{id}/accept</code></div>
   <div class="wrap">
     <div class="cols">
       <div><a class="mark" href="/"><i aria-hidden="true"><b></b><b></b><b></b><b></b></i>Vyant</a><p class="muted" style="margin-top:10px;max-width:26ch">Capital Infrastructure for platforms. One application, many lenders.</p></div>
-      <div><h4>Platforms</h4><ul><li><a href="/platforms/" data-sec="p-infra">Capital Infrastructure</a></li><li><a href="/platforms/" data-sec="p-launch">Ways to launch</a></li><li><a href="/platforms/" data-sec="p-econ">Economics</a></li><li><a href="/platforms/" data-sec="p-faq">FAQ</a></li></ul></div>
+      <div><h4>Platforms</h4><ul><li><a href="/" data-sec="h-infra">Capital Infrastructure</a></li><li><a href="/" data-sec="h-launch">Ways to launch</a></li><li><a href="/" data-sec="h-econ">Economics</a></li><li><a href="/" data-sec="h-faq">FAQ</a></li></ul></div>
       <div><h4>Products</h4><ul><li><a href="/products/" data-sec="pr-stack">Capital stack</a></li><li><a href="/products/" data-sec="pr-list">All products</a></li><li><a href="/products/" data-sec="pr-abl">Asset-based lending</a></li></ul></div>
       <div><h4>Capital Providers</h4><ul><li><a href="/capital/" data-sec="c-lenders">For lenders</a></li><li><a href="/capital/" data-sec="c-suite">Underwriting Suite</a></li><li><a href="/capital/" data-sec="c-join">How to join</a></li></ul></div>
       <div><h4>Resources</h4><ul><li><a href="/resources/" data-sec="r-dev">Developer portal</a></li><li><a href="/resources/" data-sec="r-toolkit">Launch toolkit</a></li></ul></div>
@@ -828,7 +832,8 @@ POST /v1/offers/{id}/accept</code></div>
 
 <script>
 (function(){
-  var views=['home','platforms','products','capital','resources','about','legal'];
+  var views=['home','products','capital','resources','about','legal'];
+  var alias={platforms:'home'}; /* the Platforms page was merged into the home page */
   /* Clean addresses (vyant.ai/platforms/) on the live site; the preview viewer only allows #name, so it keeps those. */
   var usePaths=/(^|\.)vyant\.ai$|^localhost$|^127\.0\.0\.1$/.test(location.hostname);
   var pending=null, current=null;
@@ -837,24 +842,27 @@ POST /v1/offers/{id}/accept</code></div>
     var h=(location.hash||'').slice(1);
     if(usePaths){
       var seg=location.pathname.replace(/^\/+|\/+$/g,'').split('/')[0];
+      if(alias[seg]){ history.replaceState(null,'',pathFor(alias[seg])+location.hash); return alias[seg]; }
       if(views.indexOf(seg)>-1) return seg;
+      if(alias[h]) h=alias[h];
       if(views.indexOf(h)>-1){ history.replaceState(null,'',pathFor(h)); return h; }
       return 'home';
     }
+    if(alias[h]) return alias[h];
     return views.indexOf(h)>-1?h:'home';
   }
   function show(){
     var h=viewFromURL(); current=h;
     document.querySelectorAll('main>section[data-view]').forEach(function(s){s.classList.toggle('on',s.dataset.view===h)});
     document.querySelectorAll('.item>button').forEach(function(b){
-      if(b.dataset.go===h) b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current');
+      if((alias[b.dataset.go]||b.dataset.go)===h) b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current');
     });
     closeNav();
     var t=pending&&document.getElementById(pending); pending=null;
     if(t){ t.scrollIntoView(); } else { window.scrollTo(0,0); }
   }
   function go(v,sec){
-    pending=sec||null;
+    v=alias[v]||v; pending=sec||null;
     if(v===current){ show(); return; }
     if(usePaths){ history.pushState(null,'',pathFor(v)); show(); }
     else { location.hash=v; }
