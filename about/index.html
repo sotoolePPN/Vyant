@@ -194,6 +194,9 @@ ul.box .ok{width:16px;height:16px;fill:none;stroke:var(--brand);stroke-width:2.2
 .verts>div{display:grid;gap:6px;align-content:start}
 .verts p{color:var(--muted);font-size:.97rem}
 .verts.abl3{grid-template-columns:repeat(3,1fr);gap:32px}
+.card.conn{gap:12px}
+.card.conn .tagl{color:var(--ink);font-weight:600}
+.card.conn .lp{color:var(--ink);font-weight:600;font-size:.9rem;margin-top:4px}
 .verts.abl3 h3{font-size:1.15rem}
 @media (max-width:900px){.verts{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:900px){.verts.abl3{grid-template-columns:1fr}}
@@ -370,6 +373,7 @@ footer .fine nav{display:flex;flex-wrap:wrap;gap:6px 20px}
         <div class="menu">
           <a href="/capital/" data-sec="c-net"><strong>Lender network</strong><span>Platform distribution through one connection</span></a>
           <a href="/capital/" data-sec="c-lenders"><strong>Why lenders join</strong><span>Matched applications, standardized data, your decision</span></a>
+          <a href="/capital/" data-sec="c-connect"><strong>Ways to connect</strong><span>Hosted Capital, API or Underwriting Suite</span></a>
           <a href="/capital/" data-sec="c-suite"><strong>Underwriting Suite</strong><span>For banks that want to lend without an API build</span></a>
           <a href="/capital/" data-sec="c-join"><strong>How to join</strong><span>From first conversation to matched applications</span></a>
         </div></div>
@@ -718,22 +722,27 @@ POST /v1/offers/{id}/accept</code></div>
 
   <div class="band tint" id="c-who"><div class="wrap">
     <div class="head"><h2>Eligible capital providers</h2></div>
-    <div class="grid g3">
-      <div class="plain"><h3>Banks and credit unions</h3><p>Grow small business lending beyond the branch footprint, with cash-flow underwriting tools included.</p></div>
-      <div class="plain"><h3>Fintech lenders</h3><p>Add embedded distribution across many platforms through a single API connection.</p></div>
-      <div class="plain"><h3>Specialty finance</h3><p>Bring inventory, invoice and asset-based programs to businesses whose platform data proves the collateral.</p></div>
+    <div class="verts abl3">
+      <div><span class="ico-tile"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10l9-6 9 6"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8"/><path d="M3 20.5h18"/></svg></span><h3>Banks and credit unions</h3><p>Grow small business lending beyond the branch footprint, with cash-flow underwriting tools included.</p></div>
+      <div><span class="ico-tile"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/><path d="M9.3 13l2-2.2 1.6 1.5 2-2.6"/></svg></span><h3>Fintech lenders</h3><p>Add embedded distribution across many platforms through a single API connection.</p></div>
+      <div><span class="ico-tile"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7.5L12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5L12 12l8.5-4.5M12 12v9"/></svg></span><h3>Specialty finance</h3><p>Bring inventory, invoice and asset-based programs to businesses whose platform data proves the collateral.</p></div>
     </div>
   </div></div>
 
-  <div class="band" id="c-suite"><div class="wrap">
-    <div class="head"><h2>Two ways to connect</h2><p class="lede">Choose by how your team works today. Both receive the same applications.</p></div>
-    <div class="grid g2">
-      <div class="card"><h3>API integration</h3><p>For lenders with their own decisioning. Receive matched applications and data by API, return offers, and get notified when the customer accepts.</p>
-        <ul class="ticks"><li>Publish your credit box and products</li><li>Decide in your own systems</li><li>Change appetite as your book changes</li></ul></div>
-      <div class="card"><h3>Underwriting Suite</h3><p>For banks that want to lend through platforms without an API build. Your credit team works in the Suite, which is already connected to the network.</p>
-        <ul class="ticks"><li>Cash-flow underwriting on bank, platform and bureau data</li><li>Reason codes and adverse-action letters on every decision</li><li>Your credit box checked line by line</li></ul></div>
+  <div class="band" id="c-connect"><div class="wrap">
+    <div class="head"><h2>Ways to connect</h2><p class="lede">Choose by how your team works today. All three receive the same matched applications.</p></div>
+    <div class="grid g3">
+      <div class="card conn"><h3>Hosted Capital</h3><p class="tagl">Fast option for lenders to go live with Vyant.</p><p>Configure your program's credit criteria, pricing algorithm and offer engine in a secure environment on Vyant's platform.</p>
+        <p class="lp">Lending partners can:</p><ul class="ticks"><li>Configure multiple products, credit tiers and pricing formulas</li><li>Test the impact of each program configuration</li><li>Evaluate program performance</li><li>Tweak criteria as desired</li></ul></div>
+      <div class="card conn"><h3>API Integration</h3><p class="tagl">For lenders with automated decisioning capabilities.</p><p>Set up your program on the Vyant platform and integrate using our APIs to receive qualification requests, deliver offers and complete the underwriting process with applicants.</p>
+        <p class="lp">Lending partners can:</p><ul class="ticks"><li>Configure multiple programs on the Vyant platform</li><li>Efficiently receive application data and deliver pre-qualification offers</li><li>Receive underwriting submissions in digital format</li><li>Quickly modify to enhance program performance</li></ul></div>
+      <div class="card conn"><h3>Underwriting Suite</h3><p class="tagl">For banks that want to lend through platforms without an API build.</p><p>Your credit team works in the Suite, which is already connected to the Vyant network.</p>
+        <p class="lp">Lending partners can:</p><ul class="ticks"><li>Underwrite on bank, platform and bureau cash-flow data</li><li>Issue reason codes and adverse-action letters on every decision</li><li>Check each application against your credit box line by line</li></ul></div>
     </div>
-    <h3 style="margin:48px 0 20px">Inside the Underwriting Suite</h3>
+  </div></div>
+
+  <div class="band line" id="c-suite"><div class="wrap">
+    <div class="head"><h2>Underwriting Suite</h2><p class="lede">Cash-flow underwriting for banks and lenders, already connected to the Vyant network. Your credit team works in the Suite, from data to decision.</p></div>
     <ol class="steps" style="grid-template-columns:repeat(auto-fit,minmax(190px,1fr))">
       <li><h4>Data acquisition</h4><p>Bank, platform, bureau and registry data in one schema.</p></li>
       <li><h4>Scoring</h4><p>Bank, cash-flow and transaction models blended into one rating.</p></li>
@@ -748,7 +757,7 @@ POST /v1/offers/{id}/accept</code></div>
     <ol class="steps">
       <li><h4>Introduce your program</h4><p>Tell us what you lend, to whom, and where. We confirm the fit with platforms on the network.</p></li>
       <li><h4>Define your credit box</h4><p>Set products, ticket sizes, industries, pricing ranges and eligibility rules.</p></li>
-      <li><h4>Connect</h4><p>Integrate by API, or onboard your credit team to the Underwriting Suite.</p></li>
+      <li><h4>Connect</h4><p>Go live on Hosted Capital, integrate by API, or onboard your credit team to the Underwriting Suite.</p></li>
       <li><h4>Receive matched applications</h4><p>Start with the platforms and volumes you choose, then widen as results come in.</p></li>
     </ol>
   </div></div>
