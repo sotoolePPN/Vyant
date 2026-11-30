@@ -65,8 +65,9 @@ header.site{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:
 .mark i b:nth-child(4){background:var(--l1);width:100%}
 nav.main{display:flex;gap:2px;flex:1}
 .item{position:relative}
-.item>button{font:500 .98rem var(--body);background:none;border:0;color:var(--ink);padding:10px 12px;border-radius:8px;cursor:pointer}
-.item>button[aria-current="page"]{background:var(--tint)}
+.navlink{font:500 .98rem var(--body);color:var(--ink);padding:10px 12px;border-radius:8px;text-decoration:none}
+.navlink:hover{background:var(--tint)}
+.navlink[aria-current="page"]{background:var(--tint)}
 .menu{display:none;position:absolute;top:100%;left:0;width:330px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:8px;box-shadow:0 18px 40px -18px rgba(14,27,61,.35)}
 .item:hover .menu,.item:focus-within .menu,.item.open .menu{display:block}
 .menu a{display:block;padding:9px 12px;border-radius:9px;text-decoration:none}
@@ -79,7 +80,7 @@ nav.main{display:flex;gap:2px;flex:1}
   .bar .btn{display:none}
   nav.main{display:none;position:absolute;top:68px;left:0;right:0;background:var(--bg);border-bottom:1px solid var(--line);flex-direction:column;padding:8px 16px 16px;max-height:calc(100vh - 68px);overflow:auto}
   nav.main.open{display:flex}
-  .item>button{width:100%;text-align:left;font-weight:600}
+  .navlink{width:100%;font-weight:600}
   .menu{display:block;position:static;width:auto;border:0;box-shadow:none;background:none;padding:0 0 6px 8px}
   .menu a span{display:none}
 }
@@ -344,42 +345,11 @@ footer .fine nav{display:flex;flex-wrap:wrap;gap:6px 20px}
     <a class="mark" href="/" aria-label="Vyant home"><i aria-hidden="true"><b></b><b></b><b></b><b></b></i>Vyant</a>
     <button id="burger" aria-expanded="false" aria-controls="nav">Menu</button>
     <nav class="main" id="nav" aria-label="Main">
-      <div class="item"><button data-go="platforms" aria-haspopup="true">Platforms</button>
-        <div class="menu">
-          <a href="/" data-sec="h-infra"><strong>Capital Infrastructure</strong><span>Technology, products and a turn-key program</span></a>
-          <a href="/" data-sec="h-who"><strong>Who we work with</strong><span>Vertical SaaS, payments, marketplaces, accounting</span></a>
-          <a href="/" data-sec="h-multi"><strong>Why multiple lenders</strong><span>More approvals, more funding, better terms</span></a>
-          <a href="/" data-sec="h-launch"><strong>Ways to launch</strong><span>Hosted, SDK or API</span></a>
-          <a href="/" data-sec="h-econ"><strong>Economics</strong><span>Revenue share and program reporting</span></a>
-          <a href="/" data-sec="h-faq"><strong>FAQ</strong><span>Common questions from platforms</span></a>
-        </div></div>
-      <div class="item"><button data-go="products" aria-haspopup="true">Products</button>
-        <div class="menu">
-          <a href="/products/" data-sec="pr-stack"><strong>Capital Advisor</strong><span>AI that recommends the right mix of funding</span></a>
-          <a href="/products/" data-sec="pr-list"><strong>Funding Solutions</strong><span>Working capital, growth and asset financing</span></a>
-          <a href="/products/" data-sec="pr-abl"><strong>ABL</strong><span>Asset-based facilities in days, not weeks</span></a>
-          <a href="/products/" data-sec="pr-faq"><strong>Product FAQs</strong><span>What business owners ask before they apply</span></a>
-        </div></div>
-      <div class="item"><button data-go="capital" aria-haspopup="true">Capital Providers</button>
-        <div class="menu">
-          <a href="/capital/" data-sec="c-net"><strong>Lender network</strong><span>Platform distribution through one connection</span></a>
-          <a href="/capital/" data-sec="c-lenders"><strong>Why lenders join</strong><span>Matched applications, standardized data, your decision</span></a>
-          <a href="/capital/" data-sec="c-connect"><strong>Ways to connect</strong><span>Hosted Capital, API or Underwriting Suite</span></a>
-          <a href="/capital/" data-sec="c-suite"><strong>Underwriting Suite</strong><span>For banks that want to lend without an API build</span></a>
-          <a href="/capital/" data-sec="c-join"><strong>How to join</strong><span>From first conversation to matched applications</span></a>
-        </div></div>
-      <div class="item"><button data-go="resources" aria-haspopup="true">Resources</button>
-        <div class="menu">
-          <a href="/resources/" data-sec="r-dev"><strong>Developer portal</strong><span>API reference, SDK, sandbox, webhooks</span></a>
-          <a href="/resources/" data-sec="r-toolkit"><strong>Launch toolkit</strong><span>Best practices and templates to get started</span></a>
-        </div></div>
-      <div class="item"><button data-go="about" aria-haspopup="true">About</button>
-        <div class="menu">
-          <a href="/about/" data-sec="a-co"><strong>Company</strong><span>Why we are building Vyant</span></a>
-          <a href="/about/" data-sec="a-team"><strong>Team</strong><span>Operators from Banxware, Wayflyer and J.P. Morgan</span></a>
-          <a href="/about/" data-sec="a-careers"><strong>Careers</strong><span>Open roles</span></a>
-          <a href="/about/" data-sec="contact"><strong>Contact</strong><span>Book a 20-minute demo</span></a>
-        </div></div>
+      <a class="navlink" href="/" data-go="platforms">Platforms</a>
+      <a class="navlink" href="/products/" data-go="products">Products</a>
+      <a class="navlink" href="/capital/" data-go="capital">Capital Providers</a>
+      <a class="navlink" href="/resources/" data-go="resources">Resources</a>
+      <a class="navlink" href="/about/" data-go="about">About</a>
     </nav>
     <a class="btn" href="#" data-sec="contact">Book a 20-minute demo</a>
   </div>
@@ -914,7 +884,7 @@ POST /v1/offers/{id}/accept</code></div>
   function show(){
     var h=viewFromURL(); current=h;
     document.querySelectorAll('main>section[data-view]').forEach(function(s){s.classList.toggle('on',s.dataset.view===h)});
-    document.querySelectorAll('.item>button').forEach(function(b){
+    document.querySelectorAll('.navlink').forEach(function(b){
       if((alias[b.dataset.go]||b.dataset.go)===h) b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current');
     });
     closeNav();
@@ -937,9 +907,6 @@ POST /v1/offers/{id}/accept</code></div>
     document.querySelectorAll('.item.open').forEach(function(i){i.classList.remove('open')});
     if(document.activeElement&&nav.contains(document.activeElement)) document.activeElement.blur();}
   burger.addEventListener('click',function(){var o=nav.classList.toggle('open');burger.setAttribute('aria-expanded',o)});
-  document.querySelectorAll('.item>button').forEach(function(b){
-    b.addEventListener('click',function(){ go(b.dataset.go); });
-  });
   document.addEventListener('click',function(e){
     var a=e.target.closest('a[href]'); if(!a) return;
     var href=a.getAttribute('href'), sec=a.dataset.sec;
