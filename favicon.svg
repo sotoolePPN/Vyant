@@ -1,1 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect x="3" y="1.40" width="14.30" height="5.5" rx="1.4" fill="#7A4FD6"/><rect x="3" y="9.30" width="19.50" height="5.5" rx="1.4" fill="#1E9BC9"/><rect x="3" y="17.20" width="23.40" height="5.5" rx="1.4" fill="#E08A1E"/><rect x="3" y="25.10" width="26.00" height="5.5" rx="1.4" fill="#1D3FAF"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 22 22">
+  <style>
+    .l4{fill:#7A4FD6}.l3{fill:#1E9BC9}.l2{fill:#E08A1E}.l1{fill:#1D3FAF}
+    @media (prefers-color-scheme:dark){.l4{fill:#A98BF0}.l3{fill:#5CC3E8}.l2{fill:#F0B04F}.l1{fill:#6F8DFA}}
+  </style>
+  <rect class="l4" x="2" y="0"  width="9.9"  height="4" rx="1"/>
+  <rect class="l3" x="2" y="6"  width="13.5" height="4" rx="1"/>
+  <rect class="l2" x="2" y="12" width="16.2" height="4" rx="1"/>
+  <rect class="l1" x="2" y="18" width="18"   height="4" rx="1"/>
+</svg>
