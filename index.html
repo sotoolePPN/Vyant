@@ -315,6 +315,8 @@ ol.timeline li:last-child::before{background:var(--brand);color:var(--brand-ink)
 ol.timeline h4{margin:9px 0 6px;font-size:1.08rem}
 ol.timeline p{margin:0;color:var(--muted);max-width:56ch}
 @media (max-width:900px){.join{grid-template-columns:1fr;gap:28px}.join-head{position:static}}
+.cta-end{justify-self:end}
+@media (max-width:900px){.cta-end{justify-self:start}}
 /* steps */
 ol.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:22px;counter-reset:s}
 ol.steps li{counter-increment:s;display:grid;gap:8px;align-content:start;padding-top:16px;border-top:2px solid var(--ink)}
@@ -340,7 +342,7 @@ details p{color:var(--muted);margin-top:10px;max-width:68ch}
 .facts dd{margin:2px 0 0;font-size:.9rem;font-weight:500}
 @media (max-width:480px){.facts{grid-template-columns:1fr}}
 pre.code{background:var(--ink);color:var(--bg);border-radius:14px;padding:20px;overflow-x:auto;font:500 .84rem/1.6 ui-monospace,Menlo,Consolas,monospace;margin:0}
-.people{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.people{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:880px}
 .people>div{display:grid;gap:2px;align-content:start}
 .people .ph{display:grid;place-items:center;aspect-ratio:4/5;margin-bottom:12px;border-radius:14px;background:var(--surface);border:1px dashed var(--line);color:var(--muted);font:600 1.6rem var(--display);font-style:normal;letter-spacing:.02em}
 .people .ph img{width:100%;height:100%;object-fit:cover;border-radius:inherit}
@@ -773,7 +775,7 @@ POST /v1/offers/{id}/accept</code></div>
 
   <div class="band tint"><div class="wrap split">
     <div class="head" style="margin:0"><h2>Bring your programs to the network</h2><p class="lede">Tell us what you lend and we will show you where it fits.</p></div>
-    <div style="align-self:center"><div class="row" style="align-items:center"><a class="btn" href="mailto:capital@vyant.ai?subject=Join%20the%20Vyant%20lender%20network">Join our Network</a></div></div>
+    <div class="cta-end" style="align-self:center"><div class="row" style="align-items:center"><a class="btn" href="mailto:capital@vyant.ai?subject=Join%20the%20Vyant%20lender%20network">Join our Network</a></div></div>
   </div></div>
 </section>
 
@@ -827,13 +829,12 @@ POST /v1/offers/{id}/accept</code></div>
   <div class="wrap pagehead" id="a-co">
     <p class="kicker" style="margin-bottom:14px">Our purpose</p>
     <h1>To help every ambitious small business secure funding to fuel their growth</h1>
-    <p class="lede">Small business is the engine of economic growth, accounting for the majority of new jobs created.</p>
-    <p class="lede">Vyant was founded to bring capital to where SMBs conduct their business, resulting in better and more timely funding.</p>
+    <p class="lede">Small businesses are the engine of economic growth, accounting for the majority of new jobs created.</p>
+    <p class="lede">Vyant was founded to make it easier for SMBs to access capital where they conduct their business, resulting in better and more timely funding.</p>
   </div>
   <div class="band tint" id="a-team"><div class="wrap">
-    <div class="head"><h2>Leadership team</h2><p class="lede">Seasoned operators and entrepreneurs who have been there.</p></div>
+    <div class="head"><h2>Leadership team</h2></div>
     <div class="people">
-      <div><i class="ph" role="img" aria-label="Photo of Jens Röhrborn to come">JR</i><b>Jens Röhrborn</b><span>Co-Founder</span></div>
       <div><i class="ph" role="img" aria-label="Photo of Sean O'Toole to come">SO</i><b>Sean O'Toole</b><span>Co-Founder</span></div>
       <div><i class="ph" role="img" aria-label="Photo of Matus Vacula to come">MV</i><b>Matus Vacula</b><span>Engineering</span></div>
       <div><i class="ph" role="img" aria-label="Photo of Julio Izaguirre to come">JI</i><b>Julio Izaguirre</b><span>Underwriting and Risk</span></div>
@@ -841,7 +842,7 @@ POST /v1/offers/{id}/accept</code></div>
   </div></div>
   <div class="band" id="a-careers"><div class="wrap split">
     <div class="head" style="margin:0"><h2>Careers</h2><p class="lede">We are building a team dedicated to making it happen for SMBs. If that's you, join us in our mission to unlock funding for business growth.</p></div>
-    <div class="row" style="align-self:center"><a class="btn" href="mailto:careers@vyant.ai?subject=Careers%20at%20Vyant">Get in touch</a></div>
+    <div class="row cta-end" style="align-self:center"><a class="btn" href="mailto:careers@vyant.ai?subject=Careers%20at%20Vyant">Get in touch</a></div>
   </div></div>
 </section>
 
