@@ -342,14 +342,14 @@ details p{color:var(--muted);margin-top:10px;max-width:68ch}
 .facts dd{margin:2px 0 0;font-size:.9rem;font-weight:500}
 @media (max-width:480px){.facts{grid-template-columns:1fr}}
 pre.code{background:var(--ink);color:var(--bg);border-radius:14px;padding:20px;overflow-x:auto;font:500 .84rem/1.6 ui-monospace,Menlo,Consolas,monospace;margin:0}
-.people{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:880px}
+.people{display:grid;grid-template-columns:repeat(3,minmax(0,170px));gap:24px}
 .people>div{display:grid;gap:2px;align-content:start}
 .people .ph{display:grid;place-items:center;aspect-ratio:4/5;margin-bottom:12px;border-radius:14px;background:var(--surface);border:1px dashed var(--line);color:var(--muted);font:600 1.6rem var(--display);font-style:normal;letter-spacing:.02em}
 .people .ph img{width:100%;height:100%;object-fit:cover;border-radius:inherit}
 .people .ph:has(img){border:0;overflow:hidden}
 .people b{display:block;font:600 1.05rem var(--display)}
 .people span{color:var(--muted);font-size:.9rem}
-@media (max-width:900px){.people{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:900px){.people{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}}
 
 /* contact + footer */
 #contact{background:var(--ink);color:var(--bg);padding:80px 0}
