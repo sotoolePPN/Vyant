@@ -342,14 +342,16 @@ details p{color:var(--muted);margin-top:10px;max-width:68ch}
 .facts dd{margin:2px 0 0;font-size:.9rem;font-weight:500}
 @media (max-width:480px){.facts{grid-template-columns:1fr}}
 pre.code{background:var(--ink);color:var(--bg);border-radius:14px;padding:20px;overflow-x:auto;font:500 .84rem/1.6 ui-monospace,Menlo,Consolas,monospace;margin:0}
-.people{display:grid;grid-template-columns:repeat(3,minmax(0,170px));gap:24px}
+.people{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px}
+.people .ph{max-width:200px}
 .people>div{display:grid;gap:2px;align-content:start}
 .people .ph{display:grid;place-items:center;aspect-ratio:4/5;margin-bottom:12px;border-radius:14px;background:var(--surface);border:1px dashed var(--line);color:var(--muted);font:600 1.6rem var(--display);font-style:normal;letter-spacing:.02em}
 .people .ph img{width:100%;height:100%;object-fit:cover;border-radius:inherit}
 .people .ph:has(img){border:0;overflow:hidden}
 .people b{display:block;font:600 1.05rem var(--display)}
 .people span{color:var(--muted);font-size:.9rem}
-@media (max-width:900px){.people{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}}
+.people .bio{margin:10px 0 0;font-size:.85rem;line-height:1.5;color:var(--muted)}
+@media (max-width:900px){.people{grid-template-columns:1fr;gap:40px}.people .ph{max-width:170px}.people .bio{max-width:60ch}}
 
 /* contact + footer */
 #contact{background:var(--ink);color:var(--bg);padding:80px 0}
@@ -836,9 +838,9 @@ POST /v1/offers/{id}/accept</code></div>
   <div class="band tint" id="a-team"><div class="wrap">
     <div class="head"><h2>Leadership team</h2></div>
     <div class="people">
-      <div><i class="ph"><img src="/img/team/sean-otoole.jpg" alt="Sean O'Toole" width="480" height="600" loading="lazy"></i><b>Sean O'Toole</b><span>Co-Founder</span></div>
-      <div><i class="ph"><img src="/img/team/matus-vacula.jpg" alt="Matus Vacula" width="480" height="600" loading="lazy"></i><b>Matus Vacula</b><span>Engineering</span></div>
-      <div><i class="ph"><img src="/img/team/julio-izaguirre.jpg" alt="Julio Izaguirre" width="480" height="600" loading="lazy"></i><b>Julio Izaguirre</b><span>Underwriting and Risk</span></div>
+      <div><i class="ph"><img src="/img/team/sean-otoole.jpg" alt="Sean O'Toole" width="480" height="600" loading="lazy"></i><b>Sean O'Toole</b><span>CEO</span><p class="bio">Sean co-founded Vyant to help small businesses overcome the struggles to access capital.</p><p class="bio">Sean's background includes founding Redwage, a payment company, which was acquired by Pitney Bowes. He has held senior roles at American Express, Affirm, Wayflyer and Banxware in various payments and lending roles.</p></div>
+      <div><i class="ph"><img src="/img/team/matus-vacula.jpg" alt="Matus Vacula" width="480" height="600" loading="lazy"></i><b>Matus Vacula</b><span>Engineering</span><p class="bio">Matus leads engineering for Vyant, where he oversees development and operations of the company's tech stack.</p><p class="bio">Matus' background includes SaaS experience with Delivery Hero, Reflag and lending experience with Banxware.</p></div>
+      <div><i class="ph"><img src="/img/team/julio-izaguirre.jpg" alt="Julio Izaguirre" width="480" height="600" loading="lazy"></i><b>Julio Izaguirre</b><span>Capital and Risk</span><p class="bio">Julio leads Capital Relations and Risk operations for Vyant, ensuring SMBs receive high quality funding offers.</p><p class="bio">Julio has over 20 years lending experience as an entrepreneur and with B2Credit and Biz.</p></div>
     </div>
   </div></div>
   <div class="band" id="a-careers"><div class="wrap split">
