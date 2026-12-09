@@ -40,8 +40,14 @@ SUBNAV = ('<div class="legalbar"><div class="wrap legalbar-in">'
           '<nav class="topnav" aria-label="Legal">{links}</nav></div></div>')
 
 SCRIPT = ('<script>(function(){var n=document.getElementById("nav"),b=document.getElementById("burger");'
-          'if(!n||!b)return;b.addEventListener("click",function(){var o=n.classList.toggle("open");'
-          'b.setAttribute("aria-expanded",o)})})();</script>')
+          'if(n&&b)b.addEventListener("click",function(){var o=n.classList.toggle("open");'
+          'b.setAttribute("aria-expanded",o)});'
+          # outside vyant.ai (the claude.ai preview) the site is one page with #views beside legal/: rewrite /path/ links to it
+          'if(/(^|\\.)vyant\\.ai$|^localhost$|^127\\.0\\.0\\.1$/.test(location.hostname))return;'
+          'document.querySelectorAll("a[href^=\\"/\\"]").forEach(function(a){var h=a.getAttribute("href"),'
+          'm=/^\\/([a-z-]*)\\/?(#.*)?$/.exec(h);if(!m)return;'
+          'if(m[1]==="legal"){a.setAttribute("href","index.html");return}'
+          'a.setAttribute("href","../index.html"+(m[1]?"#"+m[1]:""))})})();</script>')
 
 header, footer = site_header(), site_footer()
 changed = 0
@@ -75,7 +81,8 @@ for page in sorted(legal.glob("*.html")):
         if cap:
             s = s.replace('<p class="small">Questions about these terms:',
                           '<p class="order">' + cap.group(1).strip() + '</p>\n<p class="small">Questions about these terms:', 1)
-    if 'id="burger"' in s and 'getElementById("burger")' not in s:
+    s = re.sub(r'<script>\(function\(\)\{var n=document\.getElementById\("nav"\).*?</script>', '', s, flags=re.S)
+    if 'id="burger"' in s:
         s = s.replace('</body>', SCRIPT + '</body>')
     if s != before:
         page.write_text(s, encoding="utf-8"); changed += 1

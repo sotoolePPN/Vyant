@@ -896,7 +896,7 @@ POST /v1/offers/{id}/accept</code></div>
     </div>
     <p class="legal">Vyant is not a lender. Financing is provided by partner lenders, who make their own credit decisions. All offers are subject to approval, and terms vary. Examples and figures marked illustrative are not offers of credit. All applications are subject to lender review and approval.</p>
     <div class="fine">
-      <span>© 2026 Vyant, Inc. All rights reserved.</span>
+      <span>© 2026 Vyant Financial, Inc. All rights reserved.</span>
       <nav aria-label="Legal"><a href="/policies/" data-sec="l-privacy">Privacy Policy</a><a href="/policies/" data-sec="l-terms">Terms of Use</a><a href="/policies/" data-sec="l-cookies">Cookies</a><a href="/policies/" data-sec="l-disclosures">Disclosures</a><a href="/legal/">Platform Terms</a></nav>
     </div>
   </div>
@@ -958,6 +958,8 @@ POST /v1/offers/{id}/accept</code></div>
     if(usePaths&&(e.metaKey||e.ctrlKey||e.shiftKey||e.button===1)) return;
     e.preventDefault(); go(v,sec);
   });
+  /* in the claude.ai preview, the legal hub is a set of files beside this page */
+  if(!usePaths) document.querySelectorAll('a[href^="/legal/"]').forEach(function(a){a.setAttribute('href','legal/'+(a.getAttribute('href').slice(7)||'index.html'))});
   window.addEventListener(usePaths?'popstate':'hashchange',show);
   show();
 
