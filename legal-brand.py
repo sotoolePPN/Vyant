@@ -32,7 +32,7 @@ def site_footer():
     f = re.search(r'<footer>.*?</footer>', site, re.S).group(0)
     # section links become /page/#section so they work from outside the single-page site
     f = re.sub(r'href="([^"#]*)" data-sec="([^"]+)"', r'href="\1#\2"', f)
-    f = f.replace('<a href="/legal/">Platform Terms</a>', '<a href="/legal/" aria-current="page">Platform Terms</a>')
+    f = f.replace('<a href="/legal/">Legal</a>', '<a href="/legal/" aria-current="page">Legal</a>')
     return f.replace('<footer>', '<footer class="sitefoot">', 1)
 
 SUBNAV = ('<div class="legalbar"><div class="wrap legalbar-in">'
@@ -65,7 +65,7 @@ for page in sorted(legal.glob("*.html")):
     if m:
         nav = re.search(r'<nav class="topnav">(.*?)</nav>', m.group(0), re.S)
         links = nav.group(1) if nav else ''
-        s = s[:m.start()] + header + SUBNAV.format(links=links) + s[m.end():]
+        s = s[:m.start()] + header + s[m.end():]
     else:  # already branded: refresh the site header from index.html
         s = re.sub(r'<header class="site">.*?</header>', lambda _: header, s, count=1, flags=re.S)
     # footer: keep the legal contacts strip, add the site footer under it
@@ -82,6 +82,12 @@ for page in sorted(legal.glob("*.html")):
             s = s.replace('<p class="small">Questions about these terms:',
                           '<p class="order">' + cap.group(1).strip() + '</p>\n<p class="small">Questions about these terms:', 1)
     s = re.sub(r'<script>\(function\(\)\{var n=document\.getElementById\("nav"\).*?</script>', '', s, flags=re.S)
+    # no "On this page" chip row on the document pages
+    s = re.sub(r'<nav class="toc[^"]*" aria-label="On this page">.*?</nav>\n?', '', s, flags=re.S)
+    # no legal sub-bar under the site header (the breadcrumb, sidebar and footer link cover it)
+    s = re.sub(r'<div class="legalbar">.*?</nav></div></div>', '', s, count=1, flags=re.S)
+    # hub headline
+    s = s.replace('<div class="lead"><h1>Legal terms for Vyant platform partners</h1>', '<div class="lead"><h1>Legal</h1>', 1)
     if 'id="burger"' in s:
         s = s.replace('</body>', SCRIPT + '</body>')
     if s != before:
