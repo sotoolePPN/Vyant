@@ -930,6 +930,7 @@ POST /v1/offers/{id}/accept</code></div>
       if((alias[b.dataset.go]||b.dataset.go)===h) b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current');
     });
     closeNav();
+    if(!pending&&usePaths&&location.hash.length>1&&document.getElementById(location.hash.slice(1))) pending=location.hash.slice(1);
     var t=pending&&document.getElementById(pending); pending=null;
     if(t){ t.scrollIntoView(); } else { window.scrollTo(0,0); }
   }

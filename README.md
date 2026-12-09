@@ -4,7 +4,7 @@ Static single-page site for Vyant. Edit `index.html` only.
 
 Each section has a clean address (vyant.ai/platforms/, /products/, /capital/, /resources/, /about/, /policies/).
 
-`legal/` is separate: the platform partner legal hub (Platform Agreement, Embedded Capital terms, DPA and so on), built from its own Markdown sources with `build.py` in the legal-site package. Do not overwrite it with `make-pages.sh`; to update it, rebuild the hub and copy its `site/` files into `legal/`.
+`legal/` is separate: the platform partner legal hub (Platform Agreement, Embedded Capital terms, DPA and so on), built from its own Markdown sources with `build.py` in the legal-site package. Do not overwrite it with `make-pages.sh`; to update it, rebuild the hub and copy its `site/` files into `legal/`. Then run `python3 legal-brand.py`, which puts the vyant.ai header, footer, Inter font and favicon on every legal page (brand styles are in `legal/site.css`). It is safe to run more than once, and re-running it after a site header or footer change keeps the legal pages in step.
 After changing `index.html`, run `./make-pages.sh` to copy it into those folders and `404.html`, then commit everything.
 
 ## Publish with GitHub Pages

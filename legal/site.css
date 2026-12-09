@@ -1,0 +1,74 @@
+/* vyant.ai brand tokens, header and footer, shared with the main site (index.html).
+   Loaded before legal.css on every page of the legal hub. */
+:root{
+  --bg:#F4F5F9;--surface:#FFFFFF;--tint:#E7EBF6;--ink:#0E1B3D;--muted:#56607A;--line:#D3D8E5;
+  --brand:#2F5BEA;--brand-ink:#FFFFFF;
+  --l1:#1D3FAF;--l2:#E08A1E;--l3:#1E9BC9;--l4:#7A4FD6;--on-layer:#FFFFFF;
+  --display:"Inter","Helvetica Neue",Arial,system-ui,sans-serif;
+  --body:"Inter","Helvetica Neue",Arial,system-ui,sans-serif;
+  --wrap:1160px;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#0A1124;--surface:#111A33;--tint:#17223F;--ink:#E8ECF7;--muted:#9AA6C2;--line:#263457;
+    --brand:#7C9BFF;--brand-ink:#0A1124;
+    --l1:#6F8DFA;--l2:#F0B04F;--l3:#5CC3E8;--l4:#A98BF0;--on-layer:#0A1124;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0A1124;--surface:#111A33;--tint:#17223F;--ink:#E8ECF7;--muted:#9AA6C2;--line:#263457;
+  --brand:#7C9BFF;--brand-ink:#0A1124;
+  --l1:#6F8DFA;--l2:#F0B04F;--l3:#5CC3E8;--l4:#A98BF0;--on-layer:#0A1124;
+}
+body{font-feature-settings:'cv11','ss03';-webkit-font-smoothing:antialiased}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
+.btn{display:inline-block;font:600 .94rem/1.2 var(--body);padding:.62em 1.15em;border-radius:999px;border:1.5px solid var(--brand);background:var(--brand);color:var(--brand-ink);text-decoration:none;cursor:pointer;white-space:nowrap}
+.btn:hover{filter:brightness(1.1)}
+
+/* site header */
+header.site{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:28px;height:68px}
+.mark{font:700 1.55rem var(--display);letter-spacing:-0.04em;text-decoration:none;display:flex;align-items:center;gap:9px;color:var(--ink)}
+.mark i{display:grid;gap:2px;width:18px}
+.mark i b{display:block;height:4px;border-radius:1px}
+.mark i b:nth-child(1){background:var(--l4);width:55%}
+.mark i b:nth-child(2){background:var(--l3);width:75%}
+.mark i b:nth-child(3){background:var(--l2);width:90%}
+.mark i b:nth-child(4){background:var(--l1);width:100%}
+nav.main{display:flex;gap:2px;flex:1}
+.navlink{font:500 .98rem var(--body);color:var(--ink);padding:10px 12px;border-radius:8px;text-decoration:none}
+.navlink:hover{background:var(--tint)}
+#burger{display:none;margin-left:auto;font:600 .95rem var(--body);background:none;border:1.5px solid var(--line);color:var(--ink);padding:8px 14px;border-radius:999px;cursor:pointer}
+@media (max-width:900px){
+  #burger{display:block}
+  .bar .btn{display:none}
+  nav.main{display:none;position:absolute;top:68px;left:0;right:0;background:var(--bg);border-bottom:1px solid var(--line);flex-direction:column;padding:8px 16px 16px;max-height:calc(100vh - 68px);overflow:auto}
+  nav.main.open{display:flex}
+  .navlink{width:100%;font-weight:600}
+}
+
+/* legal document bar under the site header */
+.legalbar{background:var(--surface);border-bottom:1px solid var(--line)}
+.legalbar-in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 24px;min-height:48px}
+@media (max-width:600px){.legalbar-in{padding-top:10px}}
+.legalhome{font:600 .95rem var(--display);text-decoration:none;color:var(--ink);display:flex;align-items:center;gap:8px}
+.legalhome::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--brand)}
+
+/* site footer */
+footer.sitefoot{padding:48px 0 56px;font-size:.9rem;line-height:1.55}
+footer.sitefoot .cols{display:grid;grid-template-columns:1.4fr repeat(5,1fr);gap:24px}
+footer.sitefoot h4{font:600 .92rem var(--display);margin:0 0 10px;letter-spacing:-0.01em}
+footer.sitefoot p{margin:0}
+footer.sitefoot ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+footer.sitefoot a{text-decoration:none;color:var(--muted)}
+footer.sitefoot a:hover,footer.sitefoot a[aria-current]{color:var(--ink)}
+footer.sitefoot .mark{color:var(--ink)}
+footer.sitefoot .muted{color:var(--muted)}
+footer.sitefoot .small{font-size:.86rem}
+footer.sitefoot .legal{margin-top:36px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:.8rem;max-width:90ch}
+footer.sitefoot .fine{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;margin-top:18px;color:var(--muted);font-size:.82rem}
+footer.sitefoot .fine nav{display:flex;flex-wrap:wrap;gap:6px 20px}
+@media (max-width:900px){footer.sitefoot .cols{grid-template-columns:repeat(2,1fr)}}
+@media print{header.site,.legalbar,footer.sitefoot{display:none}}
