@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compliance Guidelines | Vyant</title>
+<meta name="claude:search" content="Platform Compliance Guidelines: Embedded Capital for Vyant platform partners. Shared responsibility model, in-product rules, marketing approval, complaints and records. Part of Vyant&#x27;s public legal terms hub, laid out as a readable contract page with numbered clauses and a section index.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="legal.css"></head>
+<body><header class="top"><div class="wrap topin">
+<a class="brand" href="index.html" aria-label="Vyant legal home"><span class="mark" aria-hidden="true"></span>Vyant<span class="sub">Legal</span></a>
+<nav class="topnav"><a href="index.html">All documents</a><a href="subprocessors.html">Sub-processors</a><a href="security.html">Security</a></nav>
+</div></header><div class="wrap docgrid"><aside class="side"><nav aria-label="Legal documents"><p class="navg">Agreement</p><ul><li><a href="platform-agreement.html">Platform Agreement</a></li><li><a href="embedded-capital.html">Embedded Capital Service Terms</a></li><li><a href="embedded-capital-us.html">Exhibit A-US: United States</a></li><li><a href="embedded-capital-uk.html">Exhibit A-UK: United Kingdom</a></li></ul><p class="navg">Data and security</p><ul><li><a href="dpa.html">Data Processing Addendum</a></li><li><a href="subprocessors.html">Sub-processors</a></li><li><a href="security.html">Responsible Disclosure</a></li></ul><p class="navg">Platform rules</p><ul><li><a href="compliance-guidelines.html" aria-current="page">Compliance Guidelines</a></li><li><a href="merchant-notices.html">Merchant Notices</a></li></ul></nav></aside>
+<main class="doc"><p class="crumb"><a href="index.html">Legal</a> / Platform rules</p>
+<h1>Platform Compliance Guidelines: Embedded Capital</h1>
+<p class="meta"><span>Version 1.0</span><span>Effective December 15, 2026</span><span>Part of the Embedded Capital Service Terms</span></p>
+<nav class="toc scroll" aria-label="On this page"><a href="#shared-responsibility-model">Shared Responsibility Model</a><a href="#1-in-product-experience">1. In-Product Experience</a><a href="#2-marketing-and-communications">2. Marketing and Communications</a><a href="#3-prohibited-merchant-categories">3. Prohibited Merchant Categories</a><a href="#4-complaints">4. Complaints</a><a href="#5-records-and-monitoring">5. Records and Monitoring</a><a href="#6-breach">6. Breach</a></nav>
+<article class="body"><p>These Guidelines set the minimum standard for how a Platform presents Vyant Embedded Capital to its Merchants. Market Exhibits can add stricter rules for their Market.</p>
+<h2 id="shared-responsibility-model">Shared Responsibility Model</h2>
+<p>Compliance for Embedded Capital is shared among Vyant, the Platform and the Lenders. Each party is responsible only for its own column. The Agreement controls if this table differs from it.</p>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>Area</th>
+<th>Vyant</th>
+<th>Platform</th>
+<th>Lender</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Merchant eligibility and KYB</td>
+<td>Runs eligibility and business checks in the Integration</td>
+<td>Refers only Eligible Merchants; does not bypass checks</td>
+<td>Final underwriting, KYC and AML</td>
+</tr>
+<tr>
+<td>Credit decision, pricing, contract, funding, collections</td>
+<td>None</td>
+<td>None</td>
+<td>Sole responsibility</td>
+</tr>
+<tr>
+<td>Offer, disclosure and consent screens</td>
+<td>Builds and maintains them, including state and UK disclosures</td>
+<td>Shows them unchanged</td>
+<td>Supplies accurate product terms</td>
+</tr>
+<tr>
+<td>Capital marketing</td>
+<td>Provides templates; approves Platform material</td>
+<td>Uses only approved material</td>
+<td>Confirms wording that describes its products</td>
+</tr>
+<tr>
+<td>Merchant consent and data sharing</td>
+<td>Controller once data reaches Vyant; privacy notice</td>
+<td>Obtains consent (Merchant Notice 3); controller of its own data</td>
+<td>Controller of the application data it receives</td>
+</tr>
+<tr>
+<td>Complaints</td>
+<td>Handles or routes to the Lender; quarterly summary to the Platform</td>
+<td>Forwards within the Market deadline</td>
+<td>Resolves complaints about its decisions</td>
+</tr>
+<tr>
+<td>Registrations and licences</td>
+<td>US broker registrations; its own regulatory status</td>
+<td>Its own regulatory status; no broker registration for its referral-only role</td>
+<td>Lending licences and authorisations</td>
+</tr>
+<tr>
+<td>Security</td>
+<td>Dashboard, APIs, hosted and embedded components</td>
+<td>Its own application, credentials, users and Integration settings</td>
+<td>Its own systems</td>
+</tr>
+<tr>
+<td>Records</td>
+<td>Statements, consent logs, Referral records</td>
+<td>Capital material and communications for 5 years</td>
+<td>Loan records</td>
+</tr>
+<tr>
+<td>Platform Commission</td>
+<td>Commission Schedule, statements, payment</td>
+<td>Bank details and tax forms</td>
+<td>Pays Vyant</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="1-in-product-experience">1. In-Product Experience</h2>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>Requirement</th>
+<th>Detail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Identify the provider</td>
+<td>Each Capital entry point names Vyant and says that financing is provided by third-party Lenders</td>
+</tr>
+<tr>
+<td>Placement</td>
+<td>Entry points appear only to Merchants the Integration marks as eligible in an enabled Market</td>
+</tr>
+<tr>
+<td>Vyant screens untouched</td>
+<td>Offer, disclosure, consent and application screens are rendered by Vyant and not covered, reordered or restyled beyond the theming options Vyant offers</td>
+</tr>
+<tr>
+<td>Consent before data sharing</td>
+<td>Merchant Notice 3 is accepted before any Merchant data goes to Vyant</td>
+</tr>
+<tr>
+<td>Referral notice</td>
+<td>Merchant Notice 1 (US) or 2 (UK) is shown on the first Capital screen and linked from the Platform's help centre</td>
+</tr>
+<tr>
+<td>Support routing</td>
+<td>A visible help link sends Capital questions to Vyant support</td>
+</tr>
+<tr>
+<td>No pressure design</td>
+<td>No countdown timers, pre-ticked boxes or auto-applied offers</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="2-marketing-and-communications">2. Marketing and Communications</h2>
+<p class="cl"><span class="num">2.1</span> <strong>Approval.</strong> Any Capital material that is not an unchanged Vyant template needs Vyant's written approval before use. This includes emails, in-app banners, web pages, social posts, sales scripts and webinars. Vyant will respond within 5 business days. Approved material must be submitted again if it changes, and every 12 months.</p>
+<p class="cl"><span class="num">2.2</span> <strong>Required elements.</strong> Each piece of material must: name Vyant and say financing is provided by third-party Lenders; say that financing is subject to eligibility and Lender approval; and link to the Merchant Notice for the Market.</p>
+<p class="cl"><span class="num">2.3</span> <strong>Prohibited claims.</strong></p>
+<ul>
+<li>"Guaranteed", "pre-approved" or "you qualify", unless Vyant supplied that wording for a specific Lender offer</li>
+<li>"No credit check", "instant funding" or "free money"</li>
+<li>Any rate, cost, amount or repayment figure not supplied by Vyant</li>
+<li>Calling the Platform a lender, bank, broker or financial adviser</li>
+<li>Saying the Platform recommends a particular Lender or Financing Product</li>
+<li>Comparing Lenders, or saying financing is "best" or "cheapest"</li>
+<li>Implying that taking financing affects the Merchant's standing on the Platform</li>
+</ul>
+<p class="cl"><span class="num">2.4</span> <strong>Audience.</strong> Capital material goes only to business customers, never to consumers.</p>
+<h2 id="3-prohibited-merchant-categories">3. Prohibited Merchant Categories</h2>
+<p>The Platform will not knowingly refer Merchants that are: sanctioned or in a sanctioned territory; engaged in illegal activity in their jurisdiction; or in categories the Lenders exclude, which Vyant publishes in the Dashboard. Typical exclusions are gambling, adult content, cannabis, weapons, cryptocurrency trading, debt collection and payday lending.</p>
+<h2 id="4-complaints">4. Complaints</h2>
+<p class="cl"><span class="num">4.1</span> A complaint is any expression of dissatisfaction about the Service or a Lender, oral or written.</p>
+<p class="cl"><span class="num">4.2</span> The Platform acknowledges the Merchant, forwards the complaint with the Merchant's details and the Platform's notes to <a href="mailto:complaints@vyant.ai">complaints@vyant.ai</a> within the time in the Market Exhibit, and tells the Merchant that Vyant or the Lender will respond.</p>
+<p class="cl"><span class="num">4.3</span> Vyant gives the Platform a quarterly summary of complaints linked to its Referrals.</p>
+<h2 id="5-records-and-monitoring">5. Records and Monitoring</h2>
+<p class="cl"><span class="num">5.1</span> The Platform keeps copies of all Capital material, screenshots of each version of its entry points, and Merchant communications for 5 years after last use.</p>
+<p class="cl"><span class="num">5.2</span> Vyant may review the Platform's live Capital experience at any time. Once a year, on 10 business days' notice, Vyant may request a compliance attestation and supporting copies.</p>
+<p class="cl"><span class="num">5.3</span> The Platform must tell Vyant within 2 business days if a regulator contacts it about the Service.</p>
+<h2 id="6-breach">6. Breach</h2>
+<p>If the Platform breaches these Guidelines, Vyant may require it to remove the material or fix the entry point within 5 business days. Vyant may suspend the Service under Section 3.5 of the General Terms and apply Section A.6.5 of the Service Terms to affected Referrals. Breaches that are serious or repeated are material breaches.</p></article>
+<nav class="pager" aria-label="More documents"><a class="pg prev" href="security.html"><span>Previous</span>Responsible Disclosure</a><a class="pg next" href="merchant-notices.html"><span>Next</span>Merchant Notices</a></nav>
+<p class="prior">Earlier versions of this document are kept in your Dashboard (General Terms 13.4). Version 1.0 is the first published version.</p>
+</main></div><footer class="foot"><div class="wrap footin">
+<div><strong>Vyant Financial, Inc.</strong><br>12 East 49th Street, New York, NY 10017</div>
+<div class="contacts"><span>Legal notices <a href="mailto:legal@vyant.ai">legal@vyant.ai</a></span><span>Complaints <a href="mailto:complaints@vyant.ai">complaints@vyant.ai</a></span><span>Support <a href="mailto:support@vyant.ai">support@vyant.ai</a></span><span>Security <a href="mailto:security@vyant.ai">security@vyant.ai</a></span></div>
+</div></footer><script>{const lab=()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}};lab();}</script></body></html>

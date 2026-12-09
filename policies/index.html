@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Custom Capital Stack for Platforms | Vyant</title>
+<meta name="description" content="Custom Capital Stack">
+<meta property="og:title" content="Custom Capital Stack for Platforms | Vyant">
+<meta property="og:description" content="Custom Capital Stack">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: left-aligned editorial columns on a cool blue-grey ground; the one loud element is the
+   capital stack, four strata in four lender colours, which recurs as the brand's visual signature. */
+:root{
+  --bg:#F4F5F9; --surface:#FFFFFF; --tint:#E7EBF6; --ink:#0E1B3D; --muted:#56607A; --line:#D3D8E5;
+  --brand:#2F5BEA; --brand-ink:#FFFFFF;
+  --l1:#1D3FAF; --l2:#E08A1E; --l3:#1E9BC9; --l4:#7A4FD6; --on-layer:#FFFFFF;
+  --display:"Inter","Helvetica Neue",Arial,system-ui,sans-serif;
+  --body:"Inter","Helvetica Neue",Arial,system-ui,sans-serif;
+  --wrap:1160px;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#0A1124; --surface:#111A33; --tint:#17223F; --ink:#E8ECF7; --muted:#9AA6C2; --line:#263457;
+    --brand:#7C9BFF; --brand-ink:#0A1124;
+    --l1:#6F8DFA; --l2:#F0B04F; --l3:#5CC3E8; --l4:#A98BF0; --on-layer:#0A1124;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0A1124; --surface:#111A33; --tint:#17223F; --ink:#E8ECF7; --muted:#9AA6C2; --line:#263457;
+  --brand:#7C9BFF; --brand-ink:#0A1124;
+  --l1:#6F8DFA; --l2:#F0B04F; --l3:#5CC3E8; --l4:#A98BF0; --on-layer:#0A1124;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto} *{transition:none!important}}
+body{font-feature-settings:'cv11','ss03';margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:var(--display);text-wrap:balance;margin:0;letter-spacing:-0.02em;line-height:1.08}
+h1{font-size:clamp(2.1rem,3.9vw,3.4rem);font-weight:700;letter-spacing:-0.035em;line-height:1.08}
+h2{font-size:clamp(1.55rem,2.6vw,2.15rem);font-weight:700;letter-spacing:-0.03em;line-height:1.15}
+h3{font-size:1.3rem;font-weight:600;line-height:1.2}
+h4{font-size:1.02rem;font-weight:600;letter-spacing:-0.01em;line-height:1.25}
+p{margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--l3);outline-offset:2px;border-radius:4px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
+.lede{font-size:1.125rem;color:var(--muted);max-width:56ch}
+.muted{color:var(--muted)}
+.small{font-size:.86rem}
+.btn{display:inline-block;font:600 .94rem/1.2 var(--body);padding:.62em 1.15em;border-radius:999px;border:1.5px solid var(--brand);background:var(--brand);color:var(--brand-ink);text-decoration:none;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--brand)}
+.btn:hover{filter:brightness(1.1)}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+
+/* header */
+header.site{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:28px;height:68px}
+.mark{font:700 1.55rem var(--display);letter-spacing:-0.04em;text-decoration:none;display:flex;align-items:center;gap:9px}
+.mark i{display:grid;gap:2px;width:18px}
+.mark i b{display:block;height:4px;border-radius:1px}
+.mark i b:nth-child(1){background:var(--l4);width:55%}
+.mark i b:nth-child(2){background:var(--l3);width:75%}
+.mark i b:nth-child(3){background:var(--l2);width:90%}
+.mark i b:nth-child(4){background:var(--l1);width:100%}
+nav.main{display:flex;gap:2px;flex:1}
+.item{position:relative}
+.navlink{font:500 .98rem var(--body);color:var(--ink);padding:10px 12px;border-radius:8px;text-decoration:none}
+.navlink:hover{background:var(--tint)}
+.navlink[aria-current="page"]{background:var(--tint)}
+.menu{display:none;position:absolute;top:100%;left:0;width:330px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:8px;box-shadow:0 18px 40px -18px rgba(14,27,61,.35)}
+.item:hover .menu,.item:focus-within .menu,.item.open .menu{display:block}
+.menu a{display:block;padding:9px 12px;border-radius:9px;text-decoration:none}
+.menu a:hover{background:var(--tint)}
+.menu a strong{display:block;font-weight:600;font-size:.96rem}
+.menu a span{display:block;font-size:.84rem;color:var(--muted);line-height:1.35}
+#burger{display:none;margin-left:auto;font:600 .95rem var(--body);background:none;border:1.5px solid var(--line);color:var(--ink);padding:8px 14px;border-radius:999px;cursor:pointer}
+@media (max-width:900px){
+  #burger{display:block}
+  .bar .btn{display:none}
+  nav.main{display:none;position:absolute;top:68px;left:0;right:0;background:var(--bg);border-bottom:1px solid var(--line);flex-direction:column;padding:8px 16px 16px;max-height:calc(100vh - 68px);overflow:auto}
+  nav.main.open{display:flex}
+  .navlink{width:100%;font-weight:600}
+  .menu{display:block;position:static;width:auto;border:0;box-shadow:none;background:none;padding:0 0 6px 8px}
+  .menu a span{display:none}
+}
+
+/* sections */
+main>section[data-view]{display:none}
+main>section[data-view].on{display:block}
+.band{padding:84px 0}
+.band.tint{background:var(--tint)}
+.band.line{border-top:1px solid var(--line)}
+.head{display:grid;gap:14px;margin-bottom:44px;max-width:62ch}
+.pagehead{padding-top:72px;padding-bottom:56px}
+.pagehead h1{font-size:clamp(2rem,3.6vw,3.1rem);max-width:20ch}
+.pagehead .lede{margin-top:18px}
+.grid{display:grid;gap:22px}
+.g2{grid-template-columns:repeat(2,1fr)} .g3{grid-template-columns:repeat(3,1fr)} .g4{grid-template-columns:repeat(4,1fr)}
+@media (max-width:900px){.g3,.g4{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:620px){.g2,.g3,.g4{grid-template-columns:1fr} .band{padding:60px 0}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px;display:grid;gap:10px;align-content:start}
+.card p{color:var(--muted);font-size:.97rem}
+.plain{display:grid;gap:8px;align-content:start;padding-top:18px;border-top:2px solid var(--ink)}
+.plain p{color:var(--muted);font-size:.97rem}
+ul.ticks{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+ul.ticks li{padding-left:22px;position:relative;font-size:.97rem}
+ul.ticks li::before{content:"";position:absolute;left:0;top:.5em;width:10px;height:6px;border-left:2px solid var(--brand);border-bottom:2px solid var(--brand);transform:rotate(-45deg)}
+
+/* hero */
+.hero{padding:56px 0 80px}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:64px;align-items:start}
+.hero .copy{display:grid;gap:24px}
+@media (max-width:980px){.hero .wrap{grid-template-columns:1fr;gap:40px}}
+
+/* stack builder */
+.builder{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px;display:grid;gap:14px;max-width:470px;width:100%;justify-self:end;font-size:.94rem}
+@media (max-width:980px){.builder{justify-self:start}}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{font:500 .88rem var(--body);padding:7px 13px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--ink);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.bwrap{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:end}
+@media (max-width:520px){.bwrap{grid-template-columns:1fr}}
+.stack{display:flex;flex-direction:column;gap:3px;justify-content:flex-end;min-height:230px}
+.layer{color:var(--on-layer);border-radius:6px;padding:9px 12px;display:flex;flex-direction:column;justify-content:center;transition:height .35s ease;overflow:hidden;line-height:1.2}
+.layer strong{font:600 .88rem var(--display)}
+.layer span{font-size:.75rem;opacity:.9;font-variant-numeric:tabular-nums}
+.layer[data-k="abl"]{background:var(--l4)} .layer[data-k="term"]{background:var(--l3)}
+.layer[data-k="inv"]{background:var(--l2)} .layer[data-k="loc"]{background:var(--l1)}
+.layer.in{animation:rise .5s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.prog{height:3px;border-radius:2px;background:var(--line);overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--brand)}
+.prog.run i{animation:prog 4.8s linear forwards}
+.prog.off{visibility:hidden}
+@keyframes prog{to{width:100%}}
+@media (prefers-reduced-motion:reduce){.layer.in{animation:none}.prog{display:none}}
+.empty{border:1.5px dashed var(--line);border-radius:6px;padding:20px;color:var(--muted);font-size:.9rem}
+.picks{display:grid;gap:8px}
+.pick{display:grid;grid-template-columns:auto 1fr;gap:8px;align-items:start;padding:7px 9px;border:1px solid var(--line);border-radius:10px;cursor:pointer;font-size:.82rem;line-height:1.3}
+.pick input{margin-top:3px;accent-color:var(--brand);width:16px;height:16px}
+.pick small{display:block;color:var(--muted);font-size:.74rem}
+.pick.off{opacity:.55;cursor:not-allowed}
+.total{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-top:1px solid var(--line);padding-top:14px;flex-wrap:wrap}
+.total b{font:700 1.5rem var(--display);letter-spacing:-0.03em;font-variant-numeric:tabular-nums}
+
+/* capital infrastructure diagram */
+.kicker{font-weight:600;color:var(--brand);font-size:1rem}
+.infra{display:grid;gap:10px}
+.infra .end{border:1.5px dashed var(--line);border-radius:12px;padding:14px 20px;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;justify-content:space-between}
+.infra .end b{font-weight:700}
+.infra .end span{color:var(--muted);font-size:.93rem}
+.infra .core{background:var(--ink);color:var(--bg);border-radius:20px;padding:26px}
+.infra .core>h3{font-size:1.05rem;font-weight:600;opacity:.75;margin-bottom:16px}
+.infra .tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.infra .tier{background:var(--surface);color:var(--ink);border-radius:14px;padding:22px;display:grid;gap:12px;align-content:start;border-top:5px solid var(--brand)}
+.infra .tier:nth-child(2){border-top-color:var(--l2)} .infra .tier:nth-child(3){border-top-color:var(--l4)}
+.infra .tier p{color:var(--muted);font-size:.95rem}
+.infra .tier ul{list-style:none;margin:0;padding:0;display:grid;gap:7px;font-size:.93rem}
+.infra .tier li{padding-top:7px;border-top:1px solid var(--line)}
+@media (max-width:900px){.infra .tiers{grid-template-columns:1fr}}
+h2.lines span{display:block}
+@media (min-width:700px){h2.lines span{white-space:nowrap}}
+/* products page header graphic */
+.pagehead.withart{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:start}
+.pagehead.withart h1{max-width:16ch}
+@media (max-width:900px){.pagehead.withart{grid-template-columns:1fr;gap:32px}}
+.pstack{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px;display:grid;gap:14px;max-width:420px;width:100%;justify-self:end;box-shadow:0 24px 48px -30px rgba(14,27,61,.35)}
+@media (max-width:900px){.pstack{justify-self:start}}
+.pstack-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.pstack-top b{font-weight:600}
+.pstack-top span{color:var(--muted);font-size:.82rem}
+.pstack-layers{display:flex;flex-direction:column;gap:3px}
+.appcard{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px;display:grid;gap:16px;max-width:440px;width:100%;justify-self:end;box-shadow:0 24px 48px -30px rgba(14,27,61,.35)}
+@media (max-width:900px){.appcard{justify-self:start}}
+.app-biz{display:grid;gap:10px;background:var(--bg);border-radius:12px;padding:12px 14px}
+.pstack-top .tag{color:var(--brand-ink);font-size:.76rem}
+.app-biz>div{display:grid;gap:2px}
+.app-biz span,.app-sec small,.app-biz small{color:var(--muted);font-size:.8rem}
+.app-biz .req{padding-top:10px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.app-sec{display:grid;gap:8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{font-size:.8rem;font-weight:500;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:var(--bg)}
+ul.box{list-style:none;margin:0;padding:0;display:grid}
+ul.box li{display:grid;grid-template-columns:18px 1fr auto;column-gap:10px;align-items:baseline;padding:8px 0;border-top:1px solid var(--line);font-size:.9rem}
+ul.box li:first-child{border-top:0}
+ul.box b{font-weight:600;font-variant-numeric:tabular-nums;text-align:right}
+ul.box em{grid-column:2/-1;font-style:normal;color:var(--muted);font-size:.78rem;text-align:right;margin-top:-2px}
+ul.box .ok{width:16px;height:16px;fill:none;stroke:var(--brand);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;align-self:center}
+/* icons */
+.ico{width:24px;height:24px;fill:none;stroke:var(--brand);stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.ico-tile{display:inline-grid;place-items:center;width:46px;height:46px;border-radius:12px;background:var(--tint);margin-bottom:6px}
+.band.tint .ico-tile{background:var(--surface)}
+.verts{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.verts>div{display:grid;gap:6px;align-content:start}
+.verts p{color:var(--muted);font-size:.97rem}
+.verts.abl3{grid-template-columns:repeat(3,1fr);gap:32px}
+.card.conn{gap:12px}
+.card.conn .tagl{color:var(--ink);font-weight:600}
+.card.conn .lp{color:var(--ink);font-weight:600;font-size:.9rem;margin-top:4px}
+.verts.abl3 h3{font-size:1.15rem}
+@media (max-width:900px){.verts{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:900px){.verts.abl3{grid-template-columns:1fr}}
+@media (max-width:560px){.verts{grid-template-columns:1fr}}
+.infra .tier h3{display:flex;align-items:center;gap:10px}
+ol.steps.iconed li{grid-template-columns:auto 1fr;column-gap:12px;align-items:center}
+ol.steps.iconed li>.ico{justify-self:end;width:28px;height:28px}
+ol.steps.iconed li>h4,ol.steps.iconed li>p{grid-column:1/-1}
+/* program dashboard (illustrative) */
+.dash{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px;display:grid;gap:16px;box-shadow:0 24px 48px -30px rgba(14,27,61,.35)}
+.dash-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.dash-top b{font-weight:600}
+.dash-top span{color:var(--muted);font-size:.82rem}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.kpis div{background:var(--bg);border-radius:10px;padding:10px 12px;display:grid;gap:2px}
+.kpis small{color:var(--muted);font-size:.74rem;line-height:1.3}
+.kpis b{font:700 1.2rem var(--display);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+@media (max-width:560px){.kpis{grid-template-columns:repeat(2,1fr)}}
+.dash .ctitle{font-size:.82rem;color:var(--muted);margin-bottom:6px}
+.dash svg.chart{width:100%;height:auto;display:block;overflow:visible}
+.dash svg.chart text{fill:var(--muted);font:500 10px var(--body);font-variant-numeric:tabular-nums}
+.dash svg.chart .grid{stroke:var(--line);stroke-width:1}
+.dash svg.chart .col{fill:var(--brand)}
+.dash svg.chart g.b:hover .col{opacity:.8}
+.dash svg.chart text.val{fill:var(--ink);font-weight:600}
+.dash figcaption{color:var(--muted);font-size:.78rem}
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+.stats>div{display:grid;gap:6px;align-content:start}
+.stats b{font:700 clamp(2rem,3.2vw,2.6rem) var(--display);letter-spacing:-0.04em;line-height:1}
+.stats p{font-size:.97rem;max-width:30ch}
+.stats small{color:var(--muted);font-size:.78rem}
+@media (max-width:700px){.stats{grid-template-columns:1fr}}
+
+/* compare */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+@media (max-width:900px){.split{grid-template-columns:1fr}}
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.95rem;min-width:520px}
+th,td{text-align:left;padding:13px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{font:600 .95rem var(--display);border-bottom:2px solid var(--ink)}
+tbody th{font-weight:600;width:24%}
+td.v{background:var(--surface);font-weight:500}
+table.cmp{border-collapse:separate;border-spacing:0;min-width:640px;font-size:1rem}
+.cmp th,.cmp td{padding:18px 24px;border-bottom:1px solid var(--line);vertical-align:middle}
+.cmp thead th{border-bottom:0;font:600 1.02rem var(--display);padding-top:16px;padding-bottom:16px}
+.cmp thead th.o{color:var(--muted)}
+.cmp thead th.v{background:var(--brand);color:var(--brand-ink);border-radius:14px 14px 0 0}
+.cmp tbody th{width:20%;font-weight:600}
+.cmp td.o{width:32%;color:var(--muted)}
+.cmp td.v{background:var(--surface);border-left:2px solid var(--brand);border-right:2px solid var(--brand);font-weight:500;padding-left:54px;position:relative}
+.cmp td.v::before{content:"";position:absolute;left:24px;top:50%;width:12px;height:7px;margin-top:-7px;border-left:2.5px solid var(--brand);border-bottom:2.5px solid var(--brand);transform:rotate(-45deg)}
+.cmp tbody tr:last-child th,.cmp tbody tr:last-child td.o{border-bottom:0}
+.cmp tbody tr:last-child td.v{border-bottom:2px solid var(--brand);border-radius:0 0 14px 14px}
+.offers{display:grid;gap:8px}
+.offer{display:grid;grid-template-columns:92px 1fr auto;gap:12px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:13px 16px;font-size:.93rem;font-variant-numeric:tabular-nums}
+.offer.no{background:none;color:var(--muted);border-style:dashed}
+.offer.best{border:2px solid var(--brand)}
+.tag{font-size:.76rem;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--brand);color:var(--brand-ink)}
+.app{background:var(--ink);color:var(--bg);border-radius:12px;padding:13px 16px;font-weight:600;font-size:.95rem}
+.fan{height:22px;margin-left:44px;border-left:2px solid var(--line)}
+
+/* launch options */
+.launch{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(6,auto);gap:0;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--surface)}
+.launch article{padding:28px;display:grid;grid-row:span 6;grid-template-rows:subgrid;row-gap:14px;border-right:1px solid var(--line)}
+.launch article>p{font-size:.97rem}
+.kv{font-size:.93rem;border-top:1px solid var(--line);padding-top:12px}
+.kv span{display:block;color:var(--muted);font-size:.8rem;margin-bottom:2px}
+.launch article:last-child{border-right:0}
+.launch dl{margin:0;display:grid;gap:10px;font-size:.93rem}
+.launch dt{color:var(--muted);font-size:.8rem}
+.launch dd{margin:0}
+.effort{display:flex;gap:4px;align-items:center}
+.effort i{width:26px;height:8px;border-radius:2px;background:var(--line)}
+.effort i.f{background:var(--brand)}
+.effort span{margin-left:8px;font-weight:600;font-size:.9rem}
+.mock{border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:12px;font-size:.78rem;display:grid;gap:6px;height:104px;align-content:center;overflow:hidden}
+.mock .u{height:8px;border-radius:2px;background:var(--line)}
+.mock .p{height:22px;border-radius:5px;background:var(--brand);width:46%}
+.mock code{font:500 .76rem ui-monospace,Menlo,Consolas,monospace;white-space:pre;overflow-x:auto;display:block;color:var(--ink)}
+@media (max-width:900px){.launch{grid-template-columns:1fr;grid-template-rows:none}.launch article{grid-row:auto;grid-template-rows:none;border-right:0;border-bottom:1px solid var(--line)}.launch article:last-child{border-bottom:0}}
+
+/* underwriting suite pipeline */
+.band.suite{background:#0E1B3D;color:#F4F5F9;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.band.suite .lede{color:color-mix(in srgb,#F4F5F9 72%,transparent)}
+.pipe{margin-top:8px}
+.pipe-ends{display:flex;justify-content:space-between;font-size:.82rem;font-weight:600;color:color-mix(in srgb,#F4F5F9 62%,transparent);margin-bottom:14px}
+.pipe ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:14px;position:relative}
+.pipe ol::before{content:"";position:absolute;left:10%;right:10%;top:44px;height:2px;background:linear-gradient(90deg,var(--l1),var(--l3),var(--l4),var(--l2));opacity:.9}
+.pipe li{position:relative;display:grid;gap:8px;align-content:start;justify-items:center;text-align:center;padding:22px 16px 24px;border-radius:14px;background:color-mix(in srgb,#F4F5F9 6%,transparent);border:1px solid color-mix(in srgb,#F4F5F9 14%,transparent)}
+.pipe-ico{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:#0E1B3D;border:2px solid var(--brand);position:relative;z-index:1;margin-bottom:6px}
+.pipe-ico .ico{stroke:#F4F5F9}
+.band.suite h2{color:#F4F5F9}
+.pipe li h4{margin:0;color:#F4F5F9}
+.pipe li p{margin:0;font-size:.92rem;color:color-mix(in srgb,#F4F5F9 68%,transparent)}
+@media (max-width:900px){.pipe ol{grid-template-columns:1fr 1fr}.pipe ol::before{display:none}.pipe-ends{display:none}}
+@media (max-width:560px){.pipe ol{grid-template-columns:1fr}.pipe li{justify-items:start;text-align:left}}
+/* how joining works timeline */
+.join{display:grid;grid-template-columns:5fr 7fr;gap:56px;align-items:start}
+.join-head{position:sticky;top:96px}
+.join-head h2{margin:0 0 12px}
+ol.timeline{list-style:none;margin:0;padding:0;counter-reset:t;position:relative}
+ol.timeline li:not(:last-child)::after{content:"";position:absolute;left:21px;top:44px;bottom:0;width:2px;background:var(--line)}
+ol.timeline li{counter-increment:t;position:relative;padding:0 0 30px 72px;min-height:44px}
+ol.timeline li:last-child{padding-bottom:0}
+ol.timeline li::before{content:counter(t);position:absolute;left:0;top:0;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--surface);border:2px solid var(--brand);color:var(--brand);font:700 1.05rem var(--display)}
+ol.timeline li:last-child::before{background:var(--brand);color:var(--brand-ink)}
+ol.timeline h4{margin:9px 0 6px;font-size:1.08rem}
+ol.timeline p{margin:0;color:var(--muted);max-width:56ch}
+@media (max-width:900px){.join{grid-template-columns:1fr;gap:28px}.join-head{position:static}}
+.cta-end{justify-self:end}
+@media (max-width:900px){.cta-end{justify-self:start}}
+/* steps */
+ol.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:22px;counter-reset:s}
+ol.steps li{counter-increment:s;display:grid;gap:8px;align-content:start;padding-top:16px;border-top:2px solid var(--ink)}
+ol.steps li::before{content:counter(s);font:700 1.6rem var(--display);color:var(--brand)}
+ol.steps p{color:var(--muted);font-size:.95rem}
+@media (max-width:900px){ol.steps{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){ol.steps{grid-template-columns:1fr}}
+
+details{border-bottom:1px solid var(--line);padding:16px 0}
+details summary{font:600 1.08rem var(--display);cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px}
+details summary::after{content:"+";font-weight:400;color:var(--muted)}
+details[open] summary::after{content:"\2212"}
+details p{color:var(--muted);margin-top:10px;max-width:68ch}
+
+.prod{display:grid;grid-template-columns:8px 1fr;gap:18px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px;align-items:stretch}
+.prod>i{border-radius:4px}
+.prod>div{display:grid;gap:8px}
+.prod p{color:var(--muted);font-size:.96rem}
+.prod .use{font-size:.86rem;color:var(--ink)}
+.prod .badge{justify-self:start;font-size:.76rem;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--tint);color:var(--ink)}
+.facts{margin:6px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;border-top:1px solid var(--line);padding-top:12px}
+.facts dt{color:var(--muted);font-size:.78rem}
+.facts dd{margin:2px 0 0;font-size:.9rem;font-weight:500}
+@media (max-width:480px){.facts{grid-template-columns:1fr}}
+pre.code{background:var(--ink);color:var(--bg);border-radius:14px;padding:20px;overflow-x:auto;font:500 .84rem/1.6 ui-monospace,Menlo,Consolas,monospace;margin:0}
+.people{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px}
+.people .ph{max-width:200px}
+.people>div{display:grid;gap:2px;align-content:start}
+.people .ph{display:grid;place-items:center;aspect-ratio:4/5;margin-bottom:12px;border-radius:14px;background:var(--surface);border:1px dashed var(--line);color:var(--muted);font:600 1.6rem var(--display);font-style:normal;letter-spacing:.02em}
+.people .ph img{width:100%;height:100%;object-fit:cover;border-radius:inherit}
+.people .ph:has(img){border:0;overflow:hidden}
+.people b{display:block;font:600 1.05rem var(--display)}
+.people span{color:var(--muted);font-size:.9rem}
+.people .bio{margin:10px 0 0;font-size:.85rem;line-height:1.5;color:var(--muted)}
+@media (max-width:900px){.people{grid-template-columns:1fr;gap:40px}.people .ph{max-width:170px}.people .bio{max-width:60ch}}
+
+/* contact + footer */
+#contact{background:var(--ink);color:var(--bg);padding:80px 0}
+#contact .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+#contact h2{max-width:14ch}
+#contact p.l{opacity:.8;margin-top:16px;max-width:44ch}
+form{display:grid;gap:14px}
+form label{display:grid;gap:5px;font-size:.86rem;font-weight:500}
+form input,form select{font:400 1rem var(--body);padding:12px 14px;border-radius:10px;border:1px solid transparent;background:var(--bg);color:var(--ink)}
+form .btn{background:var(--bg);color:var(--ink);border-color:var(--bg);justify-self:start}
+#formnote{font-size:.9rem;min-height:1.4em}
+@media (max-width:820px){#contact .wrap{grid-template-columns:1fr}}
+footer{padding:48px 0 56px;font-size:.9rem}
+footer .cols{display:grid;grid-template-columns:1.4fr repeat(5,1fr);gap:24px}
+footer h4{font-size:.92rem;margin-bottom:10px}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+footer a{text-decoration:none;color:var(--muted)}
+footer a:hover{color:var(--ink)}
+footer .legal{margin-top:36px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:.8rem;max-width:90ch}
+footer .fine{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;margin-top:18px;color:var(--muted);font-size:.82rem}
+footer .fine nav{display:flex;flex-wrap:wrap;gap:6px 20px}
+.legalpage section{padding:28px 0;border-top:1px solid var(--line);display:grid;gap:10px;max-width:70ch;scroll-margin-top:90px}
+.legalpage section p{color:var(--muted)}
+@media (max-width:900px){footer .cols{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap bar">
+    <a class="mark" href="/" aria-label="Vyant home"><i aria-hidden="true"><b></b><b></b><b></b><b></b></i>Vyant</a>
+    <button id="burger" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="main" id="nav" aria-label="Main">
+      <a class="navlink" href="/" data-go="platforms">Platforms</a>
+      <a class="navlink" href="/products/" data-go="products">Products</a>
+      <a class="navlink" href="/capital/" data-go="capital">Capital Providers</a>
+      <a class="navlink" href="/resources/" data-go="resources">Resources</a>
+      <a class="navlink" href="/about/" data-go="about">About</a>
+    </nav>
+    <a class="btn" href="#" data-sec="contact">Book a 20-minute demo</a>
+  </div>
+</header>
+
+<main>
+
+<!-- ================= HOME ================= -->
+<section data-view="home">
+  <div class="hero">
+    <div class="wrap">
+      <div class="copy">
+        <p class="kicker">Capital Infrastructure for platforms</p>
+        <h1>Custom Capital Stack for your Customers.</h1>
+        <p class="lede">Don't let limited financing options stall your customers' growth. Vyant's multi-lender platform gives them access to more lenders and funding options through one application, embedded inside your platform. Earn a new revenue stream with no risk of credit losses.</p>
+        <div class="row">
+          <a class="btn" href="#" data-sec="contact">Book a 20-minute demo</a>
+          <a class="btn ghost" href="/" data-sec="h-launch">Go Live Options</a>
+        </div>
+      </div>
+
+      <div class="builder" aria-label="Capital stack example">
+        <div>
+          <h4>One application, one capital stack</h4>        </div>
+        <div class="seg" id="biz" role="group" aria-label="Example business"></div>
+        <div class="prog" id="prog" aria-hidden="true"><i></i></div>
+        <div class="bwrap">
+          <div class="stack" id="stack"></div>
+          <div class="picks" id="picks"></div>
+        </div>
+        <div class="total">
+          <span class="small muted" id="totalnote"></span>
+          <b id="total"></b>
+        </div>
+        <p class="small muted">Illustrative example. Pre-qualified offers, with funding in as little as 2 days once approved. Credit decisions remain with each lender.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="band line" id="h-who">
+    <div class="wrap">
+      <div class="head"><h2>Who we work with</h2><p class="lede">Platforms that own the small business relationship and see its data every day.</p></div>
+      <div class="verts">
+        <div><span class="ico-tile"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/><path d="M8 13h8M8 16.5h5"/></svg></span><h4>Vertical SaaS</h4><p>Software that runs restaurants, trades, clinics, salons and shops.</p></div>
+        <div><span class="ico-tile"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6.5 15h4"/></svg></span><h4>Payments</h4><p>Processors and payment facilitators with daily settlement data.</p></div>
+        <div><span class="ico-tile"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 8h13l-1 12.5h-11z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg></span><h4>Marketplaces</h4><p>Commerce platforms whose sellers carry inventory and receivables.</p></div>
+        <div><span class="ico-tile"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><path d="M8.5 6.5h7v3h-7z"/><path d="M9 14h.01M12 14h.01M15 14h.01M9 17.5h.01M12 17.5h.01M15 17.5h.01"/></svg></span><h4>Accounting and banking tools</h4><p>Products that already hold the books and the cash position.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="band tint">
+    <div class="wrap">
+      <div class="head">
+        <h2 class="lines"><span>Every lender has credit restrictions.</span> <span>Why have just one?</span></h2>
+        <p class="lede">Vyant's network of lenders means higher eligibility for your customers, higher financing amounts and better terms.</p>
+      </div>
+      <div class="stats">
+        <div><b><span aria-hidden="true">↑</span> Approvals</b><p>More lenders mean higher approval rates.</p></div>
+        <div><b><span aria-hidden="true">↑</span> Fundings</b><p>More lenders result in higher loan amounts.</p></div>
+        <div><b><span aria-hidden="true">↓</span> Cost</b><p>More lenders mean better rates and terms for your customers.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="band" id="h-infra">
+    <div class="wrap">
+      <div class="head">
+        <h2>Capital Infrastructure for platforms</h2>
+        <p class="lede">Everything a platform needs to offer capital.<br>The Vyant platform enables program configuration to fit the needs of your platform. Design the product mix to fit the particular needs of your customers.</p>
+      </div>
+      <div class="infra">
+        <div class="end"><b>Your platform</b><span>Your customers, your brand, your data</span></div>
+        <div class="core">
+          <h3>Vyant Capital Infrastructure</h3>
+          <div class="tiers">
+            <div class="tier"><h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7.5L3.5 12 8 16.5M16 7.5l4.5 4.5-4.5 4.5M13.5 5l-3 14"/></svg>Technology</h3><p>The systems that turn platform data into customer funding.</p>
+              <ul><li>Hosted site, SDK and API</li><li>Data aggregation across sales, banking, credit and accounting</li><li>Multi-lender orchestration</li><li>AI Capital Advisor, optimizing SMB finances</li></ul></div>
+            <div class="tier"><h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 4.8-9 4.8-9-4.8z"/><path d="M3 12.2l9 4.8 9-4.8"/><path d="M3 16.4l9 4.8 9-4.8"/></svg>Products</h3><p>Financing across the cash cycle, combined into one stack.</p>
+              <ul><li>Bank-grade term loans &amp; lines of credit</li><li>Revenue-based loans</li><li>Inventory, Invoice &amp; AR financing</li><li>Equipment financing</li><li>Payment cards</li></ul></div>
+            <div class="tier"><h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4.5"/><path d="M11.3 11.7L20 3M16.5 6.5l3 3M14 9l2 2"/></svg>Turn-key program</h3><p>The operating side of a capital business, already in place.</p>
+              <ul><li>Launch support, live in as little as 2 weeks</li><li>Customized program design</li><li>Revenue share on funded financing</li><li>Program monitoring and reporting</li><li>No credit or compliance risk</li></ul></div>
+          </div>
+        </div>
+        <div class="end"><b>Lenders and capital</b><span>Banks, fintech lenders and private credit</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="band line" id="h-multi">
+    <div class="wrap">
+      <div class="head">
+        <h2>One application unlocks multiple lenders</h2>
+        <p class="lede">Vyant's multi-lender orchestration model means more of your customers get approved with larger offers, so your program is not capped by one balance sheet.</p>
+      </div>
+      <div class="tablewrap">
+        <table class="cmp">
+          <thead><tr><th></th><th class="o">One embedded lender</th><th class="v">Vyant multi-lender orchestration</th></tr></thead>
+          <tbody>
+            <tr><th>Approvals</th><td class="o">Limited by credit box</td><td class="v">More lenders yields higher approvals</td></tr>
+            <tr><th>Offer size</th><td class="o">Limited by the lender's concentration limits</td><td class="v">More lenders equals more credit capacity</td></tr>
+            <tr><th>Products</th><td class="o">Usually one</td><td class="v">Multiple products to fit customer needs</td></tr>
+            <tr><th>Capital supply</th><td class="o">One balance sheet</td><td class="v">Access capital from banks, fintech lenders and private credit firms</td></tr>
+            <tr><th>Your integration</th><td class="o">Multiple lenders, multiple integrations</td><td class="v">One integration to access multiple lenders</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="band tint" id="h-launch">
+    <div class="wrap">
+      <div class="head">
+        <h2>One integration. Live in as little as 2 weeks.</h2>
+        <p class="lede">Choose the setup that fits your team. Migrate anytime.<br>Use our <a href="/resources/" data-sec="r-toolkit">launch toolkit</a> with best practices and templates to get started.</p>
+      </div>
+      <div class="launch">
+        <article>
+          <div class="mock" aria-hidden="true"><div class="u" style="width:40%"></div><div class="u" style="width:80%"></div><div class="u" style="width:65%"></div><div class="p"></div></div>
+          <h3>Hosted</h3>
+          <p class="muted">A branded financing site, hosted by Vyant and reached from a link in your platform.</p>
+          <div class="effort" aria-label="Engineering effort: none"><i></i><i></i><i></i><span>No code</span></div>
+          <div class="kv"><span>You build</span>A link, banner or email</div>
+          <div class="kv"><span>Best for</span>Proving demand before committing a team</div>
+        </article>
+        <article>
+          <div class="mock" aria-hidden="true"><div class="u" style="width:30%"></div><div style="border:1.5px dashed var(--brand);border-radius:6px;padding:8px;display:grid;gap:5px"><div class="u" style="width:70%"></div><div class="p"></div></div></div>
+          <h3>SDK</h3>
+          <p class="muted">Embed prebuilt financing components in your platform, styled to your brand.</p>
+          <div class="effort" aria-label="Engineering effort: light"><i class="f"></i><i></i><i></i><span>Low code</span></div>
+          <div class="kv"><span>You build</span>Component placement and theming</div>
+          <div class="kv"><span>Best for</span>A native feel with little build</div>
+        </article>
+        <article>
+          <div class="mock" aria-hidden="true"><code>POST /v1/applications
+GET  /v1/offers
+POST /v1/offers/{id}/accept</code></div>
+          <h3>API</h3>
+          <p class="muted">Design the full experience to match your platform, on one API.</p>
+          <div class="effort" aria-label="Engineering effort: full build"><i class="f"></i><i class="f"></i><i class="f"></i><span>Fully custom</span></div>
+          <div class="kv"><span>You build</span>The complete customer journey</div>
+          <div class="kv"><span>Best for</span>Total control of the experience</div>
+        </article>
+      </div>
+    </div>
+  </div>
+
+  <div class="band">
+    <div class="wrap">
+      <div class="head"><h2 class="lines"><span>Apply in 10 minutes.</span> <span>Get funded in as little as 2 days.</span></h2></div>
+      <ol class="steps iconed">
+        <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg><h4>Customer connects their data</h4><p>Platform transactions, banking, credit and accounting data replace paperwork.</p></li>
+        <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3.5l1.7 4.6 4.6 1.7-4.6 1.7L11 16.1l-1.7-4.6-4.6-1.7 4.6-1.7z"/><path d="M18.5 14.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg><h4>AI Advisor evaluates needs</h4><p>Products and amounts are sized to the business's cash flows.</p></li>
+        <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2.2"/><circle cx="5" cy="19" r="2.2"/><circle cx="19" cy="19" r="2.2"/><path d="M11 7l-4.9 10M13 7l4.9 10M7.2 19h9.6"/></svg><h4>Orchestration of lenders &amp; products</h4><p>Each need goes to the lender programs whose credit box fits it.</p></li>
+        <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2.5L4.5 13.5H11l-1 8 8.5-11H12z"/></svg><h4>Fast closing and funding</h4><p>The customer compares offers and accepts in your platform, with funding in as little as 2 days.</p></li>
+      </ol>
+    </div>
+  </div>
+
+
+  <div class="band tint" id="h-econ">
+    <div class="wrap split">
+      <div>
+        <div class="head" style="margin-bottom:24px"><h2>Earn on every funded financing</h2><p class="lede">You share in the revenue on every financing funded through your platform, including renewals. Lenders pay Vyant when they fund. You put up no capital.</p></div>
+        <ul class="ticks">
+          <li>Revenue share on every funded financing, including renewals</li>
+          <li>No capital required and no loans on your books</li>
+          <li>A live dashboard for applications, approvals, funded volume and revenue</li>
+        </ul>
+        <div class="row" style="margin-top:28px"><a class="btn" href="#" data-sec="contact">Ask for a program proposal</a></div>
+      </div>
+      <figure class="dash" aria-label="Illustrative program dashboard">
+        <div class="dash-top"><b>Program performance</b><span>Jun to Nov 2026</span></div>
+        <div class="kpis">
+          <div><small>Applications</small><b>1,284</b></div>
+          <div><small>Approval rate</small><b>71%</b></div>
+          <div><small>Funded volume</small><b>$8.6M</b></div>
+          <div><small>Your revenue share</small><b>$172K</b></div>
+        </div>
+        <div><p class="ctitle">Funded volume by month</p><svg class="chart" viewBox="0 0 320 140" role="img" aria-label="Funded volume by month, June to November 2026: 0.6, 0.9, 1.2, 1.5, 1.9 and 2.5 million dollars"><line class="grid" x1="30" x2="316" y1="120.0" y2="120.0"/><text x="24" y="123.5" text-anchor="end">$0M</text><line class="grid" x1="30" x2="316" y1="84.0" y2="84.0"/><text x="24" y="87.5" text-anchor="end">$1M</text><line class="grid" x1="30" x2="316" y1="48.0" y2="48.0"/><text x="24" y="51.5" text-anchor="end">$2M</text><line class="grid" x1="30" x2="316" y1="12.0" y2="12.0"/><text x="24" y="15.5" text-anchor="end">$3M</text><g class="b"><title>Jun 2026: $0.6M funded</title><rect class="col" x="38.8" y="98.4" width="30" height="21.6" rx="4"/><rect class="col" x="38.8" y="116.0" width="30" height="4"/><rect x="30.0" y="12" width="47.7" height="108" fill="transparent"/><text x="53.8" y="135" text-anchor="middle">Jun</text></g><g class="b"><title>Jul 2026: $0.9M funded</title><rect class="col" x="86.5" y="87.6" width="30" height="32.4" rx="4"/><rect class="col" x="86.5" y="116.0" width="30" height="4"/><rect x="77.7" y="12" width="47.7" height="108" fill="transparent"/><text x="101.5" y="135" text-anchor="middle">Jul</text></g><g class="b"><title>Aug 2026: $1.2M funded</title><rect class="col" x="134.2" y="76.8" width="30" height="43.2" rx="4"/><rect class="col" x="134.2" y="116.0" width="30" height="4"/><rect x="125.3" y="12" width="47.7" height="108" fill="transparent"/><text x="149.2" y="135" text-anchor="middle">Aug</text></g><g class="b"><title>Sep 2026: $1.5M funded</title><rect class="col" x="181.8" y="66.0" width="30" height="54.0" rx="4"/><rect class="col" x="181.8" y="116.0" width="30" height="4"/><rect x="173.0" y="12" width="47.7" height="108" fill="transparent"/><text x="196.8" y="135" text-anchor="middle">Sep</text></g><g class="b"><title>Oct 2026: $1.9M funded</title><rect class="col" x="229.5" y="51.6" width="30" height="68.4" rx="4"/><rect class="col" x="229.5" y="116.0" width="30" height="4"/><rect x="220.7" y="12" width="47.7" height="108" fill="transparent"/><text x="244.5" y="135" text-anchor="middle">Oct</text></g><g class="b"><title>Nov 2026: $2.5M funded</title><rect class="col" x="277.2" y="30.0" width="30" height="90.0" rx="4"/><rect class="col" x="277.2" y="116.0" width="30" height="4"/><rect x="268.3" y="12" width="47.7" height="108" fill="transparent"/><text class="val" x="292.2" y="24.0" text-anchor="middle">$2.5M</text><text x="292.2" y="135" text-anchor="middle">Nov</text></g></svg></div>
+        <figcaption>Illustrative data, not actual results.</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <div class="band" id="h-faq"><div class="wrap" style="max-width:820px">
+    <div class="head"><h2>Questions platforms ask</h2></div>
+    <details open><summary>Do we take any credit risk?</summary><p>No. Loans are made and held by the lenders on the panel. Neither your platform nor Vyant puts loans on its balance sheet.</p></details>
+    <details><summary>We already have an embedded lender. Can we still use Vyant?</summary><p>Talk to us. A common starting point is routing the applications your current lender declines or under-serves to the panel.</p></details>
+    <details><summary>Who makes the credit decision?</summary><p>Each lender, against its own credit box. Vyant matches and ranks; it does not approve or decline.</p></details>
+    <details><summary>What data do you need from us?</summary><p>For pre-qualified offers, the sales and payout data you already hold for each customer. With the hosted application, customers connect their own accounts and you share nothing up front.</p></details>
+    <details><summary>Can we switch integration approaches later?</summary><p>Yes. Hosted, SDK and API all sit on the same lender panel, so moving between them changes the experience, not the program.</p></details>
+    <details><summary>How do we get paid?</summary><p>A revenue share on each financing funded through your platform, including renewals.</p></details>
+  </div></div>
+</section>
+
+<!-- ================= PRODUCTS ================= -->
+<section data-view="products">
+  <div class="wrap pagehead withart">
+    <div>
+      <h1>Financing built as a stack, not just a single loan</h1>
+      <p class="lede">Vyant provides SMBs with the ability to optimize their business capital stack based on business need. Multiple product options and multiple lenders equal better terms and outcomes.</p>
+    </div>
+    <figure class="pstack" aria-label="Illustrative capital stack for a wholesale distributor: four products from four lenders, $1.3M in total">
+      <div class="pstack-top"><b>Example capital stack</b><span>Wholesale distributor</span></div>
+      <div class="pstack-layers">
+        <div class="layer" data-k="abl" style="height:88px"><strong>Asset-based facility</strong><span>$600K, Lender E</span></div>
+        <div class="layer" data-k="inv" style="height:66px"><strong>Inventory financing</strong><span>$350K, Lender C</span></div>
+        <div class="layer" data-k="term" style="height:48px"><strong>Term loan</strong><span>$150K, Lender B</span></div>
+        <div class="layer" data-k="loc" style="height:54px"><strong>Line of credit</strong><span>$200K, Lender A</span></div>
+      </div>
+      <div class="total"><span class="small muted">4 products from 4 lenders, one application</span><b>$1.3M</b></div>
+      <figcaption class="small muted">Illustrative example. Each layer is funded by a different lender.</figcaption>
+    </figure>
+  </div>
+  <div class="band tint" id="pr-stack"><div class="wrap">
+    <div class="head"><h2>The AI Capital Advisor</h2><p class="lede">An Advisor built to help customers meet their business objectives. By evaluating business performance, cash flow dynamics and growth needs, the Capital Advisor recommends a combination of funding facilities that provides the capital need at the best terms.</p></div>
+    <div class="grid g3">
+      <div class="card"><h3>What it reads</h3><ul class="ticks"><li>Sales, inventory and payout data from your platform</li><li>Bank and accounting data</li><li>Forward cash-flow projections</li><li>Existing debt and credit profile</li></ul></div>
+      <div class="card"><h3>What it builds</h3><ul class="ticks"><li>A line for working capital</li><li>Inventory financing for stock</li><li>Invoice financing for receivables</li><li>A term loan for growth</li><li>An asset-based facility for larger capacity</li></ul></div>
+      <div class="card"><h3>What it optimizes</h3><ul class="ticks"><li>Cost of capital across the stack</li><li>Tenor and repayment matched to the cash cycle</li><li>Approval odds and timing</li><li>The stack again, as the business changes</li></ul></div>
+    </div>
+  </div></div>
+  <div class="band" id="pr-list"><div class="wrap">
+    <div class="head"><h2>Funding solutions</h2><p class="lede">Funding solutions to fit different needs, business dynamics and time horizons.</p></div>
+    <h3 style="margin-bottom:18px">Working capital</h3>
+    <div class="grid g2">
+      <div class="prod"><i style="background:var(--l1)"></i><div><h3>Line of credit</h3><p>Revolving access to funds. Draw when needed and pay for what is used.</p><p class="use">Used for payroll timing, slow weeks and day-to-day working capital.</p>
+        <dl class="facts"><div><dt>Typical size</dt><dd>$10K–$500K</dd></div><div><dt>Funding</dt><dd>As little as 2 days</dd></div><div><dt>Repayment</dt><dd>Interest only on what is drawn</dd></div></dl></div></div>
+      <div class="prod"><i style="background:var(--l1)"></i><div><h3>Short-term loan</h3><p>A lump sum repaid over months rather than years, approved on recent cash flow.</p><p class="use">Used for unexpected costs, short projects and opportunities that will not wait.</p>
+        <dl class="facts"><div><dt>Typical size</dt><dd>$5K–$500K</dd></div><div><dt>Funding</dt><dd>As little as 2 days</dd></div><div><dt>Repayment</dt><dd>Weekly or daily, 3–18 months</dd></div></dl></div></div>
+      <div class="prod"><i style="background:var(--l2)"></i><div><h3>Revenue-based loans</h3><p>An advance repaid as a share of sales, so repayment slows when revenue does.</p><p class="use">Used by businesses with card or platform revenue and uneven months.</p>
+        <dl class="facts"><div><dt>Typical size</dt><dd>$10K–$1M</dd></div><div><dt>Funding</dt><dd>As little as 2 days</dd></div><div><dt>Repayment</dt><dd>A fixed share of sales</dd></div></dl></div></div>
+      <div class="prod"><i style="background:var(--l4)"></i><div><h3>Invoice financing</h3><p>An advance on unpaid invoices, repaid when the customer pays.</p><p class="use">Used by businesses that sell on 30 to 90 day terms.</p>
+        <dl class="facts"><div><dt>Typical size</dt><dd>Up to 90% of invoice value</dd></div><div><dt>Funding</dt><dd>As little as 2 days</dd></div><div><dt>Repayment</dt><dd>When the invoice is paid</dd></div></dl></div></div>
+      <div class="prod"><i style="background:var(--l2)"></i><div><h3>Inventory financing</h3><p>Funds stock and supplier orders ahead of the sales they produce.</p><p class="use">Used by sellers and distributors before peak season.</p>
+        <dl class="facts"><div><dt>Typical size</dt><dd>$25K–$2M</dd></div><div><dt>Funding</dt><dd>3–10 days</dd></div><div><dt>Repayment</dt><dd>As stock sells, 3–12 months</dd></div></dl></div></div>
+      <div class="prod"><i style="background:var(--l1)"></i><div><h3>Payment cards</h3><p>Business cards with limits set from live platform and bank data, not a one-time snapshot.</p><p class="use">Used for everyday spend, tracking expenses and building business credit.</p>
+        <dl class="facts"><div><dt>Typical limit</dt><dd>$5K–$250K</dd></div><div><dt>Issued</dt><dd>Within days</dd></div><div><dt>Repayment</dt><dd>Monthly statement</dd></div></dl></div></div>
+    </div>
+    <h3 style="margin:44px 0 18px">Growth and assets</h3>
+    <div class="grid g2">
+      <div class="prod"><i style="background:var(--l3)"></i><div><h3>Term loan</h3><p>A fixed amount repaid on a fixed schedule.</p><p class="use">Used for new locations, hiring and planned growth.</p>
+        <dl class="facts"><div><dt>Typical size</dt><dd>$25K–$2M</dd></div><div><dt>Funding</dt><dd>2–7 days</dd></div><div><dt>Repayment</dt><dd>Fixed monthly, 1–5 years</dd></div></dl></div></div>
+      <div class="prod"><i style="background:var(--l3)"></i><div><h3>Equipment financing</h3><p>Funds the purchase of equipment, with the equipment itself as collateral.</p><p class="use">Used for machinery, vehicles, kitchen fit-outs and technology.</p>
+        <dl class="facts"><div><dt>Typical size</dt><dd>$10K–$5M</dd></div><div><dt>Funding</dt><dd>2–7 days</dd></div><div><dt>Repayment</dt><dd>Fixed, over the asset's useful life</dd></div></dl></div></div>
+      <div class="prod"><i style="background:var(--l3)"></i><div><h3>SBA loans</h3><span class="badge">Bank programs</span><p>Government-guaranteed loans from bank lenders, including 7(a), 504 and SBA Express. The longest terms and lowest rates, with the most paperwork.</p><p class="use">Used for real estate, refinancing and large long-term investments.</p>
+        <dl class="facts"><div><dt>Typical size</dt><dd>Up to $5M</dd></div><div><dt>Funding</dt><dd>1–3 months</dd></div><div><dt>Repayment</dt><dd>Monthly, up to 25 years</dd></div></dl></div></div>
+      <div class="prod"><i style="background:var(--l4)"></i><div><h3>Acquisition loans</h3><p>Financing to buy an existing business or franchise, sized on the target's cash flow.</p><p class="use">Used by franchise owners and operators buying out a competitor or partner.</p>
+        <dl class="facts"><div><dt>Typical size</dt><dd>$100K–$5M</dd></div><div><dt>Funding</dt><dd>30–60 days</dd></div><div><dt>Repayment</dt><dd>Monthly, 5–10 years</dd></div></dl></div></div>
+    </div>
+    <p class="small muted" style="margin-top:18px">Illustrative ranges, not offers of credit. Each lender sets its own amounts, rates and terms, and approval depends on the business's profile.</p>
+  </div></div>
+  <div class="band tint" id="pr-abl"><div class="wrap">
+    <div class="head"><h2 class="lines"><span>Asset-based loans</span> <span>Facilities in days, not weeks</span></h2><p class="lede">Traditional asset-based lending requires extensive documentation and physical field exams. With Vyant, our lending partners leverage your data to eliminate paperwork and reduce time to decision.</p></div>
+    <div class="verts abl3">
+      <div><span class="ico-tile"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h4"/></svg></span><h3>Digital applications</h3><p>The business applies inside its platform in minutes. Sales, banking and accounting data connect directly, replacing the document pack, uploads and back-and-forth with the lender.</p></div>
+      <div><span class="ico-tile"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></span><h3>No field exams</h3><p>Receivables and inventory are verified at the source from platform sales, inventory and payout data, so no one needs to visit on site. A registry check across lenders flags existing liens before the facility is set up.</p></div>
+      <div><span class="ico-tile"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.6-4.5L4 8"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.6 4.5L20 16"/><path d="M20 20v-4h-4"/></svg></span><h3>Automated borrowing base</h3><p>A live borrowing base is recalculated continuously from connected data, replacing monthly borrowing-base certificates. Platform payouts can be routed to the lender or a controlled account, in place of lockboxes.</p></div>
+    </div>
+  </div></div>
+  <div class="band" id="pr-faq"><div class="wrap" style="max-width:820px">
+    <div class="head"><h2>Questions your customers ask</h2></div>
+    <details open><summary>Will applying affect my credit score?</summary><p>No. Checking your offers uses the data you connect and does not affect your personal credit score. If you accept an offer, the lender may run a hard credit inquiry, depending on the product.</p></details>
+    <details><summary>What do lenders look at?</summary><p>Mainly monthly revenue, time in business, industry, business type and credit history. The most common reasons for a decline are low or irregular revenue, a short trading history and a low credit score. Because several lenders review each application, a decline from one does not end it.</p></details>
+    <details><summary>How often will I make repayments?</summary><p>It depends on the product and the lender. Revenue-based loans and short-term loans are often repaid daily or weekly. Term loans, equipment and SBA loans are usually monthly. Businesses with longer history and stronger credit generally get less frequent payments and more options.</p></details>
+    <details><summary>What does APR mean?</summary><p>APR is the yearly cost of borrowing, including interest and most fees, shown as a percentage. It lets you compare offers that have different terms and fee structures. As a simple example, $10,000 borrowed at 10% APR for one year, with no repayments, would cost $1,000.</p></details>
+    <details><summary>What is the difference between secured and unsecured financing?</summary><p>Secured financing is backed by collateral, such as equipment, inventory, invoices or property. It usually comes with larger amounts and lower rates. Unsecured financing needs no specific collateral, though lenders often ask for a personal guarantee.</p></details>
+    <details><summary>How are offers ranked?</summary><p>Offers are shown side by side with their cost, amount and repayment terms, so you can compare them on equal footing. Vyant is paid by lenders when financing is funded. You never pay Vyant to apply.</p></details>
+  </div></div>
+</section>
+
+<!-- ================= CAPITAL ================= -->
+<section data-view="capital">
+  <div class="wrap pagehead withart" id="c-net">
+    <div>
+      <h1>Join the Vyant lender network</h1>
+      <p class="lede">Connect to Vyant once and reach small businesses within multiple platforms.<br>Every application has been analyzed and matched to your credit box.<br>The result is a highly qualified, high-intent application.</p>
+      <div style="margin-top:26px"><div class="row" style="align-items:center"><a class="btn" href="mailto:capital@vyant.ai?subject=Join%20the%20Vyant%20lender%20network">Join our Network</a></div></div>
+    </div>
+    <figure class="appcard" aria-label="Illustrative matched application as a lender sees it">
+      <div class="pstack-top"><b>New matched application</b><span class="tag">Matched</span></div>
+      <div class="app-biz">
+        <div><b>Northside Supply Co.</b><span>Wholesale distributor, via a commerce platform</span></div>
+        <div class="req"><small>Requested</small><b>Line of credit, $250K</b></div>
+      </div>
+      <div class="app-sec">
+        <small>Connected data</small>
+        <div class="chips"><span>Platform sales</span><span>Bank accounts</span><span>Accounting</span><span>Bureau</span></div>
+      </div>
+      <div class="app-sec">
+        <small>Your credit box</small>
+        <ul class="box">
+          <li><svg class="ok" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-6.5"/></svg><span>Monthly revenue</span><b>$180K</b><em>min $50K</em></li>
+          <li><svg class="ok" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-6.5"/></svg><span>Time in business</span><b>6 years</b><em>min 2 years</em></li>
+          <li><svg class="ok" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-6.5"/></svg><span>Industry</span><b>Wholesale</b><em>eligible</em></li>
+          <li><svg class="ok" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-6.5"/></svg><span>Existing liens</span><b>None found</b><em>registry check</em></li>
+        </ul>
+      </div>
+      <figcaption class="small muted">Illustrative example. You make the credit decision.</figcaption>
+    </figure>
+  </div>
+
+  <div class="band tint"><div class="wrap split">
+    <div class="head" style="margin:0">
+      <h2>How orchestration works</h2>
+      <p class="lede">Vyant sits between platforms and lenders. When a business applies inside its platform, we gather its sales, banking and accounting data, work out the financing it needs, and route each need to the lender programs whose credit box it fits. You receive only the applications you can fund, and you make the decision on each one.</p>
+    </div>
+    <div class="offers">
+      <div class="app">Platforms: software, payments, marketplaces</div>
+      <div class="fan" aria-hidden="true"></div>
+      <div class="offer best" style="grid-template-columns:1fr"><span><strong>Vyant</strong> gathers the data, sizes the need and matches it to credit boxes</span></div>
+      <div class="fan" aria-hidden="true"></div>
+      <div class="offer" style="grid-template-columns:1fr"><span>Your line of credit program</span></div>
+      <div class="offer" style="grid-template-columns:1fr"><span>Your term loan program</span></div>
+      <div class="offer no" style="grid-template-columns:1fr"><span>Applications outside your box never reach you</span></div>
+    </div>
+  </div></div>
+
+  <div class="band" id="c-lenders"><div class="wrap">
+    <div class="head"><h2>Why join?</h2></div>
+    <div class="grid g3">
+      <div class="card"><h3>Distribution at scale</h3><p>One connection reaches every platform on Vyant, in place of broker networks priced per lead.</p></div>
+      <div class="card"><h3>Applications that fit</h3><p>You see only applications that match your program, so underwriting time goes to deals you can fund.</p></div>
+      <div class="card"><h3>Lower cost to acquire and serve</h3><p>Digital intake, connected data and platform-routed repayment take cost out of each loan.</p></div>
+      <div class="card"><h3>You keep the credit decision</h3><p>You set the credit box, price the risk and approve or decline. Vyant matches and ranks; it never decides.</p></div>
+      <div class="card"><h3>Standardized data on every file</h3><p>Platform sales, banking, accounting and bureau data arrive in one consistent format, in place of documents collected from the borrower.</p></div>
+      <div class="card"><h3>A partner, not a competitor</h3><p>Vyant holds no loans and takes no credit risk, so we never compete with you for the asset.</p></div>
+    </div>
+  </div></div>
+
+  <div class="band tint" id="c-who"><div class="wrap">
+    <div class="head"><h2>Eligible capital providers</h2></div>
+    <div class="verts abl3">
+      <div><span class="ico-tile"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10l9-6 9 6"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8"/><path d="M3 20.5h18"/></svg></span><h3>Banks and credit unions</h3><p>Grow small business lending beyond the branch footprint, with cash-flow underwriting tools included.</p></div>
+      <div><span class="ico-tile"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/><path d="M9.3 13l2-2.2 1.6 1.5 2-2.6"/></svg></span><h3>Fintech lenders</h3><p>Add embedded distribution across many platforms through a single API connection.</p></div>
+      <div><span class="ico-tile"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7.5L12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5L12 12l8.5-4.5M12 12v9"/></svg></span><h3>Specialty finance</h3><p>Bring inventory, invoice and asset-based programs to businesses whose platform data proves the collateral.</p></div>
+    </div>
+  </div></div>
+
+  <div class="band" id="c-connect"><div class="wrap">
+    <div class="head"><h2>Ways to connect</h2><p class="lede">Choose by how your team works today. All three receive the same matched applications.</p></div>
+    <div class="grid g3">
+      <div class="card conn"><h3>Hosted Capital</h3><p class="tagl">Fast option for lenders to go live with Vyant.</p><p>Configure your program's credit criteria, pricing algorithm and offer engine in a secure environment on Vyant's platform.</p>
+        <p class="lp">Lending partners can:</p><ul class="ticks"><li>Configure multiple products, credit tiers and pricing formulas</li><li>Test the impact of each program configuration</li><li>Evaluate program performance</li><li>Tweak criteria as desired</li></ul></div>
+      <div class="card conn"><h3>API Integration</h3><p class="tagl">For lenders with automated decisioning capabilities.</p><p>Set up your program on the Vyant platform and integrate using our APIs to receive qualification requests, deliver offers and complete the underwriting process with applicants.</p>
+        <p class="lp">Lending partners can:</p><ul class="ticks"><li>Configure multiple programs on the Vyant platform</li><li>Efficiently receive application data and deliver pre-qualification offers</li><li>Receive underwriting submissions in digital format</li><li>Quickly modify to enhance program performance</li></ul></div>
+      <div class="card conn"><h3>Underwriting Suite</h3><p class="tagl">For banks that want to lend through platforms without an API build.</p><p>Your credit team works in the Suite, which is already connected to the Vyant network.</p>
+        <p class="lp">Lending partners can:</p><ul class="ticks"><li>Underwrite on bank, platform and bureau cash-flow data</li><li>Issue reason codes and adverse-action letters on every decision</li><li>Check each application against your credit box line by line</li></ul></div>
+    </div>
+  </div></div>
+
+  <div class="band suite" id="c-suite"><div class="wrap">
+    <div class="head"><h2>Underwriting Suite</h2><p class="lede">Cash-flow underwriting for banks and lenders, already connected to the Vyant network. Your credit team works in the Suite, from data to decision.</p></div>
+    <div class="pipe">
+      <div class="pipe-ends"><span>Application data in</span><span>Credit decision out</span></div>
+      <ol>
+      <li><span class="pipe-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="7" ry="2.5"/><path d="M5 5.5v6c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-6"/><path d="M5 11.5v6c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-6"/></svg></span><h4>Data acquisition</h4><p>Bank, platform, bureau and registry data in one schema.</p></li>
+      <li><span class="pipe-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17a8 8 0 1 1 16 0"/><path d="M12 17l4-5"/><path d="M12 17h.01"/></svg></span><h4>Scoring</h4><p>Bank, cash-flow and transaction models blended into one rating.</p></li>
+      <li><span class="pipe-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l3 3v15H6z"/><path d="M9 10h6M9 13.5h6M9 17h4"/></svg></span><h4>Explainability</h4><p>Score drivers become reason codes and adverse-action letters.</p></li>
+      <li><span class="pipe-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></span><h4>Credit box decision</h4><p>Checked line by line, then countersigned or closed straight through.</p></li>
+      <li><span class="pipe-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l2.5-6 4 12 2.5-6H21"/></svg></span><h4>Monitoring</h4><p>Model performance and overrides watched daily.</p></li>
+      </ol>
+    </div>
+  </div></div>
+
+  <div class="band tint" id="c-join"><div class="wrap join">
+    <div class="join-head"><h2>Setup process</h2><p class="lede">Four steps from first conversation to matched applications.</p><div class="row" style="margin-top:28px"><a class="btn" href="mailto:capital@vyant.ai?subject=Join%20the%20Vyant%20lender%20network">Join Us</a></div></div>
+    <ol class="timeline">
+      <li><h4>Connect with us</h4><p>Tell us what you lend, to whom, and where. Together we can determine how you fit with our network of lenders.</p></li>
+      <li><h4>Choose integration option</h4><p>Go live utilizing Hosted Capital, integrate via API, or utilize our Underwriting Suite toolkit to enhance your credit decisioning capabilities.</p></li>
+      <li><h4>Test and refine</h4><p>Run sample applications against your credit box, then fine-tune eligibility rules, pricing and offer terms before you go live.</p></li>
+      <li><h4>Receive matched applications</h4><p>Together we identify the platforms that best fit your credit box and set shared objectives for volume, approvals and performance. Start there, then widen as results come in.</p></li>
+    </ol>
+  </div></div>
+
+  <div class="band" id="c-faq"><div class="wrap" style="max-width:820px">
+    <div class="head"><h2>Questions lenders ask</h2></div>
+    <details open><summary>Who makes the credit decision?</summary><p>You do, against your own credit box and policies. Vyant matches applications to programs and ranks offers for the customer.</p></details>
+    <details><summary>Does Vyant lend or hold loans?</summary><p>No. Vyant takes no credit risk and holds no loans. Financing is provided by the lenders on the network.</p></details>
+    <details><summary>Which products can we offer?</summary><p>Lines of credit, short-term and term loans, revenue-based loans, inventory and invoice financing, equipment financing, payment cards, SBA and acquisition loans, and asset-based facilities. You can join with one program and add more.</p></details>
+    <details><summary>Do we need an engineering team?</summary><p>No. Banks without API capacity join through the Underwriting Suite.</p></details>
+    <details><summary>What do we receive with each application?</summary><p>Platform sales and payout data, bank and accounting data, bureau and registry checks, and the financing need the customer selected.</p></details>
+    <details><summary>How is Vyant paid?</summary><p>Lenders pay fees tied to processed applications and funded financing. We share the schedule when we discuss your program.</p></details>
+  </div></div>
+
+  <div class="band tint"><div class="wrap split">
+    <div class="head" style="margin:0"><h2>Bring your programs to the network</h2><p class="lede">Tell us what you lend and we will show you where it fits.</p></div>
+    <div class="cta-end" style="align-self:center"><div class="row" style="align-items:center"><a class="btn" href="mailto:capital@vyant.ai?subject=Join%20the%20Vyant%20lender%20network">Join our Network</a></div></div>
+  </div></div>
+</section>
+
+<!-- ================= RESOURCES ================= -->
+<section data-view="resources">
+  <div class="wrap pagehead">
+    <h1>Build, launch and run your capital program</h1>
+    <p class="lede">Get the resources you need to launch your platform capital program.</p>
+  </div>
+  <div class="band tint" id="r-dev"><div class="wrap split">
+    <div>
+      <div class="head"><h2>Developer portal</h2><p class="lede">One API for applications, data and offers.</p></div>
+      <div class="grid g2">
+        <div class="plain"><h4>Quickstart</h4><p>First application in the sandbox.</p></div>
+        <div class="plain"><h4>API reference</h4><p>Applications, data, offers, accounts.</p></div>
+        <div class="plain"><h4>SDK</h4><p>Prebuilt components and theming.</p></div>
+        <div class="plain"><h4>Webhooks</h4><p>Offer, funding and repayment events.</p></div>
+        <div class="plain"><h4>Sandbox</h4><p>Test businesses and simulated lenders.</p></div>
+        <div class="plain"><h4>Changelog and status</h4><p>Releases and uptime.</p></div>
+      </div>
+      <div class="row" style="margin-top:28px;align-items:center"><a class="btn" href="#" data-sec="contact">Get Access</a><span class="muted small">Sandbox keys and documentation for approved platforms and lenders</span></div>
+    </div>
+    <div>
+<pre class="code" aria-label="Illustrative API request">curl https://api.vyant.example/v1/applications \
+  -H "Authorization: Bearer sk_test_..." \
+  -d business_id="biz_8f2a" \
+  -d needs[]="working_capital" \
+  -d needs[]="inventory"
+
+{
+  "id": "app_31c9",
+  "status": "matching",
+  "stack": ["line_of_credit", "inventory_po"],
+  "offers_url": "/v1/applications/app_31c9/offers"
+}</pre>
+    </div>
+  </div></div>
+  <div class="band" id="r-toolkit" style="scroll-margin-top:68px"><div class="wrap">
+    <div class="head"><h2>Launch toolkit</h2></div>
+    <div class="grid g4">
+      <div class="card"><h3>Program objectives</h3><p>Set program goals and targets. Active partnership on execution plan to achieve objectives.</p></div>
+      <div class="card"><h3>Customer needs</h3><p>Tools to uncover customer needs and the mix of financing solutions required.</p></div>
+      <div class="card"><h3>Program configuration</h3><p>Construction of the right-fit lender panel to achieve program goals.</p></div>
+      <div class="card"><h3>Marketing playbook</h3><p>Best practices and templates for program branding, customer awareness and application conversion.</p></div>
+    </div>
+  </div></div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section data-view="about">
+  <div class="wrap pagehead" id="a-co">
+    <p class="kicker" style="margin-bottom:14px">Our purpose</p>
+    <h1>To help every ambitious small business secure funding to fuel their growth</h1>
+    <p class="lede">Small businesses are the engine of economic growth, accounting for the majority of new jobs created.</p>
+    <p class="lede">Vyant was founded to make it easier for SMBs to access capital where they conduct their business, resulting in better and more timely funding.</p>
+  </div>
+  <div class="band tint" id="a-team"><div class="wrap">
+    <div class="head"><h2>Leadership team</h2></div>
+    <div class="people">
+      <div><i class="ph"><img src="/img/team/sean-otoole.jpg" alt="Sean O'Toole" width="480" height="600" loading="lazy"></i><b>Sean O'Toole</b><span>CEO</span><p class="bio">Sean co-founded Vyant to help small businesses overcome the struggles to access capital.</p><p class="bio">Sean's background includes founding Redwage, a payment company, which was acquired by Pitney Bowes. He has held senior roles at American Express, Affirm, Wayflyer and Banxware in various payments and lending roles.</p></div>
+      <div><i class="ph"><img src="/img/team/matus-vacula.jpg" alt="Matus Vacula" width="480" height="600" loading="lazy"></i><b>Matus Vacula</b><span>Engineering</span><p class="bio">Matus leads engineering for Vyant, where he oversees development and operations of the company's tech stack.</p><p class="bio">Matus' background includes SaaS experience with Delivery Hero, Reflag and lending experience with Banxware.</p></div>
+      <div><i class="ph"><img src="/img/team/julio-izaguirre.jpg" alt="Julio Izaguirre" width="480" height="600" loading="lazy"></i><b>Julio Izaguirre</b><span>Capital and Risk</span><p class="bio">Julio leads Capital Relations and Risk operations for Vyant, ensuring SMBs receive high quality funding offers.</p><p class="bio">Julio has over 20 years lending experience as an entrepreneur and with B2Credit and Biz.</p></div>
+    </div>
+  </div></div>
+  <div class="band" id="a-careers"><div class="wrap split">
+    <div class="head" style="margin:0"><h2>Careers</h2><p class="lede">We are building a team dedicated to making it happen for SMBs. If that's you, join us in our mission to unlock funding for business growth.</p></div>
+    <div class="row cta-end" style="align-self:center"><a class="btn" href="mailto:careers@vyant.ai?subject=Careers%20at%20Vyant">Get in touch</a></div>
+  </div></div>
+</section>
+
+<!-- ================= LEGAL ================= -->
+<section data-view="policies">
+  <div class="wrap pagehead">
+    <h1>Legal</h1>
+    <p class="lede">Policies and disclosures for vyant.ai. Terms for platform partners are at <a href="/legal/">vyant.ai/legal</a>.</p>
+  </div>
+  <div class="wrap legalpage" style="padding-bottom:80px">
+    <section id="l-privacy"><h2>Privacy Policy</h2><p>Our Privacy Policy is being finalized and will be published here.</p></section>
+    <section id="l-terms"><h2>Terms of Use</h2><p>Our Terms of Use are being finalized and will be published here.</p></section>
+    <section id="l-cookies"><h2>Cookies</h2><p>Our Cookie Policy is being finalized and will be published here.</p></section>
+    <section id="l-disclosures"><h2>Disclosures</h2><p>Vyant is not a lender. Financing is provided by partner lenders, who make their own credit decisions. All offers are subject to approval, and terms vary. Examples and figures marked illustrative are not offers of credit. All applications are subject to lender review and approval.</p></section>
+  </div>
+</section>
+
+</main>
+
+<section id="contact">
+  <div class="wrap">
+    <div>
+      <h2>Add Capital Infrastructure to your platform</h2>
+      <p class="l">Tell us about your platform. We will come back with how a program could look for your customer base and which launch approach fits.</p>
+      <p class="l">Prefer email? <a href="mailto:platforms@vyant.ai">platforms@vyant.ai</a></p>
+    </div>
+    <form id="lead" novalidate>
+      <label for="f-name">Name<input id="f-name" name="name" autocomplete="name" required></label>
+      <label for="f-email">Work email<input id="f-email" name="email" type="email" autocomplete="email" required></label>
+      <label for="f-co">Company<input id="f-co" name="company" autocomplete="organization" required></label>
+      <label for="f-type">I am a
+        <select id="f-type" name="type"><option>Platform</option><option>Lender</option><option>Capital provider</option><option>Something else</option></select></label>
+      <button class="btn" type="submit">Book a 20-minute demo</button>
+      <p id="formnote" role="status"></p>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div><a class="mark" href="/"><i aria-hidden="true"><b></b><b></b><b></b><b></b></i>Vyant</a><p class="muted" style="margin-top:10px;max-width:26ch">Custom Capital Stack for Platforms. One application, many lenders.</p><p class="muted small" style="margin-top:12px"><a href="mailto:platforms@vyant.ai">platforms@vyant.ai</a></p></div>
+      <div><h4>Platforms</h4><ul><li><a href="/" data-sec="h-who">Who we work with</a></li><li><a href="/" data-sec="h-infra">Capital Infrastructure</a></li><li><a href="/" data-sec="h-launch">Go live options</a></li><li><a href="/" data-sec="h-econ">Economics</a></li><li><a href="/" data-sec="h-faq">Platform FAQs</a></li></ul></div>
+      <div><h4>Products</h4><ul><li><a href="/products/" data-sec="pr-stack">Capital Advisor</a></li><li><a href="/products/" data-sec="pr-list">Funding Solutions</a></li><li><a href="/products/" data-sec="pr-abl">ABL</a></li><li><a href="/products/" data-sec="pr-faq">Product FAQs</a></li></ul></div>
+      <div><h4>Capital Providers</h4><ul><li><a href="/capital/" data-sec="c-lenders">Why join?</a></li><li><a href="/capital/" data-sec="c-connect">Ways to connect</a></li><li><a href="/capital/" data-sec="c-suite">Underwriting Suite</a></li><li><a href="/capital/" data-sec="c-join">How to join</a></li><li><a href="/capital/" data-sec="c-faq">Lender FAQs</a></li></ul></div>
+      <div><h4>Resources</h4><ul><li><a href="/resources/" data-sec="r-dev">Developer portal</a></li><li><a href="/resources/" data-sec="r-toolkit">Launch toolkit</a></li></ul></div>
+      <div><h4>About</h4><ul><li><a href="/about/" data-sec="a-co">Our purpose</a></li><li><a href="/about/" data-sec="a-team">Leadership team</a></li><li><a href="/about/" data-sec="a-careers">Careers</a></li></ul></div>
+    </div>
+    <p class="legal">Vyant is not a lender. Financing is provided by partner lenders, who make their own credit decisions. All offers are subject to approval, and terms vary. Examples and figures marked illustrative are not offers of credit. All applications are subject to lender review and approval.</p>
+    <div class="fine">
+      <span>© 2026 Vyant, Inc. All rights reserved.</span>
+      <nav aria-label="Legal"><a href="/policies/" data-sec="l-privacy">Privacy Policy</a><a href="/policies/" data-sec="l-terms">Terms of Use</a><a href="/policies/" data-sec="l-cookies">Cookies</a><a href="/policies/" data-sec="l-disclosures">Disclosures</a><a href="/legal/">Platform Terms</a></nav>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var views=['home','products','capital','resources','about','policies'];
+  var alias={platforms:'home'}; /* the Platforms page was merged into the home page */
+  /* Clean addresses (vyant.ai/platforms/) on the live site; the preview viewer only allows #name, so it keeps those. */
+  var usePaths=/(^|\.)vyant\.ai$|^localhost$|^127\.0\.0\.1$/.test(location.hostname);
+  var pending=null, current=null;
+  function pathFor(v){return v==='home'?'/':'/'+v+'/'}
+  function viewFromURL(){
+    var h=(location.hash||'').slice(1);
+    if(usePaths){
+      var seg=location.pathname.replace(/^\/+|\/+$/g,'').split('/')[0];
+      if(alias[seg]){ history.replaceState(null,'',pathFor(alias[seg])+location.hash); return alias[seg]; }
+      if(views.indexOf(seg)>-1) return seg;
+      if(alias[h]) h=alias[h];
+      if(views.indexOf(h)>-1){ history.replaceState(null,'',pathFor(h)); return h; }
+      return 'home';
+    }
+    if(alias[h]) return alias[h];
+    return views.indexOf(h)>-1?h:'home';
+  }
+  function show(){
+    var h=viewFromURL(); current=h;
+    document.querySelectorAll('main>section[data-view]').forEach(function(s){s.classList.toggle('on',s.dataset.view===h)});
+    document.querySelectorAll('.navlink').forEach(function(b){
+      if((alias[b.dataset.go]||b.dataset.go)===h) b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current');
+    });
+    closeNav();
+    var t=pending&&document.getElementById(pending); pending=null;
+    if(t){ t.scrollIntoView(); } else { window.scrollTo(0,0); }
+  }
+  function go(v,sec){
+    v=alias[v]||v; pending=sec||null;
+    if(v===current){ show(); return; }
+    if(usePaths){ history.pushState(null,'',pathFor(v)); show(); }
+    else { location.hash=v; }
+  }
+  function viewOfHref(href){
+    if(href==='/') return 'home';
+    var m=/^\/([a-z-]+)\/$/.exec(href||'');
+    return m&&views.indexOf(m[1])>-1?m[1]:null;
+  }
+  var nav=document.getElementById('nav'), burger=document.getElementById('burger');
+  function closeNav(){nav.classList.remove('open');burger.setAttribute('aria-expanded','false');
+    document.querySelectorAll('.item.open').forEach(function(i){i.classList.remove('open')});
+    if(document.activeElement&&nav.contains(document.activeElement)) document.activeElement.blur();}
+  burger.addEventListener('click',function(){var o=nav.classList.toggle('open');burger.setAttribute('aria-expanded',o)});
+  document.addEventListener('click',function(e){
+    var a=e.target.closest('a[href]'); if(!a) return;
+    var href=a.getAttribute('href'), sec=a.dataset.sec;
+    if(sec==='contact'||href==='#'){ e.preventDefault(); closeNav(); document.getElementById(sec).scrollIntoView(); return; }
+    var v=viewOfHref(href); if(!v) return;
+    if(usePaths&&(e.metaKey||e.ctrlKey||e.shiftKey||e.button===1)) return;
+    e.preventDefault(); go(v,sec);
+  });
+  window.addEventListener(usePaths?'popstate':'hashchange',show);
+  show();
+
+  /* capital stack builder: illustrative figures, in $K */
+  var products=[
+    {k:'abl', name:'Invoice financing', lender:'Lender D', why:'Advance on unpaid invoices'},
+    {k:'term',name:'Term loan',            lender:'Lender B', why:'Growth and equipment'},
+    {k:'inv', name:'Inventory financing', lender:'Lender C', why:'Stock and purchasing'},
+    {k:'loc', name:'Line of credit',       lender:'Lender A', why:'Day-to-day working capital'}
+  ];
+  var biz={
+    retail:{label:'Online retailer', amt:{loc:150,inv:220,term:180,abl:120}, on:['loc','inv','term']},
+    rest:{label:'Restaurant', amt:{loc:80,inv:40,term:250,abl:0}, on:['loc','term']},
+    dist:{label:'Wholesale distributor', amt:{loc:200,inv:350,term:150,abl:600}, on:['loc','inv','abl']}
+  };
+  var cur='retail', on={};
+  var elBiz=document.getElementById('biz'), elStack=document.getElementById('stack'), elPicks=document.getElementById('picks');
+  function money(k){return k>=1000?'$'+(k/1000).toFixed(2).replace(/0$/,'')+'M':'$'+k+'K'}
+  var anim=false;
+  function setBiz(id){cur=id;on={};biz[id].on.forEach(function(k){on[k]=true});anim=true;render();anim=false}
+  function render(){
+    elBiz.innerHTML='';
+    Object.keys(biz).forEach(function(id){
+      var b=document.createElement('button');b.type='button';b.textContent=biz[id].label;
+      b.setAttribute('aria-pressed',id===cur);b.onclick=function(){stopAuto();setBiz(id)};elBiz.appendChild(b);
+    });
+    var a=biz[cur].amt,total=0,n=0,made=[];
+    elStack.innerHTML='';elPicks.innerHTML='';
+    products.forEach(function(p){
+      var avail=a[p.k]>0;
+      if(avail&&on[p.k]){
+        total+=a[p.k];n++;
+        var d=document.createElement('div');d.className='layer';d.dataset.k=p.k;
+        d.style.height=Math.min(84,44+a[p.k]*0.07)+'px';
+        d.innerHTML='<strong>'+p.name+'</strong><span>'+money(a[p.k])+', '+p.lender+'</span>';
+        elStack.appendChild(d);made.push(d);
+      }
+    });
+    if(anim&&!reduce){made.forEach(function(d,i){d.classList.add('in');d.style.animationDelay=((made.length-1-i)*160)+'ms'})}
+    if(!n){elStack.innerHTML='<div class="empty">Choose at least one need to build a stack.</div>'}
+    products.slice().reverse().forEach(function(p){
+      var avail=a[p.k]>0;
+      var l=document.createElement('label');l.className='pick'+(avail?'':' off');
+      l.innerHTML='<input type="checkbox" id="pk-'+p.k+'"'+(on[p.k]&&avail?' checked':'')+(avail?'':' disabled')+'><span>'+p.why+'<small>'+(avail?p.name+', up to '+money(a[p.k]):'No invoices to finance for this business')+'</small></span>';
+      l.querySelector('input').onchange=function(e){stopAuto();on[p.k]=e.target.checked;render()};
+      elPicks.appendChild(l);
+    });
+    countTo(total,anim&&!reduce);
+    document.getElementById('totalnote').textContent=n?n+(n===1?' product from 1 lender':' products from '+n+' lenders')+', one application':'No products selected';
+  }
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var elTotal=document.getElementById('total'),raf=0;
+  function countTo(v,animate){
+    cancelAnimationFrame(raf);
+    if(!animate){elTotal.textContent=money(v);return}
+    var t0=performance.now(),dur=900;
+    (function step(t){var k=Math.min(1,(t-t0)/dur);k=1-Math.pow(1-k,3);
+      elTotal.textContent=money(Math.round(v*k/10)*10);
+      if(k<1) raf=requestAnimationFrame(step); else elTotal.textContent=money(v);})(t0);
+  }
+  /* motion banner: cycles through the example businesses until the visitor takes over */
+  var prog=document.getElementById('prog'),timer=0,stopped=reduce,order=Object.keys(biz);
+  function runProg(){prog.classList.remove('run');void prog.offsetWidth;prog.classList.add('run')}
+  function tick(){setBiz(order[(order.indexOf(cur)+1)%order.length]);runProg()}
+  function startAuto(){if(stopped||timer)return;runProg();timer=setInterval(tick,4800)}
+  function pauseAuto(){clearInterval(timer);timer=0;prog.classList.remove('run')}
+  function stopAuto(){stopped=true;pauseAuto();prog.classList.add('off')}
+  var bEl=document.querySelector('.builder');
+  bEl.addEventListener('mouseenter',pauseAuto);bEl.addEventListener('mouseleave',startAuto);
+  bEl.addEventListener('focusin',pauseAuto);
+  document.addEventListener('visibilitychange',function(){document.hidden?pauseAuto():startAuto()});
+  setBiz('retail');
+  if(reduce) prog.classList.add('off'); else startAuto();
+
+  document.getElementById('lead').addEventListener('submit',function(e){
+    e.preventDefault();
+    var f=e.target,note=document.getElementById('formnote');
+    if(!f.name.value.trim()||!f.company.value.trim()||!/^\S+@\S+\.\S+$/.test(f.email.value)){
+      note.textContent='Add your name, a valid work email and your company.';return;}
+    var to='platforms@vyant.ai';
+    var body='Name: '+f.name.value.trim()+'\nWork email: '+f.email.value.trim()+'\nCompany: '+f.company.value.trim()+'\nI am a: '+f.type.value+'\n\nI would like to book a 20-minute demo.';
+    var a=document.createElement('a');
+    a.href='mailto:'+to+'?subject='+encodeURIComponent('Demo request: '+f.company.value.trim())+'&body='+encodeURIComponent(body);
+    document.body.appendChild(a);a.click();a.remove();
+    note.textContent='Your email app should open with the request ready to send. If it does not, write to '+to+'.';
+  });
+})();
+</script>
+</body>
+</html>
