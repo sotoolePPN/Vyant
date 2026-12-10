@@ -5,7 +5,12 @@
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('consent', 'default', {analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', wait_for_update: 500});
-  try { if (navigator.globalPrivacyControl !== true && /(?:^|; )vyant_consent=accepted/.test(document.cookie)) gtag('consent', 'update', {analytics_storage: 'granted'}); } catch (e) {}
+  window.vyantLoadGA = function () {           /* Google Analytics 4: loaded only after consent */
+    if (window.vyantGA) return; window.vyantGA = true;
+    var s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=G-7SNMK1NPYP';
+    document.head.appendChild(s); gtag('config', 'G-7SNMK1NPYP');
+  };
+  try { if (navigator.globalPrivacyControl !== true && /(?:^|; )vyant_consent=accepted/.test(document.cookie)) { gtag('consent', 'update', {analytics_storage: 'granted'}); window.vyantLoadGA(); } } catch (e) {}
 </script>
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-N87Z4Q84"></script>
 <script>
@@ -111,7 +116,8 @@
 <script>(function(){var n=document.getElementById("nav"),b=document.getElementById("burger");if(n&&b)b.addEventListener("click",function(){var o=n.classList.toggle("open");b.setAttribute("aria-expanded",o)});if(/(^|\.)vyant\.ai$|^localhost$|^127\.0\.0\.1$/.test(location.hostname))return;document.querySelectorAll("a[href^=\"/\"]").forEach(function(a){var h=a.getAttribute("href"),l=/^\/legal\/([a-z-]+\.html)$/.exec(h),m=/^\/([a-z-]*)\/?(#.*)?$/.exec(h);if(l){a.setAttribute("href",l[1]);return}if(!m)return;if(m[1]==="legal"){a.setAttribute("href","index.html");return}if(m[1]==="privacy"||m[1]==="licenses"){a.setAttribute("href",m[1]+".html");return}a.setAttribute("href","../index.html"+(m[1]?"#"+m[1]:""))})})();</script>
 <!-- vyant-consent: cookie banner and Cookie Settings. sync-consent.py copies this block into every page with a footer.
      Google Tag Manager (GTM-N87Z4Q84) is in every page's <head> with all consent set to "denied" (head block in sync-consent.py);
-     this banner switches analytics_storage to "granted" only when a visitor clicks "Accept all", never with Global Privacy Control. -->
+     this banner switches analytics_storage to "granted" and loads Google Analytics (G-7SNMK1NPYP) only when a visitor clicks "Accept all",
+     never with Global Privacy Control. -->
 <style id="vyant-consent-css">
 .ck-bar{position:fixed;left:16px;right:16px;bottom:16px;z-index:60;max-width:760px;margin:0 auto;display:none;gap:14px 20px;align-items:center;flex-wrap:wrap;
   background:var(--surface,#fff);color:var(--ink,#0E1B3D);border:1px solid var(--line,#D3D8E5);border-radius:14px;padding:16px 18px;
@@ -149,7 +155,7 @@
         document.cookie = n + "=; max-age=0; path=/" + (d ? "; domain=" + d : ""); }); }); } catch(e){} }
   function gtagf(){ window.dataLayer = window.dataLayer || []; dataLayer.push(arguments); }
   function apply(v){
-    if (v === "accepted" && !gpc) { gtagf("consent", "update", {analytics_storage:"granted"}); (window.dataLayer = window.dataLayer || []).push({event:"vyant_consent_update", vyant_consent:"accepted"}); }
+    if (v === "accepted" && !gpc) { gtagf("consent", "update", {analytics_storage:"granted"}); if (window.vyantLoadGA) window.vyantLoadGA(); (window.dataLayer = window.dataLayer || []).push({event:"vyant_consent_update", vyant_consent:"accepted"}); }
     else { gtagf("consent", "update", {analytics_storage:"denied"}); (window.dataLayer = window.dataLayer || []).push({event:"vyant_consent_update", vyant_consent:"rejected"}); clearGA(); } }
   function show(settings){
     var v = read();

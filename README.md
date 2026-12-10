@@ -31,7 +31,7 @@ whose text is in the script. It also writes `privacy/index.html` (vyant.ai/priva
 ## Cookie banner and Google Tag Manager
 
 Every page has the Google tag for Tag Manager container GTM-N87Z4Q84 immediately after `<head>`, preceded by Consent Mode
-defaults (all "denied"). `consent.html` holds the cookie banner and the "Cookie Settings" control: "Accept all" switches
+defaults (all "denied"). Google Analytics 4 (G-7SNMK1NPYP) loads only after consent, via `window.vyantLoadGA` in that head block. `consent.html` holds the cookie banner and the "Cookie Settings" control: "Accept all" switches
 `analytics_storage` to "granted" (never when the browser sends Global Privacy Control) and pushes a `vyant_consent_update`
 event; "Reject non-essential" sets it back to "denied" and removes `_ga` cookies. `sync-consent.py` (run by `make-pages.sh`
 and `legal-brand.py`) writes both blocks into every page.

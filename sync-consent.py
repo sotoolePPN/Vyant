@@ -22,13 +22,20 @@ for p in pages:
 print(f"cookie banner synced into {n} page(s)")
 
 # Google tag (Tag Manager container GTM-N87Z4Q84) immediately after <head> on every page, with consent "denied"
+# by default; Google Analytics 4 (G-7SNMK1NPYP) loads only once a visitor has accepted analytics.
+#
 # by default; a visitor's stored "Accept all" (and no Global Privacy Control) grants analytics before the container loads.
 HEAD = """<!-- vyant-gtm -->
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('consent', 'default', {analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', wait_for_update: 500});
-  try { if (navigator.globalPrivacyControl !== true && /(?:^|; )vyant_consent=accepted/.test(document.cookie)) gtag('consent', 'update', {analytics_storage: 'granted'}); } catch (e) {}
+  window.vyantLoadGA = function () {           /* Google Analytics 4: loaded only after consent */
+    if (window.vyantGA) return; window.vyantGA = true;
+    var s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=G-7SNMK1NPYP';
+    document.head.appendChild(s); gtag('config', 'G-7SNMK1NPYP');
+  };
+  try { if (navigator.globalPrivacyControl !== true && /(?:^|; )vyant_consent=accepted/.test(document.cookie)) { gtag('consent', 'update', {analytics_storage: 'granted'}); window.vyantLoadGA(); } } catch (e) {}
 </script>
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-N87Z4Q84"></script>
 <script>
