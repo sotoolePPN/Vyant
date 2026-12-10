@@ -129,3 +129,10 @@ a{text-decoration:none}
 }
 /* coming-soon notice on site policy pages */
 .soon-note{background:var(--surface);border:1px solid var(--rule);border-left:4px solid var(--l2);border-radius:8px;padding:14px 18px;font-weight:600}
+/* side menu: its own scroll area when taller than the window, with a visible scroll bar */
+.side nav{max-height:calc(100vh - 108px);overflow-y:auto;overscroll-behavior:contain;padding-right:10px}
+@supports not selector(::-webkit-scrollbar){.side nav{scrollbar-width:thin;scrollbar-color:var(--muted) transparent}}
+.side nav::-webkit-scrollbar{width:8px}
+.side nav::-webkit-scrollbar-track{background:transparent}
+.side nav::-webkit-scrollbar-thumb{background:color-mix(in srgb,var(--muted) 55%,transparent);border-radius:4px}
+.side nav:hover::-webkit-scrollbar-thumb{background:var(--muted)}
