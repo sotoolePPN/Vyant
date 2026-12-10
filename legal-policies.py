@@ -24,8 +24,8 @@ EFFECTIVE = "December 15, 2026"
 POLICIES = [
     ("terms.html", "Terms of Use", "Terms of Use", "For businesses using Vyant to find financing",
      "How businesses use Vyant to find financing: eligibility, credit authorisation, data, arbitration and contact details."),
-    ("privacy.html", "Privacy Policy", "Privacy Policy", "How Vyant handles personal information",
-     "How Vyant collects, uses and shares personal information. Coming soon."),
+    ("privacy.html", "Privacy Policy", "Privacy Policy", "United States",
+     "What personal information Vyant collects, how it is used and shared, and your rights, including under the FCRA, GLBA and US state privacy laws."),
     ("cookies.html", "Cookie Policy", "Cookie Policy", "Cookies on vyant.ai",
      "The cookies vyant.ai uses and how to manage them. Coming soon."),
     ("disclosures.html", "Disclosures", "Disclosures", "Applies to vyant.ai",
@@ -65,16 +65,31 @@ def inline(t):
 def slug(t):
     return re.sub(r"[^a-z0-9]+", "-", t.lower()).strip("-")
 
+TABLE_HEADS = {"Identifiers": ("Category", "Examples", "Disclosed for a business purpose", "Sold or shared"),
+               "Know and access": ("Right", "What it means"),
+               "Account and application information": ("Information", "How long we keep it")}
+
+def table(items):
+    rows = [[re.sub(r"^\*\*(.*)\*\*$", r"\1", c.strip()) for c in re.split(r"  \n", it)] for it in items]
+    rows = [[r[0]] + [re.sub(r"^[^:]{3,40}:\s*", "", c) if ":" in c and len(r) > 2 else c for c in r[1:]] for r in rows]
+    head = TABLE_HEADS.get(rows[0][0], ("",) * len(rows[0]))
+    th = "".join(f"<th>{h}</th>" for h in head)
+    body = "".join("<tr>" + "".join(f"<td>{inline(c)}</td>" for c in r) + "</tr>" for r in rows)
+    return f'<div class="scroll"><table><thead><tr>{th}</tr></thead><tbody>{body}</tbody></table></div>'
+
 def terms_body():
-    src = (root / "legal-src" / "terms-of-use.md").read_text(encoding="utf-8")
+    return md_body("terms-of-use.md")
+
+def md_body(name):
+    src = (root / "legal-src" / name).read_text(encoding="utf-8")
     blocks = [b.strip("\n") for b in re.split(r"\n\s*\n", src) if b.strip()]
     out, ul = [], []
     for b in blocks[2:]:                      # skip title and effective-date lines
         b = b.strip()
         if b.startswith("- "):
-            ul.append(f"<li>{inline(b[2:])}</li>"); continue
+            ul.append(b[2:]); continue
         if ul:
-            out.append("<ul>" + "".join(ul) + "</ul>"); ul = []
+            out.append(table(ul) if all("  \n" in it for it in ul) else "<ul>" + "".join(f"<li>{inline(it)}</li>" for it in ul) + "</ul>"); ul = []
         h = re.match(r"^(\d+)\\\.\s+(.+)$", b)
         if h:
             out.append(f'<h2 id="{slug(h[1] + " " + h[2])}">{h[1]}. {inline(h[2])}</h2>'); continue
@@ -84,7 +99,7 @@ def terms_body():
         b = re.sub(r"  \n", "<br>", b)
         out.append(f"<p>{inline(b).replace('&lt;br&gt;', '<br>')}</p>")
     if ul:
-        out.append("<ul>" + "".join(ul) + "</ul>")
+        out.append(table(ul) if all("  \n" in it for it in ul) else "<ul>" + "".join(f"<li>{inline(it)}</li>" for it in ul) + "</ul>")
     return "\n".join(out)
 
 # ---- shared pieces ----
@@ -113,7 +128,7 @@ def page(f, label, title, meta, summary):
     s = re.sub(r'(<aside class="side"><nav[^>]*>.*?)(</nav></aside>)',
                lambda m: re.sub(r' aria-current="page"', "", m[1]) + m[2], s, count=1, flags=re.S)
     s = add_menu(s, f)
-    body = terms_body() if f == "terms.html" else BODIES[f]
+    body = terms_body() if f == "terms.html" else md_body("privacy-policy.md") if f == "privacy.html" else BODIES[f]
     group = "Other" if f in OTHER else "Terms and policies"
     main = (f'<main class="doc"><p class="crumb"><a href="index.html">Legal</a> / {group}</p>\n'
             f"<h1>{title}</h1>\n"
