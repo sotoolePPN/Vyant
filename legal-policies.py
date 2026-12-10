@@ -88,16 +88,20 @@ def terms_body():
     return "\n".join(out)
 
 # ---- shared pieces ----
-def menu_group(current=None):
-    cur = ' aria-current="page"'
-    items = "".join(
-        f'<li><a href="{f}"{cur if f == current else ""}>{label}</a></li>'
-        for f, label, *_ in POLICIES)
-    return f'<p class="navg">Terms and policies</p><ul class="pol">{items}</ul>'
+TOP = ("terms.html", "privacy.html", "cookies.html")          # "Terms and policies", first in the menu
+OTHER = ("disclosures.html", "licenses.html")                 # joined to the Support group, renamed "Other"
+CUR = ' aria-current="page"'
 
 def add_menu(s, current=None):
+    lab = {f: label for f, label, *_ in POLICIES}
+    li = lambda f, cls="": f'<li{cls}><a href="{f}"{CUR if f == current else ""}>{lab[f]}</a></li>'
     s = re.sub(r'<p class="navg">Terms and policies</p><ul class="pol">.*?</ul>', '', s, flags=re.S)
-    return s.replace("</nav></aside>", menu_group(current) + "</nav></aside>", 1)
+    s = re.sub(r'<li class="pol-x">.*?</li>', '', s, flags=re.S)
+    s = s.replace('<p class="navg">Support</p>', '<p class="navg">Other</p>', 1)
+    top = '<p class="navg">Terms and policies</p><ul class="pol">' + "".join(li(f) for f in TOP) + "</ul>"
+    s = re.sub(r'(<aside class="side"><nav[^>]*>)', lambda m: m[1] + top, s, count=1)
+    extra = "".join(li(f, ' class="pol-x"') for f in OTHER)
+    return re.sub(r'(<p class="navg">Other</p><ul>.*?)(</ul>)', lambda m: m[1] + extra + m[2], s, count=1, flags=re.S)
 
 template = (legal / "security.html").read_text(encoding="utf-8")
 
@@ -110,7 +114,8 @@ def page(f, label, title, meta, summary):
                lambda m: re.sub(r' aria-current="page"', "", m[1]) + m[2], s, count=1, flags=re.S)
     s = add_menu(s, f)
     body = terms_body() if f == "terms.html" else BODIES[f]
-    main = (f'<main class="doc"><p class="crumb"><a href="index.html">Legal</a> / Terms and policies</p>\n'
+    group = "Other" if f in OTHER else "Terms and policies"
+    main = (f'<main class="doc"><p class="crumb"><a href="index.html">Legal</a> / {group}</p>\n'
             f"<h1>{title}</h1>\n"
             + ("" if "soon-note" in body else f'<p class="meta"><span>Effective {EFFECTIVE}</span><span>{meta}</span></p>\n') +
             f'<p class="meta"><span>{meta}</span></p>\n' * ("soon-note" in body) +
@@ -129,13 +134,18 @@ for f in sorted(legal.glob("*.html")):
     if n != s:
         f.write_text(n, encoding="utf-8")
 
-# legal home: a "Terms and policies" card group, first
+# legal home: "Terms and policies" cards first; Disclosures and Licenses join Support, renamed "Other"
 hub = (legal / "index.html").read_text(encoding="utf-8")
+card = lambda f, cls="card": next(f'<a class="{cls}" href="{f}"><span class="ct">{label}</span><span class="cs">{html.escape(summary)}</span>'
+                                  f'<span class="ca">{meta}</span></a>' for g, label, title, meta, summary in POLICIES if g == f)
 hub = re.sub(r'<h2 id="terms-and-policies">.*?</div>\n?', "", hub, flags=re.S)
-cards = "".join(f'<a class="card" href="{f}"><span class="ct">{label}</span><span class="cs">{html.escape(summary)}</span>'
-                f'<span class="ca">{meta}</span></a>' for f, label, title, meta, summary in POLICIES)
+hub = re.sub(r'<a class="card pol-x" href="[^"]*">.*?</a>', "", hub, flags=re.S)
 hub = hub.replace('<section class="wrap list">',
-                  f'<section class="wrap list"><h2 id="terms-and-policies">Terms and policies</h2><div class="cards">{cards}</div>\n', 1)
+                  '<section class="wrap list"><h2 id="terms-and-policies">Terms and policies</h2><div class="cards">'
+                  + "".join(card(f) for f in TOP) + '</div>\n', 1)
+hub = hub.replace('<h2 id="support">Support</h2>', '<h2 id="other">Other</h2>', 1)
+hub = re.sub(r'(<h2 id="other">Other</h2><div class="cards">.*?)(</div>)',
+             lambda m: m[1] + "".join(card(f, "card pol-x") for f in OTHER) + m[2], hub, count=1, flags=re.S)
 (legal / "index.html").write_text(hub, encoding="utf-8")
 
 # short addresses: the page itself, with links resolved from /legal/
