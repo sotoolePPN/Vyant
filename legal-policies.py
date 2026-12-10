@@ -158,10 +158,20 @@ for short, f in (("privacy", "privacy.html"), ("licenses", "licenses.html")):
 REDIRECT = """<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Moved to vyant.ai/legal</title>
 <meta name="robots" content="noindex"><link rel="canonical" href="https://vyant.ai/legal/">
 <script>var m={"#l-privacy":"/privacy/","#l-terms":"/legal/terms.html","#l-cookies":"/legal/cookies.html","#l-disclosures":"/legal/disclosures.html"};
-location.replace(m[location.hash]||"/legal/");</script>
-<meta http-equiv="refresh" content="0; url=/legal/"></head>
-<body><p>This page has moved to <a href="/legal/">vyant.ai/legal</a>.</p></body></html>
+location.replace(m[location.hash]||"/legal/terms.html");</script>
+<meta http-equiv="refresh" content="0; url=/legal/terms.html"></head>
+<body><p>This page has moved to <a href="/legal/terms.html">vyant.ai/legal</a>.</p></body></html>
 """
 (root / "policies").mkdir(exist_ok=True)
 (root / "policies" / "index.html").write_text(REDIRECT, encoding="utf-8")
 print("built", len(POLICIES), "policy pages, /privacy, /licenses and the /policies redirect")
+
+# no legal home page: vyant.ai/legal opens the Terms of Use
+HUB = """<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Legal | Vyant</title>
+<meta name="robots" content="noindex"><link rel="canonical" href="https://vyant.ai/legal/terms.html">
+<script>location.replace("terms.html"+location.hash);</script>
+<meta http-equiv="refresh" content="0; url=terms.html"></head>
+<body><p><a href="terms.html">Vyant Terms of Use</a></p></body></html>
+"""
+(legal / "index.html").write_text(HUB, encoding="utf-8")
+print("legal/index.html now opens the Terms of Use")
