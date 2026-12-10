@@ -850,19 +850,6 @@ POST /v1/offers/{id}/accept</code></div>
 </section>
 
 <!-- ================= LEGAL ================= -->
-<section data-view="policies">
-  <div class="wrap pagehead">
-    <h1>Legal</h1>
-    <p class="lede">Policies and disclosures for vyant.ai. Terms for platform partners are at <a href="/legal/">vyant.ai/legal</a>.</p>
-  </div>
-  <div class="wrap legalpage" style="padding-bottom:80px">
-    <section id="l-privacy"><h2>Privacy Policy</h2><p>Our Privacy Policy is being finalized and will be published here.</p></section>
-    <section id="l-terms"><h2>Terms of Use</h2><p>Our Terms of Use are being finalized and will be published here.</p></section>
-    <section id="l-cookies"><h2>Cookies</h2><p>Our Cookie Policy is being finalized and will be published here.</p></section>
-    <section id="l-disclosures"><h2>Disclosures</h2><p>Vyant is not a lender. Financing is provided by partner lenders, who make their own credit decisions. All offers are subject to approval, and terms vary. Examples and figures marked illustrative are not offers of credit. All applications are subject to lender review and approval.</p></section>
-  </div>
-</section>
-
 </main>
 
 <section id="contact">
@@ -897,14 +884,14 @@ POST /v1/offers/{id}/accept</code></div>
     <p class="legal">Vyant is not a lender. Financing is provided by partner lenders, who make their own credit decisions. All offers are subject to approval, and terms vary. Examples and figures marked illustrative are not offers of credit. All applications are subject to lender review and approval.</p>
     <div class="fine">
       <span>© 2026 Vyant Financial, Inc. All rights reserved.</span>
-      <nav aria-label="Legal"><a href="/policies/" data-sec="l-privacy">Privacy Policy</a><a href="/policies/" data-sec="l-terms">Terms of Use</a><a href="/policies/" data-sec="l-cookies">Cookies</a><a href="/policies/" data-sec="l-disclosures">Disclosures</a><a href="/legal/">Legal</a></nav>
+      <nav aria-label="Legal"><a href="/privacy/">Privacy Policy</a><a href="/legal/terms.html">Terms of Use</a><a href="/legal/cookies.html">Cookies</a><a href="/legal/disclosures.html">Disclosures</a><a href="/legal/">Legal</a></nav>
     </div>
   </div>
 </footer>
 
 <script>
 (function(){
-  var views=['home','products','capital','resources','about','policies'];
+  var views=['home','products','capital','resources','about'];
   var alias={platforms:'home'}; /* the Platforms page was merged into the home page */
   /* Clean addresses (vyant.ai/platforms/) on the live site; the preview viewer only allows #name, so it keeps those. */
   var usePaths=/(^|\.)vyant\.ai$|^localhost$|^127\.0\.0\.1$/.test(location.hostname);
@@ -959,7 +946,7 @@ POST /v1/offers/{id}/accept</code></div>
     e.preventDefault(); go(v,sec);
   });
   /* in the claude.ai preview, the legal hub is a set of files beside this page */
-  if(!usePaths) document.querySelectorAll('a[href^="/legal/"]').forEach(function(a){a.setAttribute('href','legal/'+(a.getAttribute('href').slice(7)||'index.html'))});
+  if(!usePaths) document.querySelectorAll('a[href^="/legal/"],a[href="/privacy/"],a[href="/licenses/"]').forEach(function(a){var h=a.getAttribute('href');a.setAttribute('href',h==='/privacy/'?'legal/privacy.html':h==='/licenses/'?'legal/licenses.html':'legal/'+(h.slice(7)||'index.html'))});
   window.addEventListener(usePaths?'popstate':'hashchange',show);
   show();
 

@@ -20,3 +20,10 @@ After changing `index.html`, run `./make-pages.sh` to copy it into those folders
 
 - Connect the demo request form to a CRM or form backend (it currently shows a notice and sends nothing).
 - Replace the illustrative API snippet under Resources with the published reference.
+
+## Site policies (Terms of Use, Privacy, Cookies, Disclosures, Licenses)
+
+These live in the legal hub too, built by `legal-policies.py` (run automatically by `legal-brand.py`):
+`legal/terms.html` comes from `legal-src/terms-of-use.md`; Privacy, Cookies and Licenses are "coming soon" pages
+whose text is in the script. It also writes `privacy/index.html` (vyant.ai/privacy), `licenses/index.html`
+(vyant.ai/licenses) and `policies/index.html`, which redirects the old vyant.ai/policies address to vyant.ai/legal.
