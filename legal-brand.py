@@ -92,7 +92,7 @@ for page in sorted(legal.glob("*.html")):
         if cap:
             s = s.replace('<p class="small">Questions about these terms:',
                           '<p class="order">' + cap.group(1).strip() + '</p>\n<p class="small">Questions about these terms:', 1)
-    s = re.sub(r'<script>\(function\(\)\{var n=document\.getElementById\("nav"\).*?</script>', '', s, flags=re.S)
+    s = re.sub(r'<script>\(function\(\)\{var n=document\.getElementById\("nav"\).*?</script>\n?', '', s, flags=re.S)
     # no "On this page" chip row on the document pages
     s = re.sub(r'<nav class="toc[^"]*" aria-label="On this page">.*?</nav>\n?', '', s, flags=re.S)
     # no legal sub-bar under the site header (the breadcrumb, sidebar and footer link cover it)
@@ -106,7 +106,8 @@ for page in sorted(legal.glob("*.html")):
     # hub headline
     s = s.replace('<div class="lead"><h1>Legal terms for Vyant platform partners</h1>', '<div class="lead"><h1>Legal</h1>', 1)
     if 'id="burger"' in s:
-        s = s.replace('</body>', SCRIPT + '</body>')
+        anchor = '<!-- vyant-consent:' if '<!-- vyant-consent:' in s else '</body>'
+        s = s.replace(anchor, SCRIPT + '\n' + anchor, 1)
     if s != before:
         page.write_text(s, encoding="utf-8"); changed += 1
 print(f"branded {changed} legal page(s)")
@@ -114,3 +115,6 @@ print(f"branded {changed} legal page(s)")
 # then the site policy pages, /privacy, /licenses and the /policies redirect
 import runpy
 runpy.run_path(str(root / "legal-policies.py"))
+
+# and the cookie banner on every page
+runpy.run_path(str(root / "sync-consent.py"))

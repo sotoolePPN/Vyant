@@ -27,3 +27,11 @@ These live in the legal hub too, built by `legal-policies.py` (run automatically
 `legal/terms.html` comes from `legal-src/terms-of-use.md`; Privacy, Cookies and Licenses are "coming soon" pages
 whose text is in the script. It also writes `privacy/index.html` (vyant.ai/privacy), `licenses/index.html`
 (vyant.ai/licenses) and `policies/index.html`, which redirects the old vyant.ai/policies address to vyant.ai/legal.
+
+## Cookie banner and Google Tag Manager
+
+Every page has the Google tag for Tag Manager container GTM-N87Z4Q84 immediately after `<head>`, preceded by Consent Mode
+defaults (all "denied"). `consent.html` holds the cookie banner and the "Cookie Settings" control: "Accept all" switches
+`analytics_storage` to "granted" (never when the browser sends Global Privacy Control) and pushes a `vyant_consent_update`
+event; "Reject non-essential" sets it back to "denied" and removes `_ga` cookies. `sync-consent.py` (run by `make-pages.sh`
+and `legal-brand.py`) writes both blocks into every page.

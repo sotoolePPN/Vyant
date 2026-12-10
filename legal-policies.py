@@ -26,8 +26,8 @@ POLICIES = [
      "How businesses use Vyant to find financing: eligibility, credit authorisation, data, arbitration and contact details."),
     ("privacy.html", "Privacy Policy", "Privacy Policy", "United States",
      "What personal information Vyant collects, how it is used and shared, and your rights, including under the FCRA, GLBA and US state privacy laws."),
-    ("cookies.html", "Cookie Policy", "Cookie Policy", "Cookies on vyant.ai",
-     "The cookies vyant.ai uses and how to manage them. Coming soon."),
+    ("cookies.html", "Cookie Policy", "Cookie Policy", "United States</span><span>Last updated December 15, 2026",
+     "The cookies and similar technologies Vyant uses on vyant.ai, the Vyant Dashboard and the application flow, and how to manage them."),
     ("disclosures.html", "Disclosures", "Disclosures", "Applies to vyant.ai",
      "Vyant is not a lender. How financing on vyant.ai is offered and decided."),
     ("licenses.html", "Licenses", "Licenses and Registrations", "State broker registrations and licences",
@@ -50,7 +50,9 @@ BODIES = {
 }
 
 # ---- markdown (as exported from the Word draft) to the legal page markup ----
-def inline(t):
+def inline(t, ph=False):
+    if ph:
+        t = t.replace("\\[", "\x01").replace("\\]", "\x02")
     t = t.replace("\\[", "[").replace("\\]", "]").replace("\\$", "$").replace("\\.", ".")
     links = []
     def keep(m):
@@ -60,6 +62,8 @@ def inline(t):
     t = html.escape(t, quote=False)
     t = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", t)
     t = re.sub(r"\b([\w.+-]+@vyant\.ai)\b(?![^<]*</a>)", r'<a href="mailto:\1">\1</a>', t)
+    t = t.replace("\x01", '<mark class="ph">[').replace("\x02", "]</mark>")
+    t = re.sub(r"(?<![*\w])\*([^*\n]+)\*(?![*\w])", r"<em>\1</em>", t)
     return re.sub("\x00(\\d+)\x00", lambda m: '<a href="{1}">{0}</a>'.format(html.escape(links[int(m[1])][0]), html.escape(links[int(m[1])][1])), t)
 
 def slug(t):
@@ -80,7 +84,7 @@ def table(items):
 def terms_body():
     return md_body("terms-of-use.md")
 
-def md_body(name):
+def md_body(name, ph=False):
     src = (root / "legal-src" / name).read_text(encoding="utf-8")
     blocks = [b.strip("\n") for b in re.split(r"\n\s*\n", src) if b.strip()]
     out, ul = [], []
@@ -89,15 +93,18 @@ def md_body(name):
         if b.startswith("- "):
             ul.append(b[2:]); continue
         if ul:
-            out.append(table(ul) if all("  \n" in it for it in ul) else "<ul>" + "".join(f"<li>{inline(it)}</li>" for it in ul) + "</ul>"); ul = []
-        h = re.match(r"^(\d+)\\\.\s+(.+)$", b)
+            out.append(table(ul) if all("  \n" in it for it in ul) else "<ul>" + "".join(f"<li>{inline(it, ph)}</li>" for it in ul) + "</ul>"); ul = []
+        h = re.match(r"^(\d+)\\\.\s+(.+)$", b) or (ph and re.match(r"^\*\*(\d+)\.\s+([^*]+)\*\*$", b))
         if h:
             out.append(f'<h2 id="{slug(h[1] + " " + h[2])}">{h[1]}. {inline(h[2])}</h2>'); continue
+        h3 = ph and re.match(r"^\*\*([^*]+)\*\*$", b)
+        if h3:
+            out.append(f"<h3>{inline(h3[1], ph)}</h3>"); continue
         c = re.match(r"^\*\*((?:\d+(?:\.\d+)*\.?|\d+\([a-z]\)))\s+(.+?)\*\*\s*(.*)$", b, re.S)
         if c:
             out.append(f'<p class="cl"><span class="num">{c[1].rstrip(".")}</span> <strong>{inline(c[2])}</strong> {inline(c[3])}</p>'); continue
         b = re.sub(r"  \n", "<br>", b)
-        out.append(f"<p>{inline(b).replace('&lt;br&gt;', '<br>')}</p>")
+        out.append(f"<p>{inline(b, ph).replace('&lt;br&gt;', '<br>')}</p>")
     if ul:
         out.append(table(ul) if all("  \n" in it for it in ul) else "<ul>" + "".join(f"<li>{inline(it)}</li>" for it in ul) + "</ul>")
     return "\n".join(out)
@@ -128,7 +135,8 @@ def page(f, label, title, meta, summary):
     s = re.sub(r'(<aside class="side"><nav[^>]*>.*?)(</nav></aside>)',
                lambda m: re.sub(r' aria-current="page"', "", m[1]) + m[2], s, count=1, flags=re.S)
     s = add_menu(s, f)
-    body = terms_body() if f == "terms.html" else md_body("privacy-policy.md") if f == "privacy.html" else BODIES[f]
+    body = (terms_body() if f == "terms.html" else md_body("privacy-policy.md") if f == "privacy.html"
+            else md_body("cookie-policy.md", ph=True) if f == "cookies.html" else BODIES[f])
     group = "Other" if f in OTHER else "Terms and policies"
     main = (f'<main class="doc"><p class="crumb"><a href="index.html">Legal</a> / {group}</p>\n'
             f"<h1>{title}</h1>\n"
