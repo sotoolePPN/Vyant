@@ -150,19 +150,17 @@ Our email, call and text practices follow the CAN-SPAM Act, the Telemarketing Sa
 
 9\. Cookies, Tracking and Opt-Out Signals
 
-We and our partners use cookies, web beacons (pixel tags), log files, local storage and similar technologies to run the Services, remember your choices, understand how the Services are used, prevent fraud, and support our marketing. They fall into four groups, which you can control through our cookie banner and the “Privacy Settings” link on our website:
+We and our partners use cookies, web beacons (pixel tags), log files, local storage and similar technologies to run the Services, remember your choices, understand how the Services are used and prevent fraud. They fall into three groups, which you can control through our cookie banner and the “Cookie Settings” link in our website footer. Our [Cookie Policy](cookies.html) describes them in detail:
 
-- **Essential:** needed for the Services to work. These are always on.
+- **Strictly necessary:** needed for the Services to work securely, such as keeping you signed in and remembering your cookie choice. These are always on.
 
-- **Personalization:** remember choices such as language or region.
+- **Functional:** save progress on an application and remember preferences such as display settings or region.
 
-- **Analytics:** show how visitors use the Services.
+- **Analytics:** show how visitors use the Services, using Google Analytics. These are off unless you accept them.
 
-- **Marketing:** measure how our own marketing campaigns perform. We do not use marketing cookies to share your information with advertisers.
+You can also block or delete cookies in your browser, though parts of the Services may stop working. How long each type of cookie lasts is set out in our Cookie Policy; Google Analytics cookies, for example, can last up to two years. Server log files are used to analyze trends, run the site and prevent fraud, and are not shared externally. We do not link web beacons to personally identifiable information.
 
-You can also block or delete cookies in your browser, though parts of the Services may stop working. We keep data collected through cookies for up to one year. Server log files are used to analyze trends, run the site and prevent fraud, and are not shared externally. We do not link web beacons to personally identifiable information.
-
-**Opt-out signals.** We do not sell personal information or share it for cross-context behavioral advertising, so there is nothing for an opt-out signal to change. If our practices change, we will honor Global Privacy Control (GPC) signals as opt-out requests. We do not respond to “Do Not Track” signals, because there is no common standard for them.
+**Opt-out signals.** We do not sell personal information or share it for cross-context behavioral advertising, and we do not use advertising cookies. We honor Global Privacy Control (GPC) signals: when your browser sends one, analytics cookies stay off. We do not respond to “Do Not Track” signals, because there is no common standard for them.
 
 **Session recording and chat.** We use tools that record how you interact with our websites (such as clicks, scrolling and form activity) and keep chat transcripts, for security, quality control and troubleshooting. We do not ask users to share sensitive personal information during chat sessions.
 
@@ -293,7 +291,7 @@ We keep personal information only as long as needed for the purposes in this pol
   Up to one year
 
 - **Cookie and similar technology data**  
-  Up to one year
+  As set out in our Cookie Policy
 
 - **De-identified or aggregated data**  
   Indefinitely, in de-identified form
