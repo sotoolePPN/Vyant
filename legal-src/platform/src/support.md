@@ -17,12 +17,12 @@ Vyant will make all possible efforts to respond to enquiries outside the Support
 | --- | --- |
 | Technical support: Integration, Dashboard, statements and Platform Commission | support@vyant.ai, or by telephone: [US support number] (US) and [UK support number] (UK) |
 | Approval of Capital marketing material | support@vyant.ai (Compliance Guidelines 2.1) |
-| Merchant questions about Embedded Capital | Merchants contact support@vyant.ai directly |
+| Business User questions about Embedded Capital | Business Users contact support@vyant.ai directly |
 | Complaints | complaints@vyant.ai |
 | Security vulnerabilities | security@vyant.ai ([Responsible Disclosure Policy](security.html)) |
 | Legal notices | legal@vyant.ai |
 
-For an urgent issue, call during Support Hours, or start the email subject with "URGENT" and say how many Merchants are affected.
+For an urgent issue, call during Support Hours, or start the email subject with "URGENT" and say how many Business Users are affected.
 
 ## 3. Response Times
 
@@ -30,7 +30,7 @@ Vyant will make all efforts to respond to every enquiry within one (1) hour, and
 
 ## 4. What Support Covers
 
-Support covers the Integration, the Dashboard, Referral tracking, statements, Platform Commission and the Compliance Guidelines. It does not cover a Lender's credit decisions or product terms. Merchants raise those with the Lender, or through complaints@vyant.ai, which forwards them to the Lender.
+Support covers the Integration, the Dashboard, Referral tracking, statements, Platform Commission and the Compliance Guidelines. It does not cover a Lender's credit decisions or product terms. Business Users raise those with the Lender, or through complaints@vyant.ai, which forwards them to the Lender.
 
 ## 5. Status and Maintenance
 

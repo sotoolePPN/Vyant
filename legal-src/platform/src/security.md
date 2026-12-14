@@ -26,7 +26,7 @@ Vyant will credit you publicly once the issue is fixed, if you wish.
 ## 4. Rules for Researchers
 
 - Test only with accounts you own or have explicit permission to use.
-- Access no more data than you need to show the issue. If you encounter Merchant, financial or personal data, stop, report it, and delete any copy.
+- Access no more data than you need to show the issue. If you encounter Business User, financial or personal data, stop, report it, and delete any copy.
 - Do not modify or delete data, or degrade the service.
 - No denial-of-service testing, spam, social engineering or phishing of staff, or physical attacks.
 - Keep the issue confidential until Vyant has fixed it, or for 90 days after your report, whichever comes first, unless Vyant agrees otherwise.

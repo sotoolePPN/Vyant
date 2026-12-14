@@ -27,7 +27,7 @@ DOCS = [
     ("embedded-capital", "Embedded Capital Service Terms", "Embedded Capital Service Terms", "Agreement",
      "Accepted when you turn on Embedded Capital", "How referrals, Platform Commission, true-ups, inactive accounts and the 24-month tail work. Exhibit A to the Platform Agreement."),
     ("embedded-capital-us", "Exhibit A-US: Embedded Capital, United States", "Exhibit A-US: United States", "Agreement",
-     "Accepted when you enable the US market", "Eligible merchants, available states, Vyant's broker registrations and US conduct rules."),
+     "Accepted when you enable the US market", "Eligible business users, available states, Vyant's broker registrations and US conduct rules."),
     ("embedded-capital-uk", "Exhibit A-UK: Embedded Capital, United Kingdom", "Exhibit A-UK: United Kingdom", "Agreement",
      "Accepted when you enable the UK market", "Companies and LLPs only, the UK lender panel, conduct rules and London-seated arbitration."),
     ("dpa", "Data Processing Addendum", "Data Processing Addendum", "Data and security",
@@ -38,8 +38,8 @@ DOCS = [
      "Public policy for security researchers", "How to report a vulnerability, what we commit to, and safe harbour."),
     ("compliance-guidelines", "Platform Compliance Guidelines: Embedded Capital", "Compliance Guidelines", "Platform rules",
      "Part of the Embedded Capital Service Terms", "Shared responsibility model, in-product rules, marketing approval, complaints and records."),
-    ("merchant-notices", "Merchant Notice Templates", "Merchant Notices", "Platform rules",
-     "Part of the Embedded Capital Service Terms", "The exact wording Platforms show merchants: referral, introducer, consent and footer."),
+    ("merchant-notices", "Business User Notice Templates", "Business User Notices", "Platform rules",
+     "Part of the Embedded Capital Service Terms", "The exact wording Platforms show business users: referral, introducer, consent and footer."),
     ("support", "Platform Support Policy", "Support Policy", "Support",
      "Policy, not part of the Agreement", "Telephone and email support on weekdays, 9 am to 6 pm UK time and 9 am to 6 pm Eastern Time, with a one-business-day response commitment."),
 ]
@@ -159,13 +159,13 @@ def build_index():
 <p class="small">Questions about these terms: <a href="mailto:legal@vyant.ai">legal@vyant.ai</a></p></div>
 <figure class="stackfig" aria-label="How the documents fit together">
 <div class="layer l3"><span class="when">When you enable a market</span><span class="what">Market Exhibit</span><span class="tabs"><a href="embedded-capital-us.html">US</a><a href="embedded-capital-uk.html">UK</a><span class="soon">CA soon</span></span><span class="note">plus your Commission Schedule</span></div>
-<div class="layer l2"><span class="when">When you turn on Embedded Capital</span><a class="what" href="embedded-capital.html">Embedded Capital Service Terms</a><span class="note">with the Compliance Guidelines and Merchant Notices</span></div>
+<div class="layer l2"><span class="when">When you turn on Embedded Capital</span><a class="what" href="embedded-capital.html">Embedded Capital Service Terms</a><span class="note">with the Compliance Guidelines and Business User Notices</span></div>
 <div class="layer l1"><span class="when">When you create your account</span><a class="what" href="platform-agreement.html">Platform Agreement: General Terms</a><span class="note">with the Data Processing Addendum</span></div>
 <figcaption>If documents conflict, the most specific wins: a signed Order Form, then the DPA for personal data, then the Market Exhibit, the Service Terms and the General Terms.</figcaption>
 </figure></div></section>
 <section class="wrap list">{''.join(rows)}
 </section></main>"""
-    search = "Vyant's public legal hub for platform partners offering Embedded Capital. Lists the click-through Platform Agreement, the Embedded Capital Service Terms, US and UK market exhibits, data processing addendum, sub-processors, compliance guidelines, merchant notices and responsible disclosure policy, with a layered diagram of how they fit together."
+    search = "Vyant's public legal hub for platform partners offering Embedded Capital. Lists the click-through Platform Agreement, the Embedded Capital Service Terms, US and UK market exhibits, data processing addendum, sub-processors, compliance guidelines, business user notices and responsible disclosure policy, with a layered diagram of how they fit together."
     (OUT / "index.html").write_text(page("Vyant Legal", search, "index", main))
 
 

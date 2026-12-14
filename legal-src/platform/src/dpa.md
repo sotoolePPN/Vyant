@@ -6,9 +6,9 @@ This DPA is part of the Vyant Platform Agreement. It governs Personal Data the P
 
 "**Personal Data**", "**controller**", "**processor**", "**data subject**" and "**personal data breach**" have the meanings given in the applicable Data Protection Law, or the nearest equivalent terms in it.
 
-"**Referral Data**" means Personal Data about a Merchant's owners, officers, guarantors and contacts that the Platform shares with Vyant to make a Referral or to support pre-qualification.
+"**Referral Data**" means Personal Data about a Business User's owners, officers, guarantors and contacts that the Platform shares with Vyant to make a Referral or to support pre-qualification.
 
-"**Service Data**" means Personal Data Vyant collects directly from Merchants in the Integration, including application, verification and Lender decision data.
+"**Service Data**" means Personal Data Vyant collects directly from Business Users in the Integration, including application, verification and Lender decision data.
 
 ## 2. Roles
 
@@ -18,7 +18,7 @@ This DPA is part of the Vyant Platform Agreement. It governs Personal Data the P
 | Referral Data after it reaches Vyant | — | Independent controller |
 | Service Data | Recipient only of status data Vyant shares under Section 4.3 | Independent controller |
 | Data in an embedded Vyant component hosted for the Platform, used only to render it | Controller | Processor (Annex 1 applies) |
-| Platform user data in the Dashboard | Controller of its own users' data | Independent controller for account administration |
+| Data about the Platform's Dashboard users | Controller of its own Dashboard users' data | Independent controller for account administration |
 
 The Parties do not process Personal Data as joint controllers.
 
@@ -26,11 +26,11 @@ The Parties do not process Personal Data as joint controllers.
 
 3.1 Each Party complies with Data Protection Law for its own processing. It is responsible for its own privacy notices, lawful basis and data subject requests.
 
-3.2 **Platform.** Before sharing Referral Data, the Platform will (a) obtain the Merchant's authorisation using Merchant Notice 3, and (b) have a lawful basis and give any notice the law requires to the individuals concerned. Merchant Notice 3 is designed to provide that notice.
+3.2 **Platform.** Before sharing Referral Data, the Platform will (a) obtain the Business User's authorisation using Business User Notice 3, and (b) have a lawful basis and give any notice the law requires to the individuals concerned. Business User Notice 3 is designed to provide that notice.
 
-3.3 **Vyant.** Vyant will use Referral Data and Service Data only to provide the Service. That means: eligibility checks, matching, passing data to Lenders, fraud prevention, compliance, complaint handling, paying the Platform, and model improvement, meaning training Vyant's matching and eligibility models on aggregated or de-identified data as Section 8.3 of the General Terms describes. Vyant's privacy notice at [vyant.ai/privacy](https://vyant.ai/privacy) explains Lender sharing to Merchants.
+3.3 **Vyant.** Vyant will use Referral Data and Service Data only to provide the Service. That means: eligibility checks, matching, passing data to Lenders, fraud prevention, compliance, complaint handling, paying the Platform, and model improvement, meaning training Vyant's matching and eligibility models on aggregated or de-identified data as Section 8.3 of the General Terms describes. Vyant's privacy notice at [vyant.ai/privacy](https://vyant.ai/privacy) explains Lender sharing to Business Users.
 
-3.4 Each Party gives the other reasonable help with data subject requests, regulator enquiries and data protection impact assessments that relate to data exchanged under the Agreement.
+3.4 Each Party gives the other reasonable help with data subject requests, Regulator enquiries and data protection impact assessments that relate to data exchanged under the Agreement.
 
 ## 4. Data Sharing Rules
 
@@ -38,7 +38,7 @@ The Parties do not process Personal Data as joint controllers.
 
 4.2 The Platform will not send special category data or criminal offence data, or data about consumers acting outside their business.
 
-4.3 Vyant shares with the Platform only the referral status data needed to attribute and pay revenue share, and any status messages a Merchant has consented to. It does not share Lender decision reasons or credit information.
+4.3 Vyant shares with the Platform only the referral status data needed to attribute and pay revenue share, and any status messages a Business User has consented to. It does not share Lender decision reasons or credit information.
 
 4.4 Neither Party sells Personal Data received from the other, or shares it for cross-context behavioural advertising, as those terms are used in US State Privacy Laws.
 
@@ -48,7 +48,7 @@ Each Party keeps appropriate technical and organisational measures in place to p
 
 ## 6. Personal Data Breaches
 
-A Party that suffers a personal data breach affecting data received from the other will notify the other without undue delay, and within 48 hours after becoming aware of it. The notice will include the information then available. The Parties will cooperate on any notices to regulators, Lenders or individuals.
+A Party that suffers a personal data breach affecting data received from the other will notify the other without undue delay, and within 48 hours after becoming aware of it. The notice will include the information then available. The Parties will cooperate on any notices to Regulators, Lenders or individuals.
 
 ## 7. International Transfers
 
@@ -60,7 +60,7 @@ A Party that suffers a personal data breach affecting data received from the oth
 
 ## 8. Retention
 
-Vyant keeps Referral Data and Service Data for as long as needed for the Service and as Applicable Law and Lender agreements require. That is typically 6 years after the last Merchant interaction in the UK and 5 years in the US. Vyant then deletes or anonymises the data.
+Vyant keeps Referral Data and Service Data for as long as needed for the Service and as Applicable Law and Lender agreements require. That is typically 6 years after the last Business User interaction in the UK and 5 years in the US. Vyant then deletes or anonymises the data.
 
 ## 9. US State Privacy Annex
 
@@ -84,8 +84,8 @@ For processing under Section 2 where Vyant is a processor, Vyant will: process o
 | --- | --- |
 | Data exporter | The Platform |
 | Data importer | Vyant Financial, Inc., 12 East 49th Street, New York, NY 10017, United States |
-| Data subjects | Owners, directors, officers, guarantors and contacts of Merchants; Platform users |
-| Categories of data | Name, role, business contact details, date of birth and address (for verification), ownership percentage, Merchant business and transaction data linked to individuals |
+| Data subjects | Owners, directors, officers, guarantors and contacts of Business Users; the Platform's Dashboard users |
+| Categories of data | Name, role, business contact details, date of birth and address (for verification), ownership percentage, Business User business and transaction data linked to individuals |
 | Purpose | Providing the Embedded Capital Service as described in Section 3.3 |
 | Frequency | Continuous, per Referral |
 | Security measures | Section 5 |

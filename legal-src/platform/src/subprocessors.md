@@ -15,10 +15,10 @@ Lenders are not sub-processors. They receive application data as independent con
 | CRS (CRS Group, Inc.) | Credit bureau data for business and guarantor credit checks (Equifax, Experian, TransUnion) | Market-specific | US | United States |
 | Experian | Business and personal credit data | Market-specific | UK | United Kingdom |
 | Google LLC | Cloud infrastructure and services | Infrastructure | All | United States, United Kingdom or EU, by Market |
-| HubSpot, Inc. | CRM and email communications with Platforms and Merchants | Operational | All | United States |
+| HubSpot, Inc. | CRM and email communications with Platforms and Business Users | Operational | All | United States |
 | Notion Labs, Inc. | Internal documentation and case notes | Operational | All | United States |
 | OpenCorporates Ltd | Company registry data | Feature-specific | All | United Kingdom |
-| Plaid Inc. (US); Plaid Financial Ltd (UK) | Bank account connection and transaction data, with the Merchant's consent | Feature-specific | US, UK | United States; United Kingdom |
+| Plaid Inc. (US); Plaid Financial Ltd (UK) | Bank account connection and transaction data, with the Business User's consent | Feature-specific | US, UK | United States; United Kingdom |
 | Taktile GmbH | Credit decisioning and eligibility rules engine | Operational | All | Germany (Schönhauser Allee 9, 10119 Berlin) |
 
 ## Changes to this list
