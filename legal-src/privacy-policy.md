@@ -4,17 +4,17 @@
 
 1\. Who We Are and Scope
 
-Vyant Financial, Inc. (“Vyant,” “we,” “us”) is a Delaware corporation headquartered in New York. We operate an online marketplace, available on our website and embedded in software platforms that small businesses already use (“partner platforms”), that connects small businesses with financing providers: lenders, banks, brokers and similar providers (“Financing Providers”). We are not a lender. We do not make credit decisions or fund loans. Our Financing Providers decide in their sole discretion whether to make an offer and on what terms.
+Vyant Financial, Inc. (“Vyant,” “we,” “us”) is a Delaware corporation headquartered in New York. We operate an online marketplace, available on our website and embedded in software platforms that businesses already use (“Platforms”), that connects businesses with financing providers: lenders, banks and similar providers (“Financing Providers”). We are not a lender. We do not make credit decisions or fund loans. Our Financing Providers decide in their sole discretion whether to make an offer and on what terms.
 
 This Privacy Policy explains what personal information we collect, how we use and share it, and the choices you have. It applies when you visit our websites, create an account, apply for financing through our marketplace, contact us, or use applications that rely on our API (together, the “Services”). This Privacy Policy covers Vyant’s Services in the United States. Separate notices apply in other countries where Vyant operates, including the United Kingdom. Some of our service providers are based outside the United States; see Section 14.
 
-**When this policy does not apply.** Some partner platforms offer financing to their business customers using Vyant technology. Even where our Services are embedded in or linked from a partner platform, Vyant generally decides how your information is used, and this Privacy Policy applies. Only where we process personal information solely on a partner platform’s behalf under a services agreement does the platform decide how that information is used; in that case we act as its service provider, the platform’s privacy policy governs, and you should read it. This Privacy Policy applies when Vyant decides why and how your information is used, for example when you visit our websites, apply through our marketplace or a partner platform, or contact us.
+**When this policy does not apply.** Some Platforms offer financing to their business customers using Vyant technology. Even where our Services are embedded in or linked from a Platform, Vyant generally decides how your information is used, and this Privacy Policy applies. Only where we process personal information solely on a Platform’s behalf under a services agreement does the Platform decide how that information is used; in that case we act as its service provider, the Platform’s privacy policy governs, and you should read it. This Privacy Policy applies when Vyant decides why and how your information is used, for example when you visit our websites, apply through our marketplace or a Platform, or contact us.
 
 **Consent and other notices.** Our Terms of Use also apply to your use of the Services. Where the law requires your consent (for example, to obtain a credit report or send marketing text messages), we ask for it separately and you can withdraw it. We may also give you “just-in-time” notices about specific features. If you do not agree with this policy, please do not use the Services.
 
 2\. Information We Collect
 
-We collect information about your business and, because small businesses are closely tied to their owners, about you personally. We may not be able to serve you, or the Services may be limited, if you choose not to provide certain information. As we add features, we may ask for additional information.
+We collect information about your business and, because many businesses are closely tied to their owners, about you personally. We may not be able to serve you, or the Services may be limited, if you choose not to provide certain information. As we add features, we may ask for additional information.
 
 **Business information:** business name, type and legal structure; Employer Identification Number or comparable tax ID; proof of legal formation and good standing; state of incorporation and business licenses; business address, phone and contact details; ownership structure and officers, members or managers; and revenue, sales and other financial performance data.
 
@@ -48,7 +48,7 @@ We collect information from you, from your devices, and from third parties:
 
 - **Identity verification providers and public sources:** to verify who you are and check business registries, public filings and other publicly available records.
 
-- **Partner platforms and referrers:** if you reach us through a partner platform or broker, they may send us information about you or your account.
+- **Platforms and referrers:** if you reach us through a Platform or another referrer, they may send us information about you or your account.
 
 - **Financing Providers:** application status, eligibility and outcome information for applications we helped you submit.
 
@@ -86,7 +86,7 @@ We share personal information with third parties only for our primary business p
 
 - **Financing Providers.** When you apply, or when we match you to providers, you authorize us to share the information they need to assess your request with the Financing Providers you select or are matched with. Providers may keep your information even if you do not take their products, and their own privacy policies govern what they do with it. On request we will tell you which providers received your information. If you update your information after entering an agreement with a provider, we may share the update with that provider.
 
-- **Partner platforms.** If you came to us through a partner platform, we may share your application status and outcome with it, and other information you authorize. We do not share Financing Provider decision reasons or credit report information with partner platforms.
+- **Platforms.** If you came to us through a Platform, we may share your application status and outcome with it, and other information you authorize. We do not share Financing Provider decision reasons or credit report information with Platforms.
 
 - **Credit bureaus and verification providers.** To verify identity, obtain credit reports with your authorization (Section 6), and prevent fraud.
 
