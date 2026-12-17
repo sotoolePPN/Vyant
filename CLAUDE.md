@@ -1,6 +1,7 @@
 # vyant.ai: operating manual
 
 The public website of Vyant Financial, Inc. Static files, served by **GitHub Pages** from `main` of this repo (`CNAME` = vyant.ai).
+The repo is **`vyantfinancial/Vyant`** (public), in the vyantfinancial GitHub organization since 2026-12-16; the old `sotoolePPN/Vyant` URL only redirects. vyant.ai is a verified domain on the vyantfinancial org. Pages: deploy from branch `main`, `/` (root), Enforce HTTPS on.
 vyant.ai DNS lives in Cloudflare (zone `vyant.ai`) as DNS-only (grey-cloud) records pointing at GitHub. Do not proxy them or point them elsewhere.
 
 ## Workflow
@@ -55,7 +56,6 @@ All vyant.ai mail is Google Workspace. Do not change MX or SPF.
 
 ## Related
 
-- Demo gate (demo.vyant.ai): separate repo `sotoolePPN/vyant-demo-gate`, deployed by Cloudflare Workers Builds. It has its own `CLAUDE.md`.
-- Cloudflare: the `vyant` Worker there is **not** attached to vyant.ai; do not attach it.
+- Demo gate (demo.vyant.ai): separate private repo `vyantfinancial/vyant-demo-gate`, deployed by Cloudflare Workers Builds. It has its own `CLAUDE.md`.
 - DMARC: `_dmarc.vyant.ai` = `v=DMARC1; p=none; rua=mailto:dmarc@vyant.ai` (monitoring). Tighten to quarantine, then reject, only after reports look clean and with the owner's approval.
 - Current state and open items: the "Site status" doc in the claude.ai project.
